@@ -212,7 +212,7 @@ def main():
                 world = next_place(i, rng)
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
-                fseed = fresh_seed(seed, 32, "portrait", 22, 34, 10)      # pre-tested: flows smoothly, fresh winner
+                fseed = fresh_seed(seed, 32, "portrait", 24, 36, 10)      # pre-tested: flows smoothly, fresh winner
                 path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
