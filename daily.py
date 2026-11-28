@@ -53,8 +53,18 @@ FACTORY_TITLES = [
     "Country Ball Elimination: {place} Edition 🏆 #shorts",
     "Comment Your Country BEFORE Level 1! {e} #shorts",
     "The {pit} Decides the Champion! {e} #shorts",
+    "Only 1 of 32 Countries Survives 😱 #shorts",
+    "Is YOUR Country Strong Enough? {e} #shorts",
+    "Your Country vs the {pit} 😳 #shorts",
+    "I Bet Your Country Falls Into the {pit} {e} #shorts",
+    "Wait for the Final… 😱 {place} Country Race #shorts",
+    "32 Countries, 1 Winner — Pick Yours Now! {e} #shorts",
+    "Can Your Country Escape the {place}? {e} #shorts",
+    "Nobody Expected This Country to Win 😳 #shorts",
+    "Country Marble Race in the {place}! {e} #shorts",
+    "Which Country Wins? Most People Guess Wrong 🤔 #shorts",
 ]
-FACTORY_DESCRIPTION = """Find your country and comment it below! 👇
+FACTORY_DESCRIPTION = """Which country did you pick? Comment it below! 👇
 32 country balls race through the {place}. Each level only the first half gets through the gate. The rest fall into the {pit}.
 Today's champion: watch till the end!
 
@@ -62,6 +72,8 @@ New race every day — subscribe and see if your country survives tomorrow.
 
 #shorts #countryballs #countries #marblerace #flags #whowillwin"""
 LONG_FACTORY_TITLES = [
+    "Every Country in the World vs the {pit} 🌍 Who Survives?",
+    "197 Countries Marble Race in the {place} — Find Yours! {e}",
     "ALL {n} COUNTRIES in the {place} — Only ONE Survives! 🌍{e}",
     "{n} Countries vs the {pit}… Who Wins? 🏆",
     "Every Country in the World Races Through the {place} — Only 1 Champion! 🌍",
@@ -129,6 +141,16 @@ def main():
         used_places.append(place)
         return place
 
+    recent_titles = {v.get("title") for v in videos[-40:]}
+
+    def fresh_title(templates, fmt, rng):
+        """A title that was not used recently (YouTube holds back near-duplicate uploads)."""
+        opts = [t.format(**fmt) for t in templates]
+        rng.shuffle(opts)
+        title = next((t for t in opts if t not in recent_titles), opts[0])
+        recent_titles.add(title)
+        return title
+
     def fresh_seed(base, n, layout, lo, hi, mx):
         fseed, m = factory2d.pick_seed(base, n, layout, lo, hi, mx, avoid_winners=recent_winners | day_winners,
                                        avoid_paths=used_paths)
@@ -190,7 +212,7 @@ def main():
                 world = next_place(i, rng)
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
-                fseed = fresh_seed(seed, 32, "portrait", 35, 75, 12)      # pre-tested: flows smoothly, fresh winner
+                fseed = fresh_seed(seed, 32, "portrait", 22, 34, 10)      # pre-tested: flows smoothly, fresh winner
                 path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
@@ -198,7 +220,7 @@ def main():
                 path, meta = render.render_video(seed, out_dir, world=world, character=character, camera=camera)
             if style == "2d":
                 fmt = dict(place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(world, "🌍"))
-                title = random.Random(seed).choice(FACTORY_TITLES).format(**fmt)
+                title = fresh_title(FACTORY_TITLES, fmt, random.Random(seed))
                 desc, tags = FACTORY_DESCRIPTION.format(**fmt), FACTORY_TAGS + [meta["place"].lower()]
             else:
                 title = random.Random(seed).choice(TITLES).format(n=race_no, who=who)
@@ -232,7 +254,7 @@ def main():
                 path, meta = factory2d.render_video(fseed, out_dir, 999, "landscape", name=f"factory_long_{lseed}", theme=place)
                 n_c = len(meta["countries"])
                 fmt = dict(n=n_c, place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(place, "🌍"))
-                title = random.Random(lseed).choice(LONG_FACTORY_TITLES).format(**fmt)
+                title = fresh_title(LONG_FACTORY_TITLES, fmt, random.Random(lseed))
                 desc = LONG_FACTORY_DESCRIPTION.format(chapters=meta["chapters"], **fmt)
                 tags = LONG_FACTORY_TAGS + [meta["place"].lower()]
                 extra = {"format": "factory", "style": "factory-long", "world": place, "winner": meta["winner"],
