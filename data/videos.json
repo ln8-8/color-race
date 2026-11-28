@@ -26,7 +26,7 @@
   "kind": "short",
   "published": "2026-11-25T11:00:28Z",
   "stats": {
-   "views": 1208,
+   "views": 1209,
    "likes": 14,
    "comments": 0
   },
@@ -37,7 +37,7 @@
   "kind": "short",
   "published": "2026-11-25T08:00:15Z",
   "stats": {
-   "views": 1207,
+   "views": 1208,
    "likes": 9,
    "comments": 2
   },
@@ -48,7 +48,7 @@
   "kind": "long",
   "published": "2026-11-24T21:17:23Z",
   "stats": {
-   "views": 52,
+   "views": 54,
    "likes": 4,
    "comments": 0
   },
@@ -81,7 +81,7 @@
   "kind": "short",
   "published": "2026-11-24T20:36:41Z",
   "stats": {
-   "views": 1225,
+   "views": 1226,
    "likes": 14,
    "comments": 0
   },
@@ -178,7 +178,7 @@
    "RED"
   ],
   "stats": {
-   "views": 1168,
+   "views": 1205,
    "likes": 8,
    "comments": 0
   }
@@ -225,7 +225,7 @@
    "ORANGE"
   ],
   "stats": {
-   "views": 1197,
+   "views": 1200,
    "likes": 5,
    "comments": 0
   }
@@ -262,8 +262,8 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1097,
-   "likes": 9,
+   "views": 1153,
+   "likes": 10,
    "comments": 0
   }
  },
@@ -308,7 +308,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 7,
+   "views": 10,
    "likes": 3,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 49,
+   "views": 70,
    "likes": 4,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 40,
+   "views": 63,
    "likes": 2,
    "comments": 0
   }
@@ -2525,7 +2525,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1109,
+   "views": 1132,
    "likes": 4,
    "comments": 0
   }
@@ -2701,7 +2701,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 932,
+   "views": 934,
    "likes": 11,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 5,
+   "views": 8,
    "likes": 2,
    "comments": 0
   }
@@ -2920,7 +2920,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 8,
+   "views": 11,
    "likes": 3,
    "comments": 0
   }
@@ -2929,7 +2929,7 @@
   "video_id": "fRzHz4-mv6c",
   "kind": "long",
   "title": "ALL 197 COUNTRIES in the Ice Cave — Only ONE Survives! 🌍🧊",
-  "published": "2026-11-28T07:55:29Z",
+  "published": "2026-11-28T15:00:27Z",
   "format": "factory",
   "style": "factory-long",
   "world": "ice",
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   }
@@ -4920,8 +4920,8 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -5096,8 +5096,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 20,
-   "likes": 0,
+   "views": 994,
+   "likes": 10,
    "comments": 0
   }
  },
@@ -5106,7 +5106,7 @@
   "kind": "short",
   "title": "Country Ball Elimination: Deep Sea Edition 🏆 #shorts",
   "source_file": "factory_short_202611281.mp4",
-  "published": "2026-11-28T11:00:00Z",
+  "published": "2026-11-28T11:00:17Z",
   "style": "factory",
   "world": "sea",
   "character": "flags",
@@ -5271,14 +5271,19 @@
    "SUDAN",
    "IRAQ"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 714,
+   "likes": 4,
+   "comments": 0
+  }
  },
  {
   "video_id": "7RdzOiZefyk",
   "kind": "short",
   "title": "Comment Your Country BEFORE Level 1! 🌃 #shorts",
   "source_file": "factory_short_202611282.mp4",
-  "published": "2026-11-28T14:00:00Z",
+  "published": "2026-11-28T14:00:15Z",
   "style": "factory",
   "world": "neon",
   "character": "flags",
@@ -5443,14 +5448,19 @@
    "LIBYA",
    "LIECHTENSTEIN"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 396,
+   "likes": 4,
+   "comments": 0
+  }
  },
  {
   "video_id": "Me51RGU95AQ",
   "kind": "short",
   "title": "Country Ball Elimination: Factory Edition 🏆 #shorts",
   "source_file": "factory_short_202611283.mp4",
-  "published": "2026-11-28T17:00:00Z",
+  "published": "2026-11-28T17:00:20Z",
   "style": "factory",
   "world": "factory",
   "character": "flags",
@@ -5615,14 +5625,19 @@
    "LAOS",
    "JAMAICA"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "nI4sF1XeUNA",
   "kind": "short",
   "title": "Find Your Country! Will It Escape the Black Hole? 🚀 #shorts",
   "source_file": "factory_short_202611284.mp4",
-  "published": "2026-11-28T20:00:00Z",
+  "published": "2026-11-28T08:50:52Z",
   "style": "factory",
   "world": "space",
   "character": "flags",
@@ -5787,6 +5802,11 @@
    "KUWAIT",
    "ZAMBIA"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
