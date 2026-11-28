@@ -4,7 +4,7 @@
   "kind": "short",
   "published": "2026-11-25T17:00:12Z",
   "stats": {
-   "views": 15,
+   "views": 16,
    "likes": 4,
    "comments": 0
   },
@@ -15,7 +15,7 @@
   "kind": "short",
   "published": "2026-11-25T14:00:12Z",
   "stats": {
-   "views": 1189,
+   "views": 1192,
    "likes": 12,
    "comments": 0
   },
@@ -225,7 +225,7 @@
    "ORANGE"
   ],
   "stats": {
-   "views": 1200,
+   "views": 1203,
    "likes": 5,
    "comments": 0
   }
@@ -262,7 +262,7 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1153,
+   "views": 1155,
    "likes": 10,
    "comments": 0
   }
@@ -308,7 +308,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 10,
+   "views": 11,
    "likes": 3,
    "comments": 0
   }
@@ -1307,8 +1307,8 @@
    "CANADA"
   ],
   "stats": {
-   "views": 70,
-   "likes": 4,
+   "views": 71,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 63,
+   "views": 72,
    "likes": 2,
    "comments": 0
   }
@@ -2349,7 +2349,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 1211,
+   "views": 1215,
    "likes": 9,
    "comments": 0
   }
@@ -2525,7 +2525,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1132,
+   "views": 1140,
    "likes": 4,
    "comments": 0
   }
@@ -2701,7 +2701,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 934,
+   "views": 940,
    "likes": 11,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 8,
+   "views": 9,
    "likes": 2,
    "comments": 0
   }
@@ -2920,7 +2920,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 11,
+   "views": 12,
    "likes": 3,
    "comments": 0
   }
@@ -3920,8 +3920,8 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 1,
-   "likes": 0,
+   "views": 40,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -3929,7 +3929,7 @@
   "video_id": "I-uL_GxyDeo",
   "kind": "long",
   "title": "197 Countries vs the Piranha River… Who Wins? 🏆",
-  "published": "2026-11-28T07:55:35Z",
+  "published": "2026-11-28T19:00:12Z",
   "format": "factory",
   "style": "factory-long",
   "world": "jungle",
@@ -4920,8 +4920,8 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 1,
-   "likes": 1,
+   "views": 4,
+   "likes": 2,
    "comments": 0
   }
  },
@@ -5096,7 +5096,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 994,
+   "views": 996,
    "likes": 10,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 714,
+   "views": 900,
    "likes": 4,
    "comments": 0
   }
@@ -5450,8 +5450,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 396,
-   "likes": 4,
+   "views": 546,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -5627,8 +5627,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -5637,7 +5637,7 @@
   "kind": "short",
   "title": "Find Your Country! Will It Escape the Black Hole? 🚀 #shorts",
   "source_file": "factory_short_202611284.mp4",
-  "published": "2026-11-28T08:50:52Z",
+  "published": "2026-11-28T20:00:25Z",
   "style": "factory",
   "world": "space",
   "character": "flags",
