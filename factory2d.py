@@ -592,7 +592,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         frame_no[0] += 1
 
     # ---- intro: every country, appearing fast
-    intro = 7.0 if long_form else 3.2
+    # Shorts start with action on frame 1 (no intro screen: the first 2 seconds decide if people swipe away)
+    intro = 7.0 if long_form else 0.0
     chapters.append((0.0, f"All {n_start} countries"))
     if render:
         cols = max(4, int(math.ceil(math.sqrt(n_start * (W / (H - 330)))))) if long_form else 4
@@ -656,9 +657,9 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         still = {}
         while True:
             dt = 1 / FPS
-            if phase == "card" and phase_t > (2.0 if long_form else 1.1):
+            if phase == "card" and phase_t >= (2.0 if long_form else (0.0 if li == 0 else 0.7)):
                 phase, phase_t = "count", 0.0
-            elif phase == "count" and phase_t > 0.9:
+            elif phase == "count" and phase_t >= (0.9 if long_form else 0.0):
                 lv.release()
                 events.append((vt(), "go", li))
                 phase, phase_t = "run", 0.0
@@ -700,11 +701,11 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                                 a = fx.uniform(0, 2 * math.pi)
                                 sp = fx.uniform(200, 700)
                                 sparks.append([b.position.x, L["SHRED_Y"] + 15, math.cos(a) * sp, -abs(math.sin(a)) * sp, vt()])
-                if not bodies or phase_t > 3.0:
+                if not bodies or phase_t > (3.0 if long_form else 2.0):
                     eliminated += list(bodies)
                     bodies = {}
                     phase, phase_t = "done", 0.0
-            elif phase == "done" and phase_t > 0.6:
+            elif phase == "done" and phase_t > (0.6 if long_form else 0.25):
                 break
             if phase == "run" and phase_t > 90:
                 where = sorted((int(b.position.x), int(b.position.y), int(b.velocity.length)) for b, _ in bodies.values())[:6]
@@ -739,7 +740,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         ff.stdin.close()
         ff.wait()
     else:
-        frame_no[0] += int(5.0 * FPS)
+        frame_no[0] += int(outro_seconds(long_form) * FPS)
     total = frame_no[0] / FPS
     meta = {"seed": seed, "style": "factory", "world": theme, "place": T["title"], "pit": T["pit"], "paths": paths, "character": "flags", "layout": layout,
             "countries": [c[2] for c in start], "runners": [c[2] for c in start], "winner": champ[2],
@@ -869,7 +870,19 @@ def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, p
             img.paste(spr, (int(x - spr.width / 2), int(y - spr.height / 2)), spr)
     flying[:] = [f_ for f_ in flying if now - f_[3] < 0.6]
     cy = (L["HOLD_Y"] + L["FUN_Y"]) / 2
-    if phase == "card":
+    if not long_form and li == 0 and now < 2.6:          # the hook: on screen while the balls already fall
+        pop = min(1, now / 0.15)
+        wob = 1 + 0.04 * math.sin(now * 14)
+        text_c(d, (W / 2, cy - 90), f"ONLY 1 OF {n}", 120 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
+        text_c(d, (W / 2, cy + 30), "SURVIVES!", 130 * pop * wob, (255, 255, 255), stroke=12, max_w=W - 60)
+        if now > 0.6:
+            text_c(d, (W / 2, cy + 150), "FIND YOUR COUNTRY", 64, (255, 220, 50), stroke=8)
+    if phase == "card" and not long_form:
+        pop = min(1, phase_t / 0.15)
+        d.rounded_rectangle([60, cy - 95, W - 60, cy + 95], 36, fill=(15, 15, 22), outline=(255, 220, 50), width=7)
+        text_c(d, (W / 2, cy - 30), "THE FINAL!" if final else f"LEVEL {li + 1}", 96 * pop, (255, 220, 50), stroke=8)
+        text_c(d, (W / 2, cy + 50), "FIRST THROUGH WINS!" if final else f"ONLY {quota} OF {n} GO ON", 48, (255, 255, 255), stroke=5)
+    elif phase == "card":
         pop = min(1, phase_t / 0.2)
         bw = 440 if long_form else W / 2 - 90
         d.rounded_rectangle([W / 2 - bw, cy - 150, W / 2 + bw, cy + 150], 40, fill=(15, 15, 22), outline=(255, 220, 50), width=8)
@@ -975,12 +988,16 @@ def draw_recap(eliminated, li, base_bg, balls, info, emit, W, H, seconds):
         emit(img)
 
 
+def outro_seconds(long_form):
+    return 5.0 if long_form else 3.5
+
+
 def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
     conf = [(pyr.uniform(0, W), pyr.uniform(-H, 0), pyr.uniform(250, 600), pyr.uniform(-80, 80),
              pyr.choice([(235, 59, 59), (52, 120, 246), (46, 204, 113), (250, 204, 21), (255, 255, 255)]), pyr.uniform(0, 6))
             for _ in range(200)]
     name = champ[2]
-    for f in range(int(5.0 * FPS)):
+    for f in range(int(outro_seconds(long_form) * FPS)):
         tt = f / FPS
         img = base_bg.copy()
         d = ImageDraw.Draw(img)
@@ -1007,10 +1024,10 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
             text_c(d, (W / 2, 220), "CHAMPION", 80, (255, 220, 50), stroke=8)
             text_c(d, (W / 2, 380), name, (150 if len(name) < 9 else 100) * pop, (255, 255, 255), stroke=14)
             text_c(d, (W / 2, 520), "WINS THE " + T["title"].upper() + "!", 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
-            if tt > 1.0:
+            if tt > 0.5:
                 text_c(d, (W / 2, 1440), "Did your country win?", 66, (255, 255, 255), stroke=7)
-            if tt > 1.8:
-                text_c(d, (W / 2, 1530), "New race every day - Subscribe!", 52, (255, 220, 50), stroke=6)
+            if tt > 1.0:
+                text_c(d, (W / 2, 1530), "Comment it & Subscribe!", 56, (255, 220, 50), stroke=6)
         emit(img)
 
 
