@@ -22,7 +22,7 @@ import wave
 
 import numpy as np
 import pymunk
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from countries import COUNTRIES
 
@@ -154,6 +154,7 @@ class Level:
         self.space.gravity = (0, 1700 if L["GATES"] == 1 else 1050)
         self.space.iterations = 20
         self.statics, self.kin, self.belts, self.bumpers, self.pegs = [], [], [], [], []
+        self.portals, self.boosts = [], []      # (ax, ay, bx, by, R) one-way teleports; (cx, cy, ux, uy, half) speed pads
         self.obstacles = []                     # shapes removed when the trapdoor opens
         sb = self.space.static_body
 
@@ -185,7 +186,8 @@ class Level:
         self.funnel = [seg(a, b, 9, fr=0.3, store=False, obstacle=False) for a, b in pts]
         self.hold = seg((X0, L["HOLD_Y"]), (X1, L["HOLD_Y"]), 7, store=False, obstacle=False)
         self.closed = []
-        kinds = ["pegs", "paddles", "rails", "belts", "wheels", "bumpers", "flippers", "splitters", "spinners", "ramps"]
+        kinds = ["pegs", "paddles", "rails", "belts", "wheels", "bumpers", "flippers", "splitters", "spinners", "ramps",
+                 "portals", "hammers", "pushers", "boosters"]
         rng.shuffle(kinds)
         self.kinds = kinds[:2]
         low = L["HOLD_Y"]
@@ -193,12 +195,13 @@ class Level:
             y1 = min(y1, L["FUN_Y"] - 2 * r - 60)          # always leave a full ball-height of space above the funnel
             y0 = max(y0, low + 2 * r + 50)                 # ...and below the section above (no wedge between them)
             if y1 - y0 >= 90:
-                ns, nk = len(self.statics), len(self.kin)
+                ns, nk, np_ = len(self.statics), len(self.kin), len(self.portals)
                 self._build(kind, y0, y1, rng)
                 ys = [max(a[1], b[1]) + rad for a, b, rad in self.statics[ns:]]
                 ys += [item[1].position.y + (item[2] if item[0] != "flipper" else item[2] * math.sin(math.radians(40)))
                        for item in self.kin[nk:]]
                 ys += [y + 38 for _, y in self.bumpers] + [y + 13 for _, y in self.pegs]
+                ys += [by + R for _, _, _, by, R in self.portals[np_:]]
                 low = max([low] + ys)
 
     # every builder keeps a free lane of at least 2r+44 next to walls and at the ends of rails
@@ -219,7 +222,73 @@ class Level:
                     self.obstacles.append(c)
                     self.pegs.append((x, y))
                     x += sp
-        elif kind in ("rails", "belts", "flippers"):
+        elif kind == "portals":
+            # one-way portals: enter the top ring, pop out of the ring lower down on the other side (no walls -> can't jam)
+            R = r + 34
+            if y1 - y0 < 2 * R + 10:
+                return
+            n = 2 if width < 1200 else 3
+            xs = [X0 + width * (k + 0.5) / n for k in range(n)]
+            if y1 - y0 >= 4 * R + 20:                   # tall band: in at the top, out lower down on the other side
+                for ax, bx in zip(xs, xs[1:] + xs[:1]):
+                    self.portals.append((ax, y0 + R + 5, bx, y1 - R - 5, R))
+            else:                                       # short band: in near the walls, out side by side in the middle
+                yy = (y0 + y1) / 2
+                ins = [X0 + lane + R, X1 - lane - R]
+                outs = [X0 + width / 2 + width * 0.14, X0 + width / 2 - width * 0.14]
+                if width < 1200:                        # narrow (Shorts): one portal pair, wall to wall
+                    ins, outs = ([ins[0]], [ins[1]]) if rng.random() < 0.5 else ([ins[1]], [ins[0]])
+                for ax, bx in zip(ins, outs):
+                    self.portals.append((ax, yy, bx, yy, R))
+                return
+            for k in range(n - 1):                      # a few pegs between the portals to steer balls into them
+                mx = (xs[k] + xs[k + 1]) / 2
+                for dy in (0, 2 * r + 60):
+                    yy = y0 + R + dy
+                    if yy < y1 - 20:
+                        c = pymunk.Circle(sb, 9, (mx, yy))
+                        c.elasticity, c.friction = 0.6, 0.2
+                        self.space.add(c)
+                        self.obstacles.append(c)
+                        self.pegs.append((mx, yy))
+        elif kind == "hammers":
+            # giant pendulum hammers swinging from the top of the band
+            Lh = min(y1 - y0 - 30, 330)
+            n = max(1, int(width / 700))
+            reach = width / (2 * n) - 2 * r - 40 - 26      # the head never gets closer than a ball + margin to a wall
+            if Lh < 120 or reach < 60:
+                return
+            amp = min(math.radians(55), math.asin(min(0.99, reach / Lh)))
+            for k in range(n):
+                b = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+                b.position = (X0 + (k + 0.5) * width / n, y0)
+                ph = rng.uniform(0, 6.28)
+                b.angle = amp * math.sin(ph)
+                arm = pymunk.Segment(b, (0, 0), (0, Lh), 8)
+                head = pymunk.Circle(b, 26, (0, Lh))
+                for sh in (arm, head):
+                    sh.elasticity, sh.friction = 0.7, 0.3
+                self.space.add(b, arm, head)
+                self.obstacles += [arm, head]
+                self.kin.append(("hammer", b, Lh, amp, ph))
+        elif kind == "pushers":
+            # upright pistons sliding left/right that shove balls around (never closer to a wall than one free lane)
+            hh = min((y1 - y0) / 2 - 10, 110)
+            n = max(2, int(width / 470))
+            seg_w = width / n
+            amp = max(0, seg_w / 2 - lane / 2 - 30)
+            for k in range(n):
+                b = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+                ph = rng.uniform(0, 6.28)
+                cx = X0 + (k + 0.5) * seg_w
+                b.position = (cx + amp * math.sin(ph), (y0 + y1) / 2)
+                b.x0 = cx
+                sh = pymunk.Segment(b, (0, -hh), (0, hh), 12)
+                sh.elasticity, sh.friction = 0.6, 0.3
+                self.space.add(b, sh)
+                self.obstacles.append(sh)
+                self.kin.append(("pusher", b, hh, amp, ph))
+        elif kind in ("rails", "belts", "flippers", "boosters"):
             # herringbone: short sloped rails from alternating walls, each ending in a free lane
             seg_len = min(width * 0.48, 560, (y1 - y0 - 10) / math.tan(math.radians(40 if kind == "flippers" else 22)))
             if seg_len < 4 * r:
@@ -231,8 +300,13 @@ class Level:
                 left = (j + rng.randrange(2)) % 2 == 0
                 a = (X0, y) if left else (X1, y)
                 b = (X0 + seg_len, y + dy) if left else (X1 - seg_len, y + dy)
-                if kind == "rails":
+                if kind in ("rails", "boosters"):
                     self.seg(a, b, 8, fr=0.25)
+                    if kind == "boosters":              # glowing speed pad in the middle of the rail
+                        ux, uy = (b[0] - a[0]) / seg_len, (b[1] - a[1]) / seg_len
+                        L_ = math.hypot(b[0] - a[0], b[1] - a[1])
+                        ux, uy = (b[0] - a[0]) / L_, (b[1] - a[1]) / L_
+                        self.boosts.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ux, uy, L_ * 0.22))
                 elif kind == "belts":
                     s = self.seg(a, b, 9, el=0.1, fr=0.9)
                     sp = 280 * (1 if left else -1)
@@ -370,12 +444,18 @@ class Level:
                 self.space.remove(item[1])
         self.funnel, self.closed, self.obstacles, self.kin = [], [], [], []
         self.statics = self.statics[:2]
-        self.pegs, self.bumpers, self.belts = [], [], []
+        self.pegs, self.bumpers, self.belts, self.portals, self.boosts = [], [], [], [], []
 
     def step(self, t, dt):
         for kind, b, Lh, sgn, ph in self.kin:
             if kind == "flipper":
                 b.angular_velocity = sgn * math.radians(15) * 2.2 * math.cos(t * 2.2 + ph)   # angle 25 +/- 15 deg
+            elif kind == "hammer":
+                b.angle = sgn * math.sin(t * 1.9 + ph)
+                b.angular_velocity = sgn * 1.9 * math.cos(t * 1.9 + ph)
+            elif kind == "pusher":
+                b.position = (b.x0 + sgn * math.sin(t * 1.6 + ph), b.position.y)
+                b.velocity = (sgn * 1.6 * math.cos(t * 1.6 + ph), 0)
         self.space.step(dt)
 
 
@@ -549,6 +629,14 @@ def build_audio(seconds, events, rng):
             add(noise(0.4, 10) * 0.8 + tone(90, 0.4, 8), at, 0.7)
         elif kind == "shred":
             add(noise(0.3, 7) * 0.5 + tone(70, 0.3, 6, True) * 0.3, at, 0.35)
+        elif kind == "zap":
+            add(noise(0.5, 6) * 0.9, at, 0.6)
+            add(tone(1200, 0.25, 12, True) * 0.3, at, 0.6)
+        elif kind == "portal":
+            n_ = int(0.25 * SR)
+            add(np.sin(2 * np.pi * np.cumsum(np.geomspace(300, 1400, n_)) / SR) * np.exp(-np.arange(n_) / SR * 8), at, 0.18)
+        elif kind == "boost":
+            add(tone(520, 0.12, 18, True) + tone(780, 0.12, 18), at, 0.15)
         elif kind == "win":
             for j, f in enumerate([523, 659, 784, 1046]):
                 add(tone(f, 0.6 if j < 3 else 1.5, 3, True), at + j * 0.14, 0.25)
@@ -654,7 +742,12 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         t, phase, phase_t, run_t = 0.0, "card", 0.0, 0.0
         events.append((vt(), "level", li))
         chapters.append((vt(), "THE FINAL" if final else f"Level {li + 1}: {n} countries, top {quota} qualify"))
-        still = {}
+        still, tp_cd, bo_cd = {}, {}, {}
+        zap_t = pyr.uniform(1.0, 3.0) if pyr.random() < 0.6 else None     # surprise lightning in ~60% of levels
+        if zap_t is not None and li == 0 and not long_form:
+            zap_t += 1.8                                                   # not while the opening hook is on screen
+        slow_left = 1.8                                                    # slow motion for the fight for the last spot
+        fxs = {"bursts": [], "zaps": [], "slow": False}
         while True:
             dt = 1 / FPS
             if phase == "card" and phase_t >= (2.0 if long_form else (0.0 if li == 0 else 0.7)):
@@ -676,6 +769,43 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                     events.append((vt(), "gate", li))
                     run_t = phase_t
                     phase, phase_t = "close", 0.0
+                now_ = vt()
+                for cc, (b, s) in bodies.items():          # portals + speed pads
+                    x, y = b.position
+                    for ax, ay, bx, by, R in lv.portals:
+                        if (x - ax) ** 2 + (y - ay) ** 2 < (R - 6) ** 2 and now_ - tp_cd.get(cc, -9) > 0.8:
+                            b.position = (bx + pyr.uniform(-8, 8), by)
+                            b.velocity = (b.velocity.x * 0.5, max(150, b.velocity.y * 0.6))
+                            tp_cd[cc] = now_
+                            fxs["bursts"] += [(ax, ay, now_, "in"), (bx, by, now_, "out")]
+                            events.append((now_, "portal", li))
+                            break
+                    for cx_, cy_, ux, uy, half in lv.boosts:
+                        along = (x - cx_) * ux + (y - cy_) * uy
+                        perp = abs(-(x - cx_) * uy + (y - cy_) * ux)
+                        if abs(along) < half and perp < r + 22 and now_ - bo_cd.get(cc, -9) > 0.6:
+                            b.velocity = (b.velocity.x + ux * 650, b.velocity.y + uy * 650)
+                            bo_cd[cc] = now_
+                            fxs["bursts"].append((x, y, now_, "boost"))
+                            events.append((now_, "boost", li))
+                if zap_t is not None and phase_t >= zap_t and len(bodies) > 1:
+                    zap_t = None
+                    live = sorted(((b.position.y, cc) for cc, (b, s) in bodies.items()
+                                   if L["HOLD_Y"] + 80 < b.position.y < L["GATE_Y"] - 40), reverse=True)[:3]
+                    if live:
+                        cc = pyr.choice(live)[1]
+                        b = bodies[cc][0]
+                        fxs["zaps"].append((b.position.x, b.position.y, now_, cc))
+                        b.velocity = (pyr.uniform(-250, 250), -1150 if L["GATES"] == 1 else -850)
+                        events.append((now_, "zap", li))
+                fxs["slow"] = False
+                if quota - len(qualified) == 1 and slow_left > 0:
+                    for gl, gr in lv.gates:
+                        if any(b.position.y > L["GATE_Y"] - 6 * r and gl - 2 * r < b.position.x < gr + 2 * r
+                               for b, _ in bodies.values()):
+                            fxs["slow"] = True
+                    if fxs["slow"]:
+                        slow_left -= dt
                 for cc, (b, s) in bodies.items():          # invisible safety: free a ball that is perfectly still
                     if b.velocity.length < 10:
                         still[cc] = still.get(cc, 0) + dt
@@ -711,13 +841,14 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 where = sorted((int(b.position.x), int(b.position.y), int(b.velocity.length)) for b, _ in bodies.values())[:6]
                 raise RuntimeError(f"level {li + 1} did not finish (seed {seed}) kinds={lv.kinds} r={r} "
                                    f"q={len(qualified)}/{quota} left={len(bodies)} at={where}")
+            pdt = dt * (0.3 if fxs["slow"] and phase == "run" else 1.0)
             for _ in range(SUB):
-                lv.step(t, dt / SUB)
-                t += dt / SUB
+                lv.step(t, pdt / SUB)
+                t += pdt / SUB
             phase_t += dt
             if render:
                 draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, phase, phase_t,
-                           flying, sparks, vt(), emit, W, H, long_form)
+                           flying, sparks, vt(), emit, W, H, long_form, fxs)
             else:
                 frame_no[0] += 1
         if long_form and eliminated and len(alive) > 2:         # recap: who just got shredded
@@ -770,9 +901,25 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
 
 
 def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, phase, phase_t,
-               flying, sparks, now, emit, W, H, long_form):
+               flying, sparks, now, emit, W, H, long_form, fxs=None):
+    fxs = fxs or {"bursts": [], "zaps": [], "slow": False}
     img = bg.copy()
     d = ImageDraw.Draw(img)
+    for ax, ay, bx, by, R in lv.portals:                 # swirling portals: orange in, blue out
+        for (px, py, col) in ((ax, ay, (255, 150, 30)), (bx, by, (60, 170, 255))):
+            d.ellipse([px - R, py - R, px + R, py + R], fill=_mix(col, (10, 10, 20), 0.75), outline=OL, width=6)
+            for k in range(3):
+                rr = R * (0.95 - k * 0.25)
+                st = (now * (220 if col[0] > 200 else -220) + k * 60) % 360
+                d.arc([px - rr, py - rr, px + rr, py + rr], st, st + 230, fill=_mix(col, (255, 255, 255), k * 0.3), width=7)
+    for cx_, cy_, ux, uy, half in lv.boosts:              # speed pads: running chevrons
+        for k in range(5):
+            u = ((k / 5 + now * 1.5) % 1) * 2 - 1
+            px, py = cx_ + ux * half * u, cy_ + uy * half * u - 18
+            nx, ny = -uy, ux
+            tip = (px + ux * 14, py + uy * 14)
+            d.line([(px - ux * 6 + nx * 12, py - uy * 6 + ny * 12), tip, (px - ux * 6 - nx * 12, py - uy * 6 - ny * 12)],
+                   fill=(120, 255, 90), width=7)
     for a, b, sgn in lv.belts:
         hazard_line(d, a, b, 20)
         Ls = math.dist(a, b)
@@ -790,7 +937,19 @@ def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, p
         elif lv.funnel:
             d.rectangle([gl, L["GATE_Y"] - 6, gr, L["GATE_Y"] + 6], fill=(60, 220, 110))
     for kind, b, Lh, sgn, ph in lv.kin:
-        if kind == "paddle":
+        if kind == "hammer":
+            p1 = b.local_to_world((0, Lh))
+            metal_line(d, tuple(b.position), tuple(p1), 18)
+            d.ellipse([p1.x - 30, p1.y - 30, p1.x + 30, p1.y + 30], fill=(200, 40, 50), outline=OL, width=5)
+            d.ellipse([p1.x - 18, p1.y - 22, p1.x - 2, p1.y - 8], fill=(255, 140, 140))
+        elif kind == "pusher":
+            x0_, y0_ = b.position
+            d.rounded_rectangle([x0_ - 16, y0_ - Lh - 6, x0_ + 16, y0_ + Lh + 6], 14, fill=OL)
+            for k in range(int(2 * Lh / 30) + 1):
+                yy = y0_ - Lh + k * 30
+                d.rectangle([x0_ - 11, yy, x0_ + 11, min(y0_ + Lh, yy + 15)], fill=T["stripe"][k % 2])
+            continue
+        elif kind == "paddle":
             p0, p1 = b.local_to_world((-Lh, 0)), b.local_to_world((Lh, 0))
             metal_line(d, tuple(p0), tuple(p1), 22, (90, 170, 230))
         elif kind == "flipper":
@@ -822,6 +981,35 @@ def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, p
             x, y = sp[0] + sp[2] * age, sp[1] + sp[3] * age + 900 * age * age
             d.rectangle([x - 4, y - 4, x + 4, y + 4], fill=_mix(T["spark"], (255, 60, 30), age))
     sparks[:] = [s_ for s_ in sparks if now - s_[4] < 0.8]
+    for (x, y, t0, kind) in fxs["bursts"]:
+        age = now - t0
+        if 0 <= age < 0.4:
+            rr = 20 + age * 220
+            col = (120, 255, 90) if kind == "boost" else (255, 170, 40) if kind == "in" else (80, 190, 255)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=col, width=max(2, int(10 * (1 - age / 0.4))))
+    fxs["bursts"][:] = [b_ for b_ in fxs["bursts"] if now - b_[2] < 0.4]
+    for (x, y, t0, cc) in fxs["zaps"]:
+        age = now - t0
+        if 0 <= age < 0.35:
+            pts, yy = [], L["HUD"]
+            k = 0
+            while yy < y:
+                pts.append((x + (28 if k % 2 else -28) * math.sin(k * 1.7 + now * 40), yy))
+                yy += 55
+                k += 1
+            pts.append((x, y))
+            d.line(pts, fill=(255, 255, 160), width=16)
+            d.line(pts, fill=(255, 255, 255), width=6)
+        if 0 <= age < 1.3:
+            pop = min(1, age / 0.12)
+            text_c(d, (W / 2, L["HOLD_Y"] - 40), "ZAP!", 120 * pop, (255, 240, 60), stroke=12)
+            text_c(d, (W / 2, L["HOLD_Y"] + 50), f"{info[cc][2]} SENT BACK!", 54 * pop, (255, 255, 255), stroke=7, max_w=W - 80)
+    fxs["zaps"][:] = [z for z in fxs["zaps"] if now - z[2] < 1.3]
+    if fxs["slow"]:                                         # just under the HUD, so it never covers a ZAP
+        ys = L["HUD"] + (70 if not long_form else 45)
+        text_c(d, (W / 2, ys), "SLOW MOTION", 76 if not long_form else 56, (120, 220, 255), stroke=9)
+        text_c(d, (W / 2, ys + (70 if not long_form else 52)), "THE FINAL SPOT!" if not final else "WHO WINS?!",
+               56 if not long_form else 42, (255, 255, 255), stroke=7)
 
     # HUD
     if long_form:
@@ -894,6 +1082,9 @@ def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, p
         text_c(d, (W / 2, cy - 40), "GATE CLOSED!" if phase == "close" else "INTO THE " + T["pit"] + "!", 100, (255, 80, 70), stroke=10,
                max_w=W - 60)
         text_c(d, (W / 2, cy + 70), f"{n - quota} ELIMINATED", 60, (255, 255, 255), stroke=6)
+    if phase == "drop" and phase_t < 0.4:                   # screen shake as the floor drops
+        k = (1 - phase_t / 0.4) * 14
+        img = ImageChops.offset(img, int(k * math.sin(now * 97)), int(k * math.cos(now * 83)))
     emit(img)
 
 
