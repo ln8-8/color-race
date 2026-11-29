@@ -271,7 +271,7 @@ def main():
     if do_upload and jobs and state.get("uploads_done_pt") == brain.pt_today():
         nxt = dt.datetime.combine(dt.datetime.now(brain.PT).date() + dt.timedelta(days=1), dt.time(0, 3), tzinfo=brain.PT)
         wait = (nxt - dt.datetime.now(dt.timezone.utc)).total_seconds()
-        if 0 < wait < 3 * 3600:
+        if 0 < wait < 5 * 3600:
             print(f"== today's quota was already used by the previous run - waiting {wait / 60:.0f} min for the "
                   f"Pacific-midnight reset before uploading", flush=True)
             import time
