@@ -2,11 +2,10 @@ name: daily-shorts
 
 on:
   schedule:
-    # GitHub often starts scheduled runs late or skips them, so there are backup times.
-    # The first one that runs makes the day's videos; the later ones see the day is done and skip.
-    - cron: "17 4 * * *"   # 04:17 UTC main run
-    - cron: "47 5 * * *"   # 05:47 UTC backup
-    - cron: "17 7 * * *"   # 07:17 UTC backup
+    # GitHub often starts scheduled runs hours late or skips them, so it is tried every hour 03:23-12:23 UTC.
+    # The first one that runs makes the day's videos (~10 min, then it waits for YouTube's quota reset at
+    # midnight Pacific if needed); every later one sees the day is done and skips in seconds.
+    - cron: "23 3-12 * * *"
   workflow_dispatch: {}     # "Run workflow" button for manual runs
 
 permissions:
