@@ -4,7 +4,7 @@
   "kind": "short",
   "published": "2026-11-25T17:00:12Z",
   "stats": {
-   "views": 17,
+   "views": 18,
    "likes": 4,
    "comments": 0
   },
@@ -15,7 +15,7 @@
   "kind": "short",
   "published": "2026-11-25T14:00:12Z",
   "stats": {
-   "views": 1192,
+   "views": 1193,
    "likes": 12,
    "comments": 0
   },
@@ -48,7 +48,7 @@
   "kind": "long",
   "published": "2026-11-24T21:17:23Z",
   "stats": {
-   "views": 60,
+   "views": 61,
    "likes": 4,
    "comments": 0
   },
@@ -178,7 +178,7 @@
    "RED"
   ],
   "stats": {
-   "views": 1207,
+   "views": 1208,
    "likes": 8,
    "comments": 0
   }
@@ -225,7 +225,7 @@
    "ORANGE"
   ],
   "stats": {
-   "views": 1206,
+   "views": 1207,
    "likes": 5,
    "comments": 0
   }
@@ -262,7 +262,7 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1154,
+   "views": 1156,
    "likes": 10,
    "comments": 0
   }
@@ -308,7 +308,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 12,
+   "views": 14,
    "likes": 3,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 97,
+   "views": 101,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 120,
+   "views": 134,
    "likes": 3,
    "comments": 0
   }
@@ -2349,7 +2349,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 1225,
+   "views": 1233,
    "likes": 9,
    "comments": 0
   }
@@ -2525,7 +2525,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1214,
+   "views": 1226,
    "likes": 4,
    "comments": 0
   }
@@ -2701,7 +2701,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 987,
+   "views": 989,
    "likes": 11,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 15,
+   "views": 17,
    "likes": 2,
    "comments": 0
   }
@@ -2920,7 +2920,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 19,
+   "views": 20,
    "likes": 3,
    "comments": 0
   }
@@ -3920,8 +3920,8 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 149,
-   "likes": 2,
+   "views": 154,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -4920,7 +4920,7 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 133,
+   "views": 143,
    "likes": 5,
    "comments": 0
   }
@@ -5096,7 +5096,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1006,
+   "views": 1012,
    "likes": 10,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 947,
+   "views": 994,
    "likes": 5,
    "comments": 0
   }
@@ -5450,7 +5450,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 872,
+   "views": 927,
    "likes": 6,
    "comments": 0
   }
@@ -5627,7 +5627,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 11,
+   "views": 12,
    "likes": 1,
    "comments": 0
   }
@@ -5804,7 +5804,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 8,
+   "views": 9,
    "likes": 1,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 1,
+   "views": 14,
    "likes": 0,
    "comments": 0
   }
@@ -7804,7 +7804,7 @@
    "SAMOA"
   ],
   "stats": {
-   "views": 0,
+   "views": 34,
    "likes": 0,
    "comments": 0
   }
@@ -7980,7 +7980,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 965,
+   "views": 968,
    "likes": 5,
    "comments": 0
   }
@@ -8156,7 +8156,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 961,
+   "views": 967,
    "likes": 3,
    "comments": 0
   }
@@ -8332,8 +8332,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1017,
-   "likes": 4,
+   "views": 1047,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -8508,7 +8508,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 8,
+   "views": 10,
    "likes": 2,
    "comments": 0
   }
@@ -8517,7 +8517,7 @@
   "video_id": "iLo1OX0EBic",
   "kind": "long",
   "title": "Every Country in the World vs the Shredder 🌍 Who Survives?",
-  "published": "2026-11-30T15:00:00Z",
+  "published": "2026-11-30T11:44:31Z",
   "format": "factory",
   "style": "factory-long",
   "world": "factory",
@@ -9506,13 +9506,18 @@
    "TURKEY",
    "BENIN",
    "DJIBOUTI"
-  ]
+  ],
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "CukZBdm0PpE",
   "kind": "long",
   "title": "197 Countries Marble Race in the Volcano — Find Yours! 🌋",
-  "published": "2026-11-30T19:00:00Z",
+  "published": "2026-11-30T11:44:36Z",
   "format": "factory",
   "style": "factory-long",
   "world": "volcano",
@@ -10501,13 +10506,18 @@
    "TURKMENISTAN",
    "VANUATU",
    "CHAD"
-  ]
+  ],
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "oNEPW5VlcGk",
   "kind": "short",
   "title": "Country Ball Elimination: Jungle Temple Edition 🏆 #shorts",
-  "published": "2026-11-30T11:39:06.675011+00:00",
+  "published": "2026-11-30T11:45:07Z",
   "style": "2d",
   "world": "jungle",
   "character": "flags",
@@ -10672,13 +10682,18 @@
    "KENYA",
    "SPAIN"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 348,
+   "likes": 2,
+   "comments": 1
+  }
  },
  {
   "video_id": "iPzWbjMdI7E",
   "kind": "short",
   "title": "Country Marble Race in the Space Station! 🚀 #shorts",
-  "published": "2026-11-30T13:00:00Z",
+  "published": "2026-11-30T13:00:29Z",
   "style": "2d",
   "world": "space",
   "character": "flags",
@@ -10843,13 +10858,18 @@
    "ARGENTINA",
    "NIGERIA"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 53,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "ab8IrWkhgu0",
   "kind": "short",
   "title": "Nobody Expected This Country to Win 😳 #shorts",
-  "published": "2026-11-30T18:00:00Z",
+  "published": "2026-11-30T11:44:46Z",
   "style": "2d",
   "world": "candy",
   "character": "flags",
@@ -11014,6 +11034,11 @@
    "PHILIPPINES",
    "BOLIVIA"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
