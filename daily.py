@@ -1,7 +1,7 @@
 """The daily agent: renders today's Shorts + long videos and uploads/schedules them on YouTube.
 
 Env vars (all optional):
-  SHORT_TIMES_UTC  HH:MM list, one Short per time       (default "08:00,11:00,14:00,17:00,20:00")
+  SHORT_TIMES_UTC  HH:MM list, one Short per time       (default "08:00,13:00,18:00")
   LONG_TIMES_UTC   HH:MM list, one long video per time  (default "15:00,19:00"; "off" = none)
   LONG_FORMAT      "factory" (all countries, 2-3 min, default) or "tournament" (color race tournament)
   SHORT_FORMAT     "countries" (default): every Short is a country race, each in a different place
@@ -105,7 +105,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
     day = (today - EPOCH).days
-    times = [t.strip() for t in os.environ.get("SHORT_TIMES_UTC", "08:00,11:00,14:00,17:00,20:00").split(",") if t.strip()]
+    times = [t.strip() for t in os.environ.get("SHORT_TIMES_UTC", "08:00,13:00,18:00").split(",") if t.strip()]
     long_raw = os.environ.get("LONG_TIMES_UTC", os.environ.get("LONG_TIME_UTC", "15:00,19:00")).strip()
     long_times = [] if long_raw == "off" else [t.strip() for t in long_raw.split(",") if t.strip()]
     long_format = os.environ.get("LONG_FORMAT", "factory")
@@ -168,6 +168,14 @@ def main():
                    "published": entry["publish_at"] if entry["publish_at"] != "now" else now.isoformat(), **extra}
             videos.append(rec)
             brain.spend(state, upload_units)
+            if upload_units < 100 and extra.get("format") == "factory":
+                try:
+                    from upload import add_to_playlist
+                    add_to_playlist(entry["video_id"], "Country Marble Races 🌍 Shorts" if kind != "long"
+                                    else "Every Country in the World 🌍 Full Races", state)
+                    brain.spend(state, 100)
+                except Exception as e:  # noqa: BLE001
+                    print("   (playlist skipped:", str(e)[:120], ")")
             if starter:
                 try:
                     from upload import post_comment
@@ -215,7 +223,7 @@ def main():
                 world = next_place(i, rng)
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
-                fseed = fresh_seed(seed, 32, "portrait", 24, 36, 10)      # pre-tested: flows smoothly, fresh winner
+                fseed = fresh_seed(seed, 32, "portrait", 22, 30, 10)      # pre-tested: flows smoothly, fresh winner
                 path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)

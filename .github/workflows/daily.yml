@@ -47,7 +47,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          SHORT_TIMES_UTC: ${{ vars.SHORT_TIMES_UTC || '08:00,11:00,14:00,17:00,20:00' }}
+          SHORT_TIMES_UTC: ${{ vars.SHORT_TIMES_UTC || '08:00,13:00,18:00' }}
           LONG_TIMES_UTC: ${{ vars.LONG_TIMES_UTC || '15:00,19:00' }}
           LONG_FORMAT: ${{ vars.LONG_FORMAT || 'factory' }}
           SHORT_FORMAT: ${{ vars.SHORT_FORMAT || 'countries' }}

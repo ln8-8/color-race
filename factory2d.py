@@ -26,6 +26,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from countries import COUNTRIES
 
+# countries with the biggest YouTube audiences (Shorts always include most of them)
+POPULAR = {"IN", "US", "BR", "ID", "MX", "PH", "PK", "BD", "NG", "EG", "TR", "VN", "JP", "RU", "DE", "GB", "FR", "IT",
+           "ES", "CO", "AR", "SA", "KR", "TH", "PL", "CA", "UA", "MA", "DZ", "PE", "MY", "IQ", "CN", "AU", "NL", "KE"}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, SR, SUB = 30, 44100, 4
 FONT = os.path.join(HERE, "assets", "font.otf")
@@ -660,6 +664,15 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     n_start = min(n_start, len(COUNTRIES))
     idx = rng.permutation(len(COUNTRIES))[:n_start]
     start = [COUNTRIES[i] for i in idx]
+    if not long_form and n_start < len(COUNTRIES):
+        # Shorts can't show every country: make sure most viewers find THEIR country (the biggest YouTube
+        # audiences), otherwise "find your country" makes them swipe away. The rest stay random for variety.
+        pool = [c for c in COUNTRIES if c[0] in POPULAR]
+        rng.shuffle(pool)
+        keep = pool[:int(n_start * 0.7)]
+        rest = [c for c in start if c not in keep][:n_start - len(keep)]
+        start = keep + rest
+        rng.shuffle(start)
     alive = list(start)
     info = {c[0]: c for c in alive}
     balls = Balls() if render else None
@@ -1180,7 +1193,7 @@ def draw_recap(eliminated, li, base_bg, balls, info, emit, W, H, seconds):
 
 
 def outro_seconds(long_form):
-    return 5.0 if long_form else 3.5
+    return 5.0 if long_form else 2.2      # short end: Shorts loop, and a replay counts as another view
 
 
 def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
@@ -1215,9 +1228,9 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
             text_c(d, (W / 2, 220), "CHAMPION", 80, (255, 220, 50), stroke=8)
             text_c(d, (W / 2, 380), name, (150 if len(name) < 9 else 100) * pop, (255, 255, 255), stroke=14)
             text_c(d, (W / 2, 520), "WINS THE " + T["title"].upper() + "!", 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
-            if tt > 0.5:
+            if tt > 0.3:
                 text_c(d, (W / 2, 1440), "Did your country win?", 66, (255, 255, 255), stroke=7)
-            if tt > 1.0:
+            if tt > 0.6:
                 text_c(d, (W / 2, 1530), "Comment it & Subscribe!", 56, (255, 220, 50), stroke=6)
         emit(img)
 
