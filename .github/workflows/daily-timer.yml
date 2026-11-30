@@ -1,0 +1,60 @@
+name: daily-timer
+
+# GitHub's cron often starts runs hours late or skips them, so this is a reliable clock instead:
+# each run sleeps (at most ~5.5 h, the job limit is 6 h), then either starts the daily video run
+# (once it is past START_UTC and today is not done yet) or starts the next timer run.
+# The daily run starts the timer again when it finishes, so the chain keeps itself going.
+# Only one timer can run at a time (concurrency), so the chain never doubles.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  actions: write             # lets the timer start workflows
+  contents: read
+
+concurrency:
+  group: daily-timer
+  cancel-in-progress: false
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sleep, then start the daily run or the next timer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START_UTC: ${{ vars.START_UTC || '07:00' }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, subprocess, time
+          now = dt.datetime.now(dt.timezone.utc)
+          h, m = map(int, os.environ["START_UTC"].split(":"))
+          def done_today():
+              subprocess.run(["git", "pull", "-q", "origin", "main"], check=False)
+              try:
+                  return json.load(open("data/state.json")).get("last_daily") == dt.datetime.now(dt.timezone.utc).date().isoformat()
+              except Exception:
+                  return False
+          start = now.replace(hour=h, minute=m, second=0, microsecond=0)
+          if now >= start and done_today():
+              start += dt.timedelta(days=1)
+          wait = (start - now).total_seconds()
+          step = min(wait, 5.5 * 3600)
+          print(f"now {now:%F %H:%M} UTC, next daily start {start:%F %H:%M} UTC, sleeping {step/3600:.2f} h")
+          if step > 0:
+              time.sleep(step)
+          repo = os.environ["GITHUB_REPOSITORY"]
+          if step >= wait and not done_today():
+              print("starting the daily run")
+              subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/daily.yml/dispatches",
+                              "-f", "ref=main", "-f", "inputs[auto]=1"], check=True)
+          else:
+              print("starting the next timer")
+              subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/daily-timer.yml/dispatches",
+                              "-f", "ref=main"], check=True)
+          PY

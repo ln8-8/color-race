@@ -6,10 +6,16 @@ on:
     # The first one that runs makes the day's videos (~10 min, then it waits for YouTube's quota reset at
     # midnight Pacific if needed); every later one sees the day is done and skips in seconds.
     - cron: "23 3-12 * * *"
-  workflow_dispatch: {}     # "Run workflow" button for manual runs
+  workflow_dispatch:         # "Run workflow" button for manual runs; the daily-timer also starts it this way
+    inputs:
+      auto:
+        description: "Started by the timer (skip if today is already done)"
+        required: false
+        default: ""
 
 permissions:
   contents: write            # lets the agent save its memory (data/) back to the repo
+  actions: write             # lets it restart the daily-timer chain
 
 concurrency:
   group: agent-memory        # never run at the same time as the engagement agent
@@ -48,6 +54,7 @@ jobs:
           STYLES: ${{ vars.STYLES || '3d,2d,2d,3d,2d' }}
           UPLOAD: ${{ vars.UPLOAD || '1' }}
           QUOTA_UNITS: ${{ vars.QUOTA_UNITS || '10000' }}
+          AUTO_RUN: ${{ inputs.auto }}
         run: python daily.py
       - name: Save agent memory
         if: always()
@@ -58,6 +65,18 @@ jobs:
           git commit -m "agent memory: daily run $(date -u +%F)" || echo "nothing to save"
           git pull --rebase --autostash || true
           git push || echo "push failed"
+
+      - name: Keep the daily timer running
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-timer.yml --json status -q '[.[] | select(.status != "completed")] | length' || echo 0)
+          if [ "$busy" = "0" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/daily-timer.yml/dispatches" -f ref=main && echo "timer started"
+          else
+            echo "timer already running"
+          fi
 
       - uses: actions/upload-artifact@v4
         if: always()

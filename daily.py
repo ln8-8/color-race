@@ -119,7 +119,8 @@ def main():
     max_3d = int(os.environ.get("MAX_3D", "2"))                        # 3D takes ~20 min each to render
     videos, state = brain.load_videos(), brain.load_state()
     # a delayed scheduled run must not redo a day that is already done (manual runs always go ahead)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and state.get("last_daily") == today.isoformat():
+    auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AUTO_RUN")
+    if auto and state.get("last_daily") == today.isoformat():
         print(f"== {today} already done earlier today - skipping this scheduled run")
         return
     print(f"== {today}: {len(times)} shorts + {len(long_times)} long videos ({long_format}), upload={do_upload}, "
