@@ -57,6 +57,27 @@ def main():
         if vid in by_id:
             by_id[vid]["retention"] = r
 
+    # --- once a video is public: first comment ("which country did you pick?") + add it to its playlist.
+    # (YouTube refuses comments on scheduled/private videos, so daily.py can't always do this at upload time.)
+    for v in [v for v in recent if age_days(v) <= 7 and v.get("video_id") in stats and v.get("format") == "factory"]:
+        if age_days(v) < 0 or brain.engage_budget(state) < 200:
+            continue
+        if not v.get("starter"):
+            try:
+                yt.post_comment(v["video_id"], "Which country did you pick? 👇 Comment it before level 1 ends!")
+                v["starter"] = True
+                brain.spend(state, 50)
+            except Exception as e:  # noqa: BLE001
+                print("starter comment failed:", str(e)[:150])
+        if not v.get("playlist"):
+            try:
+                yt.add_to_playlist(v["video_id"], "Country Marble Races 🌍 Shorts" if v.get("kind") != "long"
+                                   else "Every Country in the World 🌍 Full Races", state)
+                v["playlist"] = True
+                brain.spend(state, 100)
+            except Exception as e:  # noqa: BLE001
+                print("playlist failed:", str(e)[:150])
+
     # --- reply to new comments (newest videos first)
     replied = set(state["replied"])
     n, max_replies = 0, int(os.environ.get("MAX_REPLIES", "25"))

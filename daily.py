@@ -158,9 +158,9 @@ def main():
         day_winners.add(m["winner"])
         used_paths.append(m["paths"])
         return fseed
-    # Google's quota review (Nov 2026) cut the upload cost from 1,600 units to 1, so the starter comment now fits
+    # Google's quota review (Nov 2026) cut the upload cost from 1,600 units to 1
     upload_units = int(os.environ.get("UPLOAD_UNITS", "1"))
-    starter = upload_units < 100 or int(os.environ.get("QUOTA_UNITS", "10000")) >= 15000
+    starter = False     # YouTube refuses comments on scheduled videos: engage.py posts it once the video is public
 
     def remember(entry, kind, extra):
         if entry.get("video_id"):
@@ -173,6 +173,7 @@ def main():
                     from upload import add_to_playlist
                     add_to_playlist(entry["video_id"], "Country Marble Races 🌍 Shorts" if kind != "long"
                                     else "Every Country in the World 🌍 Full Races", state)
+                    rec["playlist"] = True
                     brain.spend(state, 100)
                 except Exception as e:  # noqa: BLE001
                     print("   (playlist skipped:", str(e)[:120], ")")
