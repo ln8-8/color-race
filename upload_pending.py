@@ -55,7 +55,7 @@ def main(root="pending"):
                 print(f"!! YouTube limit still reached ({str(ex)[:160]}) - try again later")
                 break
             raise
-        brain.spend(state, 1600)
+        brain.spend(state, int(os.environ.get("UPLOAD_UNITS", "1")))
         if e["kind"] == "long" and e.get("thumbnail"):
             thumb = os.path.join(os.path.dirname(e["_path"]), os.path.basename(e["thumbnail"]))
             try:

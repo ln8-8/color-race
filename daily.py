@@ -158,14 +158,16 @@ def main():
         day_winners.add(m["winner"])
         used_paths.append(m["paths"])
         return fseed
-    starter = int(os.environ.get("QUOTA_UNITS", "10000")) >= 15000      # first comment only when quota allows
+    # Google's quota review (Nov 2026) cut the upload cost from 1,600 units to 1, so the starter comment now fits
+    upload_units = int(os.environ.get("UPLOAD_UNITS", "1"))
+    starter = upload_units < 100 or int(os.environ.get("QUOTA_UNITS", "10000")) >= 15000
 
     def remember(entry, kind, extra):
         if entry.get("video_id"):
             rec = {"video_id": entry["video_id"], "kind": kind, "title": entry.get("title"),
                    "published": entry["publish_at"] if entry["publish_at"] != "now" else now.isoformat(), **extra}
             videos.append(rec)
-            brain.spend(state, 1600)
+            brain.spend(state, upload_units)
             if starter:
                 try:
                     from upload import post_comment
@@ -269,7 +271,7 @@ def main():
 
     # ---- YouTube's daily quota resets at midnight Pacific time. If the previous run already uploaded during
     # this Pacific day (e.g. it ran late), wait for the reset instead of hitting the quota after 2-3 uploads.
-    if do_upload and jobs and state.get("uploads_done_pt") == brain.pt_today():
+    if do_upload and jobs and upload_units >= 100 and state.get("uploads_done_pt") == brain.pt_today():
         nxt = dt.datetime.combine(dt.datetime.now(brain.PT).date() + dt.timedelta(days=1), dt.time(0, 3), tzinfo=brain.PT)
         wait = (nxt - dt.datetime.now(dt.timezone.utc)).total_seconds()
         if 0 < wait < 5 * 3600:
