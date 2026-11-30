@@ -102,6 +102,19 @@ def comment_threads(video_id, max_results=50):
     return r.get("items", [])
 
 
+def add_to_playlist(video_id, title, state):
+    """Adds the video to the channel playlist `title` (created once, its id remembered in state).
+    Playlists keep viewers watching the next race, which YouTube rewards."""
+    pls = state.setdefault("playlists", {})
+    if title not in pls:
+        r = youtube().playlists().insert(part="snippet,status", body={
+            "snippet": {"title": title, "description": "A new country marble race every day. Find your country! 🌍"},
+            "status": {"privacyStatus": "public"}}).execute()
+        pls[title] = r["id"]
+    youtube().playlistItems().insert(part="snippet", body={"snippet": {
+        "playlistId": pls[title], "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
+
+
 # ---------------------------------------------------------------- writing comments
 def reply(parent_id, text):
     youtube().comments().insert(part="snippet", body={"snippet": {"parentId": parent_id, "textOriginal": text}}).execute()

@@ -1,7 +1,7 @@
 """The daily agent: renders today's Shorts + long videos and uploads/schedules them on YouTube.
 
 Env vars (all optional):
-  SHORT_TIMES_UTC  HH:MM list, one Short per time       (default "08:00,11:00,14:00,17:00,20:00")
+  SHORT_TIMES_UTC  HH:MM list, one Short per time       (default "08:00,13:00,18:00")
   LONG_TIMES_UTC   HH:MM list, one long video per time  (default "15:00,19:00"; "off" = none)
   LONG_FORMAT      "factory" (all countries, 2-3 min, default) or "tournament" (color race tournament)
   SHORT_FORMAT     "countries" (default): every Short is a country race, each in a different place
@@ -105,7 +105,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
     day = (today - EPOCH).days
-    times = [t.strip() for t in os.environ.get("SHORT_TIMES_UTC", "08:00,11:00,14:00,17:00,20:00").split(",") if t.strip()]
+    times = [t.strip() for t in os.environ.get("SHORT_TIMES_UTC", "08:00,13:00,18:00").split(",") if t.strip()]
     long_raw = os.environ.get("LONG_TIMES_UTC", os.environ.get("LONG_TIME_UTC", "15:00,19:00")).strip()
     long_times = [] if long_raw == "off" else [t.strip() for t in long_raw.split(",") if t.strip()]
     long_format = os.environ.get("LONG_FORMAT", "factory")
@@ -119,7 +119,8 @@ def main():
     max_3d = int(os.environ.get("MAX_3D", "2"))                        # 3D takes ~20 min each to render
     videos, state = brain.load_videos(), brain.load_state()
     # a delayed scheduled run must not redo a day that is already done (manual runs always go ahead)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and state.get("last_daily") == today.isoformat():
+    auto = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("AUTO_RUN")
+    if auto and state.get("last_daily") == today.isoformat():
         print(f"== {today} already done earlier today - skipping this scheduled run")
         return
     print(f"== {today}: {len(times)} shorts + {len(long_times)} long videos ({long_format}), upload={do_upload}, "
@@ -157,14 +158,24 @@ def main():
         day_winners.add(m["winner"])
         used_paths.append(m["paths"])
         return fseed
-    starter = int(os.environ.get("QUOTA_UNITS", "10000")) >= 15000      # first comment only when quota allows
+    # Google's quota review (Nov 2026) cut the upload cost from 1,600 units to 1, so the starter comment now fits
+    upload_units = int(os.environ.get("UPLOAD_UNITS", "1"))
+    starter = upload_units < 100 or int(os.environ.get("QUOTA_UNITS", "10000")) >= 15000
 
     def remember(entry, kind, extra):
         if entry.get("video_id"):
             rec = {"video_id": entry["video_id"], "kind": kind, "title": entry.get("title"),
                    "published": entry["publish_at"] if entry["publish_at"] != "now" else now.isoformat(), **extra}
             videos.append(rec)
-            brain.spend(state, 1600)
+            brain.spend(state, upload_units)
+            if upload_units < 100 and extra.get("format") == "factory":
+                try:
+                    from upload import add_to_playlist
+                    add_to_playlist(entry["video_id"], "Country Marble Races 🌍 Shorts" if kind != "long"
+                                    else "Every Country in the World 🌍 Full Races", state)
+                    brain.spend(state, 100)
+                except Exception as e:  # noqa: BLE001
+                    print("   (playlist skipped:", str(e)[:120], ")")
             if starter:
                 try:
                     from upload import post_comment
@@ -212,7 +223,7 @@ def main():
                 world = next_place(i, rng)
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
-                fseed = fresh_seed(seed, 32, "portrait", 24, 36, 10)      # pre-tested: flows smoothly, fresh winner
+                fseed = fresh_seed(seed, 32, "portrait", 22, 30, 10)      # pre-tested: flows smoothly, fresh winner
                 path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
@@ -268,7 +279,7 @@ def main():
 
     # ---- YouTube's daily quota resets at midnight Pacific time. If the previous run already uploaded during
     # this Pacific day (e.g. it ran late), wait for the reset instead of hitting the quota after 2-3 uploads.
-    if do_upload and jobs and state.get("uploads_done_pt") == brain.pt_today():
+    if do_upload and jobs and upload_units >= 100 and state.get("uploads_done_pt") == brain.pt_today():
         nxt = dt.datetime.combine(dt.datetime.now(brain.PT).date() + dt.timedelta(days=1), dt.time(0, 3), tzinfo=brain.PT)
         wait = (nxt - dt.datetime.now(dt.timezone.utc)).total_seconds()
         if 0 < wait < 5 * 3600:
