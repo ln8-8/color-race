@@ -4,7 +4,7 @@
   "kind": "short",
   "published": "2026-11-25T17:00:12Z",
   "stats": {
-   "views": 19,
+   "views": 20,
    "likes": 4,
    "comments": 0
   },
@@ -178,7 +178,7 @@
    "RED"
   ],
   "stats": {
-   "views": 1211,
+   "views": 1213,
    "likes": 8,
    "comments": 0
   }
@@ -262,7 +262,7 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1158,
+   "views": 1159,
    "likes": 10,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 110,
+   "views": 114,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 149,
+   "views": 161,
    "likes": 3,
    "comments": 0
   }
@@ -2349,7 +2349,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 1238,
+   "views": 1239,
    "likes": 9,
    "comments": 0
   }
@@ -2525,7 +2525,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1255,
+   "views": 1262,
    "likes": 4,
    "comments": 0
   }
@@ -2701,7 +2701,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 992,
+   "views": 993,
    "likes": 11,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 20,
+   "views": 21,
    "likes": 2,
    "comments": 0
   }
@@ -2920,7 +2920,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 24,
+   "views": 25,
    "likes": 3,
    "comments": 0
   }
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 161,
+   "views": 164,
    "likes": 4,
    "comments": 0
   }
@@ -4920,7 +4920,7 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 151,
+   "views": 158,
    "likes": 5,
    "comments": 0
   }
@@ -5096,7 +5096,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1016,
+   "views": 1022,
    "likes": 10,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1023,
+   "views": 1061,
    "likes": 5,
    "comments": 0
   }
@@ -5450,7 +5450,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 978,
+   "views": 984,
    "likes": 6,
    "comments": 0
   }
@@ -5627,7 +5627,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 15,
+   "views": 16,
    "likes": 1,
    "comments": 0
   }
@@ -5804,7 +5804,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 12,
+   "views": 14,
    "likes": 1,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 36,
+   "views": 48,
    "likes": 0,
    "comments": 0
   }
@@ -7804,7 +7804,7 @@
    "SAMOA"
   ],
   "stats": {
-   "views": 60,
+   "views": 68,
    "likes": 1,
    "comments": 0
   }
@@ -7980,7 +7980,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 972,
+   "views": 1264,
    "likes": 6,
    "comments": 0
   }
@@ -8156,7 +8156,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 972,
+   "views": 1197,
    "likes": 4,
    "comments": 0
   }
@@ -8332,7 +8332,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1063,
+   "views": 1073,
    "likes": 7,
    "comments": 0
   }
@@ -8508,7 +8508,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 16,
+   "views": 17,
    "likes": 2,
    "comments": 0
   }
@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 18,
+   "views": 35,
    "likes": 0,
    "comments": 0
   }
@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 33,
+   "views": 87,
    "likes": 0,
    "comments": 0
   }
@@ -10684,8 +10684,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 974,
-   "likes": 6,
+   "views": 985,
+   "likes": 8,
    "comments": 1
   }
  },
@@ -10860,8 +10860,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 748,
-   "likes": 6,
+   "views": 826,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -11036,8 +11036,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 731,
-   "likes": 2,
+   "views": 898,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -11045,7 +11045,7 @@
   "video_id": "kCP-9o1AOaM",
   "kind": "long",
   "title": "197 Countries vs the Zapper… Who Wins? 🏆",
-  "published": "2026-12-01T15:00:00Z",
+  "published": "2026-12-01T15:00:06Z",
   "format": "factory",
   "style": "factory-long",
   "world": "neon",
@@ -12034,7 +12034,12 @@
    "MOROCCO",
    "ALGERIA",
    "PALESTINE"
-  ]
+  ],
+  "stats": {
+   "views": 11,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "u2K2Xc36wt8",
@@ -13029,13 +13034,18 @@
    "PAKISTAN",
    "SERBIA",
    "IRELAND"
-  ]
+  ],
+  "stats": {
+   "views": 6,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "23tBSBC1jQo",
   "kind": "short",
   "title": "The Chocolate Decides the Champion! 🍭 #shorts",
-  "published": "2026-12-01T08:00:00Z",
+  "published": "2026-12-01T08:00:08Z",
   "style": "2d",
   "world": "candy",
   "character": "flags",
@@ -13200,13 +13210,18 @@
    "FRANCE",
    "CANADA"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 1059,
+   "likes": 4,
+   "comments": 0
+  }
  },
  {
   "video_id": "y4KmfYoZp-Y",
   "kind": "short",
   "title": "I Bet Your Country Falls Into the Piranha River 🌴 #shorts",
-  "published": "2026-12-01T13:00:00Z",
+  "published": "2026-12-01T13:00:16Z",
   "style": "2d",
   "world": "jungle",
   "character": "flags",
@@ -13371,13 +13386,18 @@
    "LITHUANIA",
    "INDIA"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 112,
+   "likes": 1,
+   "comments": 0
+  }
  },
  {
   "video_id": "EtgC15RR31Y",
   "kind": "short",
   "title": "Pick a Color! Only ONE Survives 🏁 #shorts",
-  "published": "2026-12-01T18:00:00Z",
+  "published": "2026-12-01T18:00:39Z",
   "style": "3d",
   "world": "stadium",
   "character": "marble",
@@ -13409,6 +13429,11 @@
    "RED",
    "YELLOW",
    "PURPLE"
-  ]
+  ],
+  "stats": {
+   "views": 129,
+   "likes": 1,
+   "comments": 0
+  }
  }
 ]
