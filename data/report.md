@@ -1,60 +1,61 @@
-# Channel report — 2026-12-02
+# Channel report — 2026-12-03
 
-**33 Shorts + 12 long videos tracked · 26,113 total views**
+**39 Shorts + 16 long videos tracked · 29,427 total views**
 
 ## Character
 
 | option | videos | avg views | best |
 |---|---|---|---|
 | jelly | 1 | 1,239 | 1,239 |
-| person | 1 | 1,213 | 1,213 |
-| duck | 1 | 1,209 | 1,209 |
-| flags | 17 | 753 | 1,264 |
-| car | 2 | 590 | 1,159 |
-| marble | 2 | 73 | 129 |
+| person | 1 | 1,214 | 1,214 |
+| duck | 1 | 1,210 | 1,210 |
+| flags | 22 | 698 | 1,265 |
+| car | 2 | 591 | 1,160 |
+| marble | 3 | 261 | 765 |
 
 ## Place
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| snow | 1 | 1,213 | 1,213 |
-| forest | 1 | 1,159 | 1,159 |
-| sea | 2 | 1,067 | 1,073 |
-| candy | 4 | 1,044 | 1,197 |
-| stadium | 2 | 684 | 1,239 |
-| volcano | 2 | 640 | 1,264 |
-| city | 2 | 615 | 1,209 |
-| factory | 4 | 574 | 1,262 |
-| jungle | 2 | 548 | 985 |
-| neon | 2 | 500 | 984 |
-| space | 2 | 420 | 826 |
+| snow | 1 | 1,214 | 1,214 |
+| forest | 1 | 1,160 | 1,160 |
+| candy | 5 | 1,058 | 1,203 |
+| stadium | 2 | 1,002 | 1,239 |
+| sea | 3 | 718 | 1,080 |
+| volcano | 2 | 642 | 1,265 |
+| space | 3 | 627 | 941 |
+| city | 2 | 616 | 1,210 |
+| neon | 2 | 504 | 989 |
+| jungle | 3 | 488 | 1,053 |
+| factory | 5 | 459 | 1,262 |
+| desert | 1 | 0 | 0 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 16 | 820 | 1,264 |
-| 3d | 4 | 650 | 1,239 |
-| factory | 4 | 519 | 1,061 |
+| 2d | 21 | 745 | 1,265 |
+| 3d | 5 | 647 | 1,239 |
+| factory | 4 | 525 | 1,080 |
 
 ## 3D camera
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| behind | 3 | 859 | 1,239 |
-| cinematic | 1 | 21 | 21 |
+| behind | 4 | 804 | 1,239 |
+| cinematic | 1 | 22 | 22 |
 
 ## Top 10 videos
 
 | views | likes | avg % viewed | video |
 |---|---|---|---|
-| 1,264 | 6 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
+| 1,265 | 6 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
 | 1,262 | 4 | - | [Country Ball Elimination — Who Wins? 🏆 #shorts](https://youtu.be/ASwL97Bgx5Q) |
 | 1,251 | 11 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/1rC3YhM4gws) |
 | 1,239 | 9 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/oPMe8oqY_3o) |
 | 1,226 | 14 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/rrbFcotMdNo) |
-| 1,213 | 8 | - | [Only One Makes It Out Alive… Pick a Color! 💥 #shor](https://youtu.be/uibepjZ3cF4) |
-| 1,210 | 9 | - | [Choose Your Tiny Cars… Who Makes It? 😱 #shorts](https://youtu.be/EoBcFR4ksEk) |
+| 1,214 | 8 | - | [Only One Makes It Out Alive… Pick a Color! 💥 #shor](https://youtu.be/uibepjZ3cF4) |
+| 1,212 | 9 | - | [Choose Your Tiny Cars… Who Makes It? 😱 #shorts](https://youtu.be/EoBcFR4ksEk) |
+| 1,210 | 5 | - | [Choose Your Ducks… Who Makes It? 😱 #shorts](https://youtu.be/11HyiFtxYSY) |
 | 1,209 | 14 | - | [Tiny Cars vs Lightning & Traps — Pick One! ⚡ #shor](https://youtu.be/6QXbsKT8hJw) |
-| 1,209 | 5 | - | [Choose Your Ducks… Who Makes It? 😱 #shorts](https://youtu.be/11HyiFtxYSY) |
-| 1,207 | 12 | - | [Meteors vs Ducks — Pick Your Survivor! ☄️ #shorts](https://youtu.be/agyIEcDxHGo) |
+| 1,208 | 12 | - | [Meteors vs Ducks — Pick Your Survivor! ☄️ #shorts](https://youtu.be/agyIEcDxHGo) |
