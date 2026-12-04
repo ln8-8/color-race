@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 129,
+   "views": 131,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 216,
+   "views": 219,
    "likes": 4,
    "comments": 0
   }
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 174,
+   "views": 178,
    "likes": 4,
    "comments": 0
   }
@@ -4920,7 +4920,7 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 167,
+   "views": 168,
    "likes": 5,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 55,
+   "views": 58,
    "likes": 0,
    "comments": 0
   }
@@ -8156,7 +8156,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1209,
+   "views": 1210,
    "likes": 5,
    "comments": 0
   }
@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 102,
+   "views": 107,
    "likes": 1,
    "comments": 0
   }
@@ -10684,7 +10684,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1061,
+   "views": 1062,
    "likes": 9,
    "comments": 1
   }
@@ -13212,7 +13212,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1139,
+   "views": 1140,
    "likes": 5,
    "comments": 0
   }
@@ -14431,7 +14431,7 @@
    "COSTA RICA"
   ],
   "stats": {
-   "views": 43,
+   "views": 46,
    "likes": 0,
    "comments": 0
   }
@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 35,
+   "views": 48,
    "likes": 0,
    "comments": 0
   }
@@ -15607,7 +15607,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 948,
+   "views": 950,
    "likes": 3,
    "comments": 0
   }
@@ -15783,8 +15783,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 899,
-   "likes": 5,
+   "views": 1060,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -15959,7 +15959,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 24,
+   "views": 36,
    "likes": 3,
    "comments": 0
   }
@@ -16959,7 +16959,7 @@
    "CHINA"
   ],
   "stats": {
-   "views": 16,
+   "views": 31,
    "likes": 0,
    "comments": 0
   }
@@ -17959,7 +17959,7 @@
    "MADAGASCAR"
   ],
   "stats": {
-   "views": 0,
+   "views": 13,
    "likes": 0,
    "comments": 0
   }
@@ -18178,7 +18178,7 @@
    "PINK"
   ],
   "stats": {
-   "views": 558,
+   "views": 664,
    "likes": 3,
    "comments": 0
   }
@@ -18354,16 +18354,16 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1069,
+   "views": 1085,
    "likes": 3,
-   "comments": 1
+   "comments": 2
   }
  },
  {
   "video_id": "4tnRr4aDB6U",
   "kind": "long",
   "title": "Every Country in the World vs the Chocolate 🌍 Who Survives?",
-  "published": "2026-12-04T05:48:47Z",
+  "published": "2026-12-04T15:00:32Z",
   "format": "factory",
   "style": "factory-long",
   "world": "candy",
@@ -19354,7 +19354,7 @@
    "SRI LANKA"
   ],
   "stats": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   }
@@ -20363,7 +20363,7 @@
   "video_id": "xDH_4Qlqy9I",
   "kind": "short",
   "title": "Color Survival Race #1012 — Pick Now! #shorts",
-  "published": "2026-12-04T05:48:56Z",
+  "published": "2026-12-04T08:00:22Z",
   "style": "3d",
   "world": "snow",
   "character": "duck",
@@ -20401,8 +20401,8 @@
    "BLACK"
   ],
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 487,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -20410,7 +20410,7 @@
   "video_id": "pe83gcm2b4Q",
   "kind": "short",
   "title": "Meteors vs Ducks — Pick Your Survivor! ☄️ #shorts",
-  "published": "2026-12-04T05:48:58Z",
+  "published": "2026-12-04T13:00:28Z",
   "style": "3d",
   "world": "desert",
   "character": "duck",
@@ -20448,8 +20448,8 @@
    "WHITE"
   ],
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 256,
+   "likes": 1,
    "comments": 0
   }
  },

@@ -1,6 +1,6 @@
 # Channel report — 2026-12-04
 
-**42 Shorts + 18 long videos tracked · 32,733 total views**
+**42 Shorts + 18 long videos tracked · 33,839 total views**
 
 ## Character
 
@@ -8,42 +8,42 @@
 |---|---|---|---|
 | jelly | 1 | 1,241 | 1,241 |
 | person | 1 | 1,215 | 1,215 |
-| flags | 23 | 774 | 1,270 |
+| flags | 23 | 783 | 1,270 |
+| duck | 3 | 651 | 1,211 |
 | car | 2 | 594 | 1,163 |
-| marble | 3 | 492 | 899 |
-| duck | 3 | 404 | 1,211 |
+| marble | 3 | 527 | 899 |
 
 ## Place
 
 | option | videos | avg views | best |
 |---|---|---|---|
 | forest | 1 | 1,163 | 1,163 |
+| candy | 5 | 1,096 | 1,210 |
 | stadium | 2 | 1,070 | 1,241 |
-| candy | 5 | 1,063 | 1,209 |
-| sea | 4 | 807 | 1,081 |
+| snow | 2 | 851 | 1,215 |
+| sea | 4 | 811 | 1,085 |
 | factory | 5 | 675 | 1,264 |
 | volcano | 2 | 644 | 1,270 |
-| space | 3 | 632 | 948 |
+| space | 3 | 632 | 950 |
 | city | 2 | 618 | 1,211 |
-| snow | 2 | 608 | 1,215 |
-| jungle | 3 | 570 | 1,061 |
+| jungle | 3 | 574 | 1,062 |
 | neon | 2 | 508 | 991 |
-| desert | 2 | 279 | 558 |
+| desert | 2 | 460 | 664 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 22 | 823 | 1,270 |
-| 3d | 7 | 562 | 1,241 |
+| 2d | 22 | 832 | 1,270 |
+| 3d | 7 | 683 | 1,241 |
 | factory | 4 | 527 | 1,081 |
 
 ## 3D camera
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| behind | 5 | 782 | 1,241 |
-| cinematic | 2 | 12 | 24 |
+| behind | 5 | 900 | 1,241 |
+| cinematic | 2 | 140 | 256 |
 
 ## Top 10 videos
 
@@ -58,4 +58,4 @@
 | 1,212 | 9 | - | [Choose Your Tiny Cars… Who Makes It? 😱 #shorts](https://youtu.be/EoBcFR4ksEk) |
 | 1,211 | 5 | - | [Choose Your Ducks… Who Makes It? 😱 #shorts](https://youtu.be/11HyiFtxYSY) |
 | 1,210 | 14 | - | [Tiny Cars vs Lightning & Traps — Pick One! ⚡ #shor](https://youtu.be/6QXbsKT8hJw) |
-| 1,209 | 5 | - | [Country Ball Elimination: Candy Factory Edition 🏆 ](https://youtu.be/eonYDdg-tSo) |
+| 1,210 | 5 | - | [Country Ball Elimination: Candy Factory Edition 🏆 ](https://youtu.be/eonYDdg-tSo) |
