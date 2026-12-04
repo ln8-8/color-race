@@ -4,7 +4,7 @@
   "kind": "short",
   "published": "2026-11-25T17:00:12Z",
   "stats": {
-   "views": 20,
+   "views": 23,
    "likes": 4,
    "comments": 0
   },
@@ -15,7 +15,7 @@
   "kind": "short",
   "published": "2026-11-25T14:00:12Z",
   "stats": {
-   "views": 1194,
+   "views": 1195,
    "likes": 13,
    "comments": 0
   },
@@ -26,7 +26,7 @@
   "kind": "short",
   "published": "2026-11-25T11:00:28Z",
   "stats": {
-   "views": 1209,
+   "views": 1210,
    "likes": 14,
    "comments": 0
   },
@@ -178,7 +178,7 @@
    "RED"
   ],
   "stats": {
-   "views": 1214,
+   "views": 1215,
    "likes": 8,
    "comments": 0
   }
@@ -225,7 +225,7 @@
    "ORANGE"
   ],
   "stats": {
-   "views": 1210,
+   "views": 1211,
    "likes": 5,
    "comments": 0
   }
@@ -262,7 +262,7 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1160,
+   "views": 1163,
    "likes": 10,
    "comments": 0
   }
@@ -308,7 +308,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 18,
+   "views": 19,
    "likes": 3,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 123,
+   "views": 129,
    "likes": 5,
    "comments": 0
   }
@@ -2306,8 +2306,8 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 177,
-   "likes": 3,
+   "views": 216,
+   "likes": 4,
    "comments": 0
   }
  },
@@ -2349,7 +2349,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 1239,
+   "views": 1241,
    "likes": 9,
    "comments": 0
   }
@@ -2525,7 +2525,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1262,
+   "views": 1264,
    "likes": 4,
    "comments": 0
   }
@@ -2701,7 +2701,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 994,
+   "views": 996,
    "likes": 11,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 22,
+   "views": 24,
    "likes": 3,
    "comments": 0
   }
@@ -2920,7 +2920,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 25,
+   "views": 30,
    "likes": 3,
    "comments": 0
   }
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 166,
+   "views": 174,
    "likes": 4,
    "comments": 0
   }
@@ -4920,7 +4920,7 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 162,
+   "views": 167,
    "likes": 5,
    "comments": 0
   }
@@ -5096,7 +5096,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1022,
+   "views": 1026,
    "likes": 10,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1080,
+   "views": 1081,
    "likes": 5,
    "comments": 0
   }
@@ -5450,7 +5450,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 989,
+   "views": 991,
    "likes": 6,
    "comments": 0
   }
@@ -5627,7 +5627,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 16,
+   "views": 18,
    "likes": 1,
    "comments": 0
   }
@@ -5804,7 +5804,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 14,
+   "views": 17,
    "likes": 1,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 50,
+   "views": 55,
    "likes": 0,
    "comments": 0
   }
@@ -7980,7 +7980,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1265,
+   "views": 1270,
    "likes": 6,
    "comments": 0
   }
@@ -8156,8 +8156,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1203,
-   "likes": 4,
+   "views": 1209,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -8332,7 +8332,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1075,
+   "views": 1078,
    "likes": 7,
    "comments": 0
   }
@@ -8508,7 +8508,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 20,
+   "views": 25,
    "likes": 3,
    "comments": 0
   }
@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 39,
+   "views": 40,
    "likes": 0,
    "comments": 0
   }
@@ -10684,7 +10684,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1053,
+   "views": 1061,
    "likes": 9,
    "comments": 1
   }
@@ -10860,7 +10860,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 927,
+   "views": 930,
    "likes": 9,
    "comments": 0
   }
@@ -11036,7 +11036,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1039,
+   "views": 1044,
    "likes": 5,
    "comments": 0
   }
@@ -12036,7 +12036,7 @@
    "PALESTINE"
   ],
   "stats": {
-   "views": 43,
+   "views": 46,
    "likes": 1,
    "comments": 0
   }
@@ -13212,7 +13212,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1132,
+   "views": 1139,
    "likes": 5,
    "comments": 0
   }
@@ -13388,7 +13388,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 401,
+   "views": 624,
    "likes": 4,
    "comments": 0
   }
@@ -13431,8 +13431,8 @@
    "PURPLE"
   ],
   "stats": {
-   "views": 765,
-   "likes": 4,
+   "views": 899,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -14431,7 +14431,7 @@
    "COSTA RICA"
   ],
   "stats": {
-   "views": 8,
+   "views": 43,
    "likes": 0,
    "comments": 0
   }
@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 2,
+   "views": 35,
    "likes": 0,
    "comments": 0
   }
@@ -15607,8 +15607,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 941,
-   "likes": 2,
+   "views": 948,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -15783,8 +15783,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 892,
-   "likes": 3,
+   "views": 899,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -15959,8 +15959,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 11,
-   "likes": 0,
+   "views": 24,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -15968,7 +15968,7 @@
   "video_id": "g3-E34eeEZI",
   "kind": "long",
   "title": "197 Country Balls Elimination: Candy Factory Edition — Find Your Country! 🏁",
-  "published": "2026-12-03T03:17:20Z",
+  "published": "2026-12-03T15:00:02Z",
   "format": "factory",
   "style": "factory-long",
   "world": "candy",
@@ -16959,7 +16959,7 @@
    "CHINA"
   ],
   "stats": {
-   "views": 0,
+   "views": 16,
    "likes": 0,
    "comments": 0
   }
@@ -16968,7 +16968,7 @@
   "video_id": "dNyHbBzVhWA",
   "kind": "long",
   "title": "197 Countries Marble Race in the Space Station — Find Yours! 🚀",
-  "published": "2026-12-03T03:17:26Z",
+  "published": "2026-12-03T19:00:10Z",
   "format": "factory",
   "style": "factory-long",
   "world": "space",
@@ -17968,7 +17968,7 @@
   "video_id": "w2VlsRfJfPs",
   "kind": "short",
   "title": "Can Your Country Escape the Factory? 🏭 #shorts",
-  "published": "2026-12-03T03:17:31Z",
+  "published": "2026-12-03T08:00:32Z",
   "style": "2d",
   "world": "factory",
   "character": "flags",
@@ -18135,8 +18135,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 1066,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -18144,7 +18144,7 @@
   "video_id": "BXeEnhEAHO0",
   "kind": "short",
   "title": "Color Survival Race #1010 — Pick Now! #shorts",
-  "published": "2026-12-03T03:17:34Z",
+  "published": "2026-12-03T13:00:23Z",
   "style": "3d",
   "world": "desert",
   "character": "marble",
@@ -18178,8 +18178,8 @@
    "PINK"
   ],
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 558,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -18187,7 +18187,7 @@
   "video_id": "lGeJkbtIZUg",
   "kind": "short",
   "title": "Which Country Survives the Deep Sea? 🦈 #shorts",
-  "published": "2026-12-03T03:17:38Z",
+  "published": "2026-12-03T18:00:17Z",
   "style": "2d",
   "world": "sea",
   "character": "flags",
@@ -18354,16 +18354,16 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 0,
-   "likes": 0,
-   "comments": 0
+   "views": 1069,
+   "likes": 3,
+   "comments": 1
   }
  },
  {
   "video_id": "4tnRr4aDB6U",
   "kind": "long",
   "title": "Every Country in the World vs the Chocolate 🌍 Who Survives?",
-  "published": "2026-12-04T15:00:00Z",
+  "published": "2026-12-04T05:48:47Z",
   "format": "factory",
   "style": "factory-long",
   "world": "candy",
@@ -19352,13 +19352,18 @@
    "TONGA",
    "KYRGYZSTAN",
    "SRI LANKA"
-  ]
+  ],
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "oqkfiXH6fmU",
   "kind": "long",
   "title": "ALL 197 COUNTRIES in the Jungle Temple — Only ONE Survives! 🌍🌴",
-  "published": "2026-12-04T19:00:00Z",
+  "published": "2026-12-04T05:48:51Z",
   "format": "factory",
   "style": "factory-long",
   "world": "jungle",
@@ -20347,13 +20352,18 @@
    "UGANDA",
    "ESWATINI",
    "GAMBIA"
-  ]
+  ],
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "xDH_4Qlqy9I",
   "kind": "short",
   "title": "Color Survival Race #1012 — Pick Now! #shorts",
-  "published": "2026-12-04T08:00:00Z",
+  "published": "2026-12-04T05:48:56Z",
   "style": "3d",
   "world": "snow",
   "character": "duck",
@@ -20389,13 +20399,18 @@
    "PURPLE",
    "WHITE",
    "BLACK"
-  ]
+  ],
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "pe83gcm2b4Q",
   "kind": "short",
   "title": "Meteors vs Ducks — Pick Your Survivor! ☄️ #shorts",
-  "published": "2026-12-04T13:00:00Z",
+  "published": "2026-12-04T05:48:58Z",
   "style": "3d",
   "world": "desert",
   "character": "duck",
@@ -20431,13 +20446,18 @@
    "CYAN",
    "RED",
    "WHITE"
-  ]
+  ],
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "jLaAk7pf7p0",
   "kind": "short",
   "title": "Can Your Country Escape the Deep Sea? 🦈 #shorts",
-  "published": "2026-12-04T18:00:00Z",
+  "published": "2026-12-04T05:49:01Z",
   "style": "2d",
   "world": "sea",
   "character": "flags",
@@ -20602,6 +20622,11 @@
    "KAZAKHSTAN",
    "UK"
   ],
-  "format": "factory"
+  "format": "factory",
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
