@@ -111,6 +111,8 @@ def add_to_playlist(video_id, title, state):
             "snippet": {"title": title, "description": "A new country marble race every day. Find your country! 🌍"},
             "status": {"privacyStatus": "public"}}).execute()
         pls[title] = r["id"]
+        import time
+        time.sleep(10)          # a brand-new playlist is not ready for items right away (409)
     youtube().playlistItems().insert(part="snippet", body={"snippet": {
         "playlistId": pls[title], "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
 
