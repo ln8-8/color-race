@@ -114,7 +114,8 @@ def main():
     short_format = os.environ.get("SHORT_FORMAT", "countries")
     world_cup = os.environ.get("WORLD_CUP", "1") != "0"
     # "marble" (default): Algodoo-style scrolling marble run; "factory": the old flag-factory machine
-    short_engine = marble2d if os.environ.get("SHORT_STYLE", "marble") == "marble" else factory2d           # Shorts are rounds of the weekly Country World Cup
+    short_engine = marble2d if os.environ.get("SHORT_STYLE", "marble") == "marble" else factory2d
+    long_engine = marble2d if os.environ.get("LONG_STYLE", "marble") == "marble" else factory2d           # Shorts are rounds of the weekly Country World Cup
     styles = [x.strip() for x in os.environ.get("STYLES", "3d,2d,2d,3d,2d").split(",") if x.strip()]
     if short_format == "countries":
         styles = ["2d"]
@@ -287,14 +288,14 @@ def main():
             else:
                 place = next_place(5 + j, random.Random(lseed))
                 print(f"   -> all countries in: {place}", flush=True)
-                fseed = fresh_seed(lseed, 999, "landscape", 120, 180, 20)        # pre-tested: 2-3 min, no jams
-                path, meta = factory2d.render_video(fseed, out_dir, 999, "landscape", name=f"factory_long_{lseed}", theme=place)
+                fseed = fresh_seed(lseed, 999, "landscape", 120, 180, 20, None, long_engine)   # pre-tested: 2-3 min
+                path, meta = long_engine.render_video(fseed, out_dir, 999, "landscape", name=f"factory_long_{lseed}", theme=place)
                 n_c = len(meta["countries"])
                 fmt = dict(n=n_c, place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(place, "🌍"))
                 title = fresh_title(LONG_FACTORY_TITLES, fmt, random.Random(lseed))
                 desc = LONG_FACTORY_DESCRIPTION.format(chapters=meta["chapters"], **fmt)
                 tags = LONG_FACTORY_TAGS + [meta["place"].lower()]
-                extra = {"format": "factory", "style": "factory-long", "world": place, "winner": meta["winner"],
+                extra = {"format": "factory", "style": "marble-long" if long_engine is marble2d else "factory-long", "world": place, "winner": meta["winner"],
                          "eliminated": meta["eliminated"], "runners": meta["runners"]}
             entry = {"kind": "long", "title": title, "description": desc, "publish_at": at_time(today, lt, now) or "now", **meta}
             jobs.append((0 + j * 0.1, entry, (path, title, desc, tags, at_time(today, lt, now), meta.get("thumbnail")), "long", extra))
