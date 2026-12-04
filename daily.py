@@ -21,6 +21,7 @@ import brain
 import render
 import cup
 import factory2d
+import marble2d
 import render2d
 import tournament
 
@@ -111,7 +112,9 @@ def main():
     long_times = [] if long_raw == "off" else [t.strip() for t in long_raw.split(",") if t.strip()]
     long_format = os.environ.get("LONG_FORMAT", "factory")
     short_format = os.environ.get("SHORT_FORMAT", "countries")
-    world_cup = os.environ.get("WORLD_CUP", "1") != "0"           # Shorts are rounds of the weekly Country World Cup
+    world_cup = os.environ.get("WORLD_CUP", "1") != "0"
+    # "marble" (default): Algodoo-style scrolling marble run; "factory": the old flag-factory machine
+    short_engine = marble2d if os.environ.get("SHORT_STYLE", "marble") == "marble" else factory2d           # Shorts are rounds of the weekly Country World Cup
     styles = [x.strip() for x in os.environ.get("STYLES", "3d,2d,2d,3d,2d").split(",") if x.strip()]
     if short_format == "countries":
         styles = ["2d"]
@@ -154,9 +157,9 @@ def main():
         recent_titles.add(title)
         return title
 
-    def fresh_seed(base, n, layout, lo, hi, mx, cup_plan=None):
+    def fresh_seed(base, n, layout, lo, hi, mx, cup_plan=None, engine=factory2d):
         avoid = set() if cup_plan and cup_plan["final"] else recent_winners | day_winners
-        fseed, m = factory2d.pick_seed(base, n, layout, lo, hi, mx, avoid_winners=avoid,
+        fseed, m = engine.pick_seed(base, n, layout, lo, hi, mx, avoid_winners=avoid,
                                        avoid_paths=used_paths, cup=cup_plan)
         day_winners.add(m["winner"])
         used_paths.append(m["paths"])
@@ -232,13 +235,14 @@ def main():
                 cp = cup.plan(season, today, i, len(times)) if season else None
                 if cp and cp["final"]:
                     print(f"   -> WORLD CUP FINAL: {', '.join(cp['roster'])}", flush=True)
-                    fseed = fresh_seed(seed, len(cp["roster"]), "portrait", 10, 30, 10, cp)
+                    fseed = fresh_seed(seed, len(cp["roster"]), "portrait", 10, 34, 12, cp, short_engine)
                 else:
                     if cp:
                         print(f"   -> World Cup season {season['no']}, round {cp['round']}", flush=True)
-                    fseed = fresh_seed(seed, 32, "portrait", 24, 34, 10, cp)  # pre-tested, fresh winner
-                path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world,
-                                                    cup=cp)
+                    lo, hi = (28, 40) if short_engine is marble2d else (24, 34)
+                    fseed = fresh_seed(seed, 32, "portrait", lo, hi, 10, cp, short_engine)  # pre-tested, fresh winner
+                path, meta = short_engine.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}",
+                                                       theme=world, cup=cp)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
                 n3d += 1
