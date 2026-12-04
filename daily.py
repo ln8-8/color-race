@@ -211,7 +211,7 @@ def main():
             slot = day * len(times) + i
             # default = rotation (exploring); brain.choose = learned from analytics (exploiting what gets views)
             style = brain.choose(videos, "style", ["3d", "2d"], styles[(day + i) % len(styles)], rng,
-                                 allowed=None if n3d < max_3d else ["2d"])
+                                 allowed=["2d"] if short_format == "countries" or n3d >= max_3d else None)
             world = brain.choose(videos, "world", WORLD_ORDER, WORLD_ORDER[slot % len(WORLD_ORDER)], rng)
             character = brain.choose(videos, "character", CHARACTER_ORDER, CHARACTER_ORDER[slot % len(CHARACTER_ORDER)], rng)
             who = CHARACTER_WORD[character]
