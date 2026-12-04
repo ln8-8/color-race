@@ -26,6 +26,17 @@ W, H = 1080, 1920
 X0, X1 = 40, 1040
 WIDTH = X1 - X0
 HUD_H = 250
+LONG = False
+
+
+def _set_layout(layout):
+    """portrait = Shorts (1080x1920); landscape = long videos (1920x1080, all countries)."""
+    global W, H, X0, X1, WIDTH, HUD_H, LONG
+    LONG = layout == "landscape"
+    W, H = (1920, 1080) if LONG else (1080, 1920)
+    X0, X1 = 40, W - 40
+    WIDTH = X1 - X0
+    HUD_H = 150 if LONG else 250
 FPS, SUB = F.FPS, 4
 OL = (28, 30, 38)
 
@@ -46,6 +57,8 @@ PARTS = ["zigzag", "funnel", "pegs", "wheel", "conveyor", "jump", "seesaw", "spl
 
 
 def ball_radius(n):
+    if LONG and n > 20:
+        return 15 if n > 150 else 18 if n > 80 else 22 if n > 40 else 27
     return 30 if n > 20 else 36 if n > 10 else 44 if n > 5 else 52 if n > 2 else 60
 
 
@@ -79,7 +92,7 @@ class Course:
         # start box
         cols = max(1, int((WIDTH - 20) // (2 * r + 8)))
         rows = math.ceil(n / cols)
-        top = HUD_H + 120
+        top = HUD_H + (60 if LONG else 120)
         self.spawn = [(X0 + 14 + r + (k % cols) * (2 * r + 8) + (r if (k // cols) % 2 else 0) * 0.5,
                        top + r + (k // cols) * (2 * r + 6)) for k in range(n)]
         self.gate_y = top + rows * (2 * r + 6) + 14
@@ -351,12 +364,20 @@ def shadow_sprite(r, cache={}):
 def draw_hud(d, img, balls, info, n, quota, qualified, li, final, order, alive_codes):
     # top panel
     d.rounded_rectangle([20, 14, W - 20, HUD_H - 10], 34, fill=(18, 20, 30), outline=(255, 220, 50), width=4)
-    F.text_c(d, (W / 2, 62), F.CUP.get("banner", "WHICH COUNTRY WINS?"), 66, (255, 220, 50), stroke=7, max_w=W - 80)
-    d.rounded_rectangle([44, 104, 300, 152], 18, fill=(60, 66, 84))
-    F.text_c(d, (172, 128), "THE FINAL" if final else f"LEVEL {li + 1}", 32, (255, 255, 255), stroke=0)
-    d.rounded_rectangle([W - 340, 104, W - 44, 152], 18, fill=(40, 150, 80))
-    F.text_c(d, (W - 192, 128), f"QUALIFIED {len(qualified)}/{quota}", 30, (255, 255, 255), stroke=0)
-    slots = min(quota, 16)
+    if LONG:
+        F.text_c(d, (W / 2, 52), F.CUP.get("banner", "WHICH COUNTRY WINS?"), 58, (255, 220, 50), stroke=6, max_w=W - 760)
+        d.rounded_rectangle([44, 30, 300, 78], 18, fill=(60, 66, 84))
+        F.text_c(d, (172, 54), "THE FINAL" if final else f"LEVEL {li + 1}", 32, (255, 255, 255), stroke=0)
+        d.rounded_rectangle([W - 360, 30, W - 44, 78], 18, fill=(40, 150, 80))
+        F.text_c(d, (W - 202, 54), f"QUALIFIED {len(qualified)}/{quota}", 30, (255, 255, 255), stroke=0)
+        F.text_c(d, (W / 2, 110), f"{n} countries left · {n - quota} will be eliminated", 34, (255, 255, 255), stroke=0)
+    else:
+        F.text_c(d, (W / 2, 62), F.CUP.get("banner", "WHICH COUNTRY WINS?"), 66, (255, 220, 50), stroke=7, max_w=W - 80)
+        d.rounded_rectangle([44, 104, 300, 152], 18, fill=(60, 66, 84))
+        F.text_c(d, (172, 128), "THE FINAL" if final else f"LEVEL {li + 1}", 32, (255, 255, 255), stroke=0)
+        d.rounded_rectangle([W - 340, 104, W - 44, 152], 18, fill=(40, 150, 80))
+        F.text_c(d, (W - 192, 128), f"QUALIFIED {len(qualified)}/{quota}", 30, (255, 255, 255), stroke=0)
+    slots = 0 if LONG else min(quota, 16)
     sz = min(56, (W - 100) / max(1, slots))
     for k in range(slots):
         cx = W / 2 + (k - (slots - 1) / 2) * sz
@@ -381,7 +402,8 @@ def draw_hud(d, img, balls, info, n, quota, qualified, li, final, order, alive_c
 # ---------------------------------------------------------------- the race
 def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme="factory",
                  cup=None):
-    assert layout == "portrait", "marble2d makes Shorts only"
+    _set_layout(layout)
+    long_form = LONG
     F.CUP.clear()
     F.CUP.update(cup or {})
     F.T.clear()
@@ -398,7 +420,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         start = [by_code[c] for c in F.CUP["roster"] if c in by_code]
         rng.shuffle(start)
         n_start = len(start)
-    elif n_start < len(COUNTRIES):
+    elif n_start < len(COUNTRIES) and not long_form:
         pool = [c for c in COUNTRIES if c[0] in F.POPULAR]
         rng.shuffle(pool)
         keep = pool[:int(n_start * 0.7)]
@@ -423,13 +445,49 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
             ff.stdin.write(img.tobytes())
         frame_no[0] += 1
 
+    if long_form:                                       # intro: every country, appearing fast
+        intro = 6.0
+        if render:
+            base = Image.new("RGB", (W, H))
+            dd = ImageDraw.Draw(base)
+            for y in range(0, H, 4):
+                dd.rectangle([0, y, W, y + 4], fill=_mix(LOOK["bg"][0], LOOK["bg"][1], y / H))
+            for x in range(0, W, 60):
+                dd.line([(x, 0), (x, H)], fill=LOOK["grid"], width=2)
+            cols_ = max(4, int(math.ceil(math.sqrt(n_start * (W / (H - 330))))))
+            rows_ = math.ceil(n_start / cols_)
+            cell = min((W - 80) / cols_, (H - 330) / rows_)
+            for f in range(int(intro * FPS)):
+                img = base.copy()
+                d = ImageDraw.Draw(img)
+                shown = int(min(n_start, (f + 1) * n_start / (intro * FPS * 0.6)))
+                for k, c in enumerate(start[:shown]):
+                    cx = W / 2 + ((k % cols_) - (cols_ - 1) / 2) * cell
+                    cy = 230 + (k // cols_ + 0.5) * cell
+                    spr = balls.sprite(c[0], cell * 0.42)
+                    img.paste(spr, (int(cx - spr.width / 2), int(cy - spr.height / 2)), spr)
+                pop = min(1, f / 8)
+                F.text_c(d, (W / 2, 80), f"ALL {n_start} COUNTRIES", 96 * pop, (255, 220, 50), stroke=9)
+                F.text_c(d, (W / 2, 170), f"One marble run in the {F.T['title']}. Only ONE survives!", 48, (255, 255, 255),
+                         stroke=6, max_w=W - 100)
+                if f > intro * FPS * 0.5:
+                    F.text_c(d, (W / 2, H - 70), "Find your country and comment it below!", 52, (255, 220, 50), stroke=6)
+                emit(img)
+        else:
+            frame_no[0] += int(intro * FPS)
+        chapters.append((0.0, f"All {n_start} countries"))
+
     li = 0
     while len(alive) > 1:
         n = len(alive)
-        quota = max(1, n // 2)
+        # Shorts halve the field each level; long videos remove a third (more levels, 2-3 minutes)
+        quota = (n - max(1, round(n / 3))) if (long_form and n > 4) else max(1, n // 2)
         final = quota == 1
         r = ball_radius(n)
-        length = 1900 if n > 20 else 1700 if n > 10 else 1500 if n > 5 else 1300
+        if long_form:
+            length = 2000 if n > 80 else 1700 if n > 20 else 1400
+        else:
+            length = 1900 if n > 20 else 1700 if n > 10 else 1500 if n > 5 else 1300
         cs = Course(n, r, pyr, length)
         paths.append(list(cs.parts))
         bg = course_image(cs, pyr) if render else None
@@ -451,7 +509,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         flying = []
         while True:
             dt = 1 / FPS
-            if phase == "card" and phase_t >= (0.0 if li == 0 else 0.6):
+            if phase == "card" and phase_t >= ((1.6 if long_form else 0.0) if li == 0 else (1.4 if long_form else 0.6)):
                 cs.release()
                 if render:
                     bg = course_image(cs, pyr)
@@ -508,7 +566,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                         if cc == leader and phase == "run":
                             d.polygon([(x - 22, y - r - 34), (x - 14, y - r - 12), (x + 14, y - r - 12), (x + 22, y - r - 34),
                                        (x + 9, y - r - 22), (x, y - r - 40), (x - 9, y - r - 22)], fill=(255, 210, 40), outline=OL)
-                        if n <= 16 or cc == leader:
+                        if n <= (40 if long_form else 16) or cc == leader:
                             F.text_c(d, (x, y + r + 18), info[cc][1], 26, (255, 255, 255), stroke=4)
                 for fl in flying:                         # qualified marbles fly up into their HUD slot
                     cc, fx_, fy_, t0, slot = fl
@@ -525,7 +583,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 draw_hud(d, frame, balls, info, n, quota, shown_q, li, final, order, bodies)
                 now = phase_t
                 cy = H * 0.5
-                if li == 0 and phase == "run" and now < 2.6 and not F.CUP.get("final"):     # the hook
+                if li == 0 and phase == "run" and now < 2.6 and not F.CUP.get("final") and not long_form:  # the hook
                     pop = min(1, now / 0.15)
                     wob = 1 + 0.04 * math.sin(now * 14)
                     F.text_c(d, (W / 2, cy - 90), f"ONLY 1 OF {n}", 120 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
@@ -548,7 +606,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 frame_no[0] += 1
         level_times.append(round(run_t, 1))
         if eliminated and not final:
-            recap = 1.1
+            recap = (2.2 + min(1.5, len(eliminated) / 40)) if long_form else 1.1
             if render:
                 F.draw_recap(eliminated, li, last_img[0], balls, info, emit, W, H, recap)
             else:
@@ -573,11 +631,11 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         dd = ImageDraw.Draw(base)
         for y in range(0, H, 4):
             dd.rectangle([0, y, W, y + 4], fill=_mix(LOOK["bg"][0], LOOK["bg"][1], y / H))
-        F.draw_outro(champ, base, balls, emit, W, H, False, pyr)
+        F.draw_outro(champ, base, balls, emit, W, H, long_form, pyr)
         ff.stdin.close()
         ff.wait()
     else:
-        frame_no[0] += int(F.outro_seconds(False) * FPS)
+        frame_no[0] += int(F.outro_seconds(long_form) * FPS)
     total = frame_no[0] / FPS
     meta = {"seed": seed, "style": "marble", "world": theme, "place": F.T["title"], "pit": F.T["pit"], "paths": paths,
             "character": "flags", "layout": layout, "countries": [c[2] for c in start], "runners": [c[2] for c in start],
@@ -598,6 +656,9 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     os.remove(silent)
     os.remove(wav)
     meta["file"] = mp4
+    if long_form:
+        meta["thumbnail"] = stem + ".jpg"
+        F.make_thumbnail(meta["thumbnail"], start, balls, pyr)
     return mp4, meta
 
 
