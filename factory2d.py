@@ -26,6 +26,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from countries import COUNTRIES
 
+TRACKS = ["rings", "zigzag"]   # Shorts track types
+RING_SPIN = 1.8
+ZIG_LEN = 0.53
 CUP = {}   # World Cup info for the current render: banner, roster (codes), points (before this race), final, round
 
 # countries with the biggest YouTube audiences (Shorts always include most of them)
@@ -161,6 +164,9 @@ class Level:
         self.space.iterations = 20
         self.statics, self.kin, self.belts, self.bumpers, self.pegs = [], [], [], [], []
         self.portals, self.boosts = [], []      # (ax, ay, bx, by, R) one-way teleports; (cx, cy, ux, uy, half) speed pads
+        self.ball_friction = 0.6
+        self.still_speed = 10                   # a ball slower than this for 1 s gets an invisible nudge
+        self.rings, self.spawn = [], None       # spinning escape rings (body, R, gap half-angle, colour, spin); start spots
         self.obstacles = []                     # shapes removed when the trapdoor opens
         sb = self.space.static_body
 
@@ -192,6 +198,26 @@ class Level:
         self.funnel = [seg(a, b, 9, fr=0.3, store=False, obstacle=False) for a, b in pts]
         self.hold = seg((X0, L["HOLD_Y"]), (X1, L["HOLD_Y"]), 7, store=False, obstacle=False)
         self.closed = []
+        if L["GATES"] == 1:
+            # Shorts: one big, easy-to-follow track per level (the old pinball bands were too busy to follow a ball)
+            # rings handle big crowds well; the zigzag race is easiest to follow with fewer balls
+            if len(TRACKS) == 1:
+                track = TRACKS[0]
+            elif n > 16:
+                track = "rings"
+            elif n == 16:
+                track = rng.choice(["rings", "zigzag"])
+            else:
+                track = "zigzag" if rng.random() < 0.7 else "rings"
+            self.kinds = [track]
+            (self._rings if track == "rings" else self._zigzag)(rng)
+            if track == "zigzag" and len(self.statics) < 4:   # too big for two ramps: spinning ring instead
+                for sh in self.obstacles:
+                    self.space.remove(sh)
+                self.obstacles, self.statics, self.boosts = [], self.statics[:2], []
+                self.kinds = ["rings"]
+                self._rings(rng)
+            return
         kinds = ["pegs", "paddles", "rails", "belts", "wheels", "bumpers", "flippers", "splitters", "spinners", "ramps",
                  "portals", "hammers", "pushers", "boosters"]
         rng.shuffle(kinds)
@@ -209,6 +235,78 @@ class Level:
                 ys += [y + 38 for _, y in self.bumpers] + [y + 13 for _, y in self.pegs]
                 ys += [by + R for _, _, _, by, R in self.portals[np_:]]
                 low = max([low] + ys)
+
+    def _rings(self, rng):
+        """RING ESCAPE: the balls start inside nested spinning rings, each with one gap. A ball gets out only when
+        a gap swings past it. Rings stand still until the start, gaps on top."""
+        X0, X1, r = L["X0"], L["X1"], self.r
+        top, bottom = L["HOLD_Y"] + 14, L["FUN_Y"] - 2 * r - 40
+        Ro = min((X1 - X0) / 2 - 2 * r - 45, (bottom - top) / 2)
+        cx, cy = (X0 + X1) / 2, (top + bottom) / 2
+        step = 2 * r + 48
+        n_rings = 1 if self.n > 8 else 2              # one ring with two gaps for big fields (fast), two rings later
+        radii = [Ro - k * step for k in range(n_rings) if Ro - k * step >= 2 * r + 40]
+        while True:                                   # start spots: hex grid, away from the ring lines, inside first
+            pts, sp = [], 2 * r + 5
+            for j in range(-30, 31):
+                for i in range(-30, 31):
+                    x, y = i * sp + (sp / 2 if j % 2 else 0), j * sp * 0.866
+                    dd = math.hypot(x, y)
+                    if dd < Ro - r - 12 and all(abs(dd - R) > r + 12 for R in radii):
+                        pts.append((dd, cx + x, cy + y))
+            if len(pts) >= self.n or len(radii) == 1:
+                break
+            radii = radii[:-1]
+        pts.sort()
+        self.spawn = [(x, y) for _, x, y in pts[:self.n]]
+        spin = rng.choice([1, -1])
+        cols = [T["bump"], T["spark"], T["stripe"][0]]   # bright, so the rings pop on every background
+        for k, R in enumerate(radii):
+            b = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+            b.position = (cx, cy)
+            half = math.asin(min(0.95, (2.3 * r + 16) / R))
+            # gaps start on the upper half, so nothing falls out before the start
+            gaps = [-math.pi / 2] if k == 1 else [-math.pi / 2 - 1.0, -math.pi / 2 + 1.0]
+            shapes = []
+            for j, g in enumerate(gaps):
+                nxt = gaps[(j + 1) % len(gaps)] + (2 * math.pi if j == len(gaps) - 1 else 0)
+                a0, a1 = g + half, nxt - half
+                ng = 2 * math.pi / max(0.3, a1 - a0)
+                segs = max(8, int(64 / ng))
+                pts_ = [(R * math.cos(a0 + (a1 - a0) * q / segs), R * math.sin(a0 + (a1 - a0) * q / segs)) for q in range(segs + 1)]
+                for p, q in zip(pts_, pts_[1:]):
+                    sh = pymunk.Segment(b, p, q, 9)
+                    sh.elasticity, sh.friction = 0.3, 0.05      # slippery: balls stay at the bottom, the gap comes to them
+                    shapes.append(sh)
+            self.space.add(b, *shapes)
+            self.obstacles += shapes
+            w = RING_SPIN * rng.uniform(0.85, 1.15) * spin * (1 if k % 2 == 0 else -1)
+            self.rings.append((b, R, half, cols[k % 3], w, gaps))
+
+    def _zigzag(self, rng):
+        """ZIGZAG STAIRCASE: ramps from alternating walls, each a bit more than half the width, so the balls race
+        down in a line, drop from ramp to ramp and overtake. Speed pads give a boost."""
+        X0, X1, r = L["X0"], L["X1"], self.r
+        width = X1 - X0
+        Lr = width * ZIG_LEN
+        slope = math.radians(rng.uniform(24, 28))
+        self.ball_friction = 0.12                       # crowded ramps: slippery balls can't lock into an arch
+        self.still_speed = 40
+        dy = Lr * math.tan(slope)
+        # the next ramp passes under the end of this one with a full ball-height (+40) of space
+        spacing = dy * (1 - (width - Lr) / Lr) + 2.2 * r + 52
+        y, bottom = L["HOLD_Y"] + 2 * r + 60, L["FUN_Y"] - 2 * r - 50
+        left = rng.random() < 0.5
+        while y + dy <= bottom:
+            a, b = ((X0, y), (X0 + Lr, y + dy)) if left else ((X1, y), (X1 - Lr, y + dy))
+            self.seg(a, b, 9, fr=0.05)
+            if True:                                   # a speed pad on every ramp
+                u = rng.uniform(0.4, 0.7)
+                ux, uy = b[0] - a[0], b[1] - a[1]
+                nrm = math.hypot(ux, uy)
+                self.boosts.append((a[0] + ux * u, a[1] + uy * u, ux / nrm, uy / nrm, 60))
+            y += spacing
+            left = not left
 
     # every builder keeps a free lane of at least 2r+44 next to walls and at the ends of rails
     def _build(self, kind, y0, y1, rng):
@@ -436,6 +534,8 @@ class Level:
     def release(self):
         self.space.remove(self.hold)
         self.hold = None
+        for b, R, half, col, w, gaps in self.rings:
+            b.angular_velocity = w
 
     def close_gates(self):
         for gl, gr in self.gates:
@@ -448,6 +548,10 @@ class Level:
         for item in self.kin:
             if item[1] in self.space.bodies:
                 self.space.remove(item[1])
+        for b, *_ in self.rings:
+            if b in self.space.bodies:
+                self.space.remove(b)
+        self.rings = []
         self.funnel, self.closed, self.obstacles, self.kin = [], [], [], []
         self.statics = self.statics[:2]
         self.pegs, self.bumpers, self.belts, self.portals, self.boosts = [], [], [], [], []
@@ -756,10 +860,13 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         cols = max(1, int((L["X1"] - L["X0"] - 20) // (2 * r + 6)))
         for k, (cc, lab, nm) in enumerate(alive):
             b = pymunk.Body(1, pymunk.moment_for_circle(1, 0, r))
-            b.position = (L["X0"] + 14 + r + (k % cols) * (2 * r + 6) + pyr.uniform(-3, 3),
-                          L["HOLD_Y"] - r - 8 - (k // cols) * (2 * r + 4))
+            if lv.spawn:
+                b.position = (lv.spawn[k][0] + pyr.uniform(-2, 2), lv.spawn[k][1])
+            else:
+                b.position = (L["X0"] + 14 + r + (k % cols) * (2 * r + 6) + pyr.uniform(-3, 3),
+                              L["HOLD_Y"] - r - 8 - (k // cols) * (2 * r + 4))
             s = pymunk.Circle(b, r)
-            s.elasticity, s.friction = 0.35, 0.6
+            s.elasticity, s.friction = 0.35, lv.ball_friction
             lv.space.add(b, s)
             bodies[cc] = (b, s)
         qualified, eliminated = [], []
@@ -774,7 +881,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         fxs = {"bursts": [], "zaps": [], "slow": False}
         while True:
             dt = 1 / FPS
-            if phase == "card" and phase_t >= (2.0 if long_form else (0.0 if li == 0 else 0.7)):
+            if phase == "card" and phase_t >= (2.0 if long_form else (0.0 if li == 0 else 0.55)):
                 phase, phase_t = "count", 0.0
             elif phase == "count" and phase_t >= (0.9 if long_form else 0.0):
                 lv.release()
@@ -831,9 +938,9 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                     if fxs["slow"]:
                         slow_left -= dt
                 for cc, (b, s) in bodies.items():          # invisible safety: free a ball that is perfectly still
-                    if b.velocity.length < 10:
+                    if b.velocity.length < lv.still_speed:
                         still[cc] = still.get(cc, 0) + dt
-                        if still[cc] > 1.5:
+                        if still[cc] > 1.0:
                             b.apply_impulse_at_local_point((pyr.uniform(-250, 250), -pyr.uniform(150, 350)))
                             still[cc] = 0
                     else:
@@ -855,7 +962,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                                 a = fx.uniform(0, 2 * math.pi)
                                 sp = fx.uniform(200, 700)
                                 sparks.append([b.position.x, L["SHRED_Y"] + 15, math.cos(a) * sp, -abs(math.sin(a)) * sp, vt()])
-                if not bodies or phase_t > (3.0 if long_form else 2.0):
+                if not bodies or phase_t > (3.0 if long_form else 1.3):
                     eliminated += list(bodies)
                     bodies = {}
                     phase, phase_t = "done", 0.0
@@ -958,6 +1065,20 @@ def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, p
             u = ((k * 40 + now * 280) % Ls) / Ls
             p = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
             d.ellipse([p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4], fill=(255, 255, 255))
+    for b, R, half, col, w, gaps in lv.rings:            # spinning escape rings
+        cx_, cy_ = b.position
+        box = [cx_ - R, cy_ - R, cx_ + R, cy_ + R]
+        for j, g in enumerate(gaps):
+            nxt = gaps[(j + 1) % len(gaps)] + (2 * math.pi if j == len(gaps) - 1 else 0)
+            st = math.degrees(b.angle + g + half)
+            en = math.degrees(b.angle + nxt - half)
+            d.arc([cx_ - R - 6, cy_ - R - 6, cx_ + R + 6, cy_ + R + 6], st, en, fill=_mix(col, T["bg"][0], 0.6), width=46)
+            d.arc(box, st, en, fill=OL, width=34)
+            d.arc(box, st, en, fill=col, width=24)
+            d.arc([cx_ - R + 4, cy_ - R + 4, cx_ + R - 4, cy_ + R - 4], st, en, fill=_mix(col, (255, 255, 255), 0.45), width=5)
+            for a_ in (st, en):                          # glowing gap edges
+                px, py = cx_ + R * math.cos(math.radians(a_)), cy_ + R * math.sin(math.radians(a_))
+                d.ellipse([px - 15, py - 15, px + 15, py + 15], fill=(255, 255, 255), outline=OL, width=4)
     for a, b in (lv.funnel_pts if lv.funnel else []):
         hazard_line(d, a, b, 22)
     if lv.hold is not None:

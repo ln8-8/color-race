@@ -236,7 +236,7 @@ def main():
                 else:
                     if cp:
                         print(f"   -> World Cup season {season['no']}, round {cp['round']}", flush=True)
-                    fseed = fresh_seed(seed, 32, "portrait", 22, 32 if cp else 30, 10, cp)  # pre-tested, fresh winner
+                    fseed = fresh_seed(seed, 32, "portrait", 24, 34, 10, cp)  # pre-tested, fresh winner
                 path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world,
                                                     cup=cp)
             else:
