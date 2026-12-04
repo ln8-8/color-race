@@ -19,6 +19,7 @@ import traceback
 
 import brain
 import render
+import cup
 import factory2d
 import render2d
 import tournament
@@ -110,6 +111,7 @@ def main():
     long_times = [] if long_raw == "off" else [t.strip() for t in long_raw.split(",") if t.strip()]
     long_format = os.environ.get("LONG_FORMAT", "factory")
     short_format = os.environ.get("SHORT_FORMAT", "countries")
+    world_cup = os.environ.get("WORLD_CUP", "1") != "0"           # Shorts are rounds of the weekly Country World Cup
     styles = [x.strip() for x in os.environ.get("STYLES", "3d,2d,2d,3d,2d").split(",") if x.strip()]
     if short_format == "countries":
         styles = ["2d"]
@@ -152,9 +154,10 @@ def main():
         recent_titles.add(title)
         return title
 
-    def fresh_seed(base, n, layout, lo, hi, mx):
-        fseed, m = factory2d.pick_seed(base, n, layout, lo, hi, mx, avoid_winners=recent_winners | day_winners,
-                                       avoid_paths=used_paths)
+    def fresh_seed(base, n, layout, lo, hi, mx, cup_plan=None):
+        avoid = set() if cup_plan and cup_plan["final"] else recent_winners | day_winners
+        fseed, m = factory2d.pick_seed(base, n, layout, lo, hi, mx, avoid_winners=avoid,
+                                       avoid_paths=used_paths, cup=cup_plan)
         day_winners.add(m["winner"])
         used_paths.append(m["paths"])
         return fseed
@@ -206,6 +209,7 @@ def main():
     for i, hhmm in enumerate(times):
         try:
             seed = int(today.strftime("%Y%m%d")) * 10 + i
+            cp = season = None
             race_no = day * len(times) + i + 1
             rng = random.Random(seed)
             slot = day * len(times) + i
@@ -224,13 +228,29 @@ def main():
                 world = next_place(i, rng)
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
-                fseed = fresh_seed(seed, 32, "portrait", 22, 30, 10)      # pre-tested: flows smoothly, fresh winner
-                path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world)
+                season = cup.season(state, today) if world_cup else None
+                cp = cup.plan(season, today, i, len(times)) if season else None
+                if cp and cp["final"]:
+                    print(f"   -> WORLD CUP FINAL: {', '.join(cp['roster'])}", flush=True)
+                    fseed = fresh_seed(seed, len(cp["roster"]), "portrait", 10, 30, 10, cp)
+                else:
+                    if cp:
+                        print(f"   -> World Cup season {season['no']}, round {cp['round']}", flush=True)
+                    fseed = fresh_seed(seed, 32, "portrait", 22, 32 if cp else 30, 10, cp)  # pre-tested, fresh winner
+                path, meta = factory2d.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}", theme=world,
+                                                    cup=cp)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
                 n3d += 1
                 path, meta = render.render_video(seed, out_dir, world=world, character=character, camera=camera)
-            if style == "2d":
+            if style == "2d" and cp:
+                fmt = cup.title_fmt(season, cp, meta["place"], PLACE_EMOJI.get(world, "🌍"), today)
+                title = fresh_title(cup.templates(season, cp, today), fmt, random.Random(seed))
+                desc = cup.description(season, cp, meta)
+                tags = ["country world cup", "world cup", "countryballs"] + FACTORY_TAGS + [meta["place"].lower()]
+                cup.apply(season, cp, meta)
+                meta["cup"] = {"season": season["no"], "round": cp.get("round"), "final": cp["final"]}
+            elif style == "2d":
                 fmt = dict(place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(world, "🌍"))
                 title = fresh_title(FACTORY_TITLES, fmt, random.Random(seed))
                 desc, tags = FACTORY_DESCRIPTION.format(**fmt), FACTORY_TAGS + [meta["place"].lower()]
@@ -242,7 +262,8 @@ def main():
             jobs.append((1 + i, entry, (path, title, desc, tags, at_time(today, hhmm, now), None), "short",
                          {"style": style, "world": world, "character": character, **({"camera": camera} if camera else {}),
                           "winner": meta["winner"], "eliminated": meta["eliminated"], "runners": meta["runners"],
-                          **({"format": "factory"} if style == "2d" else {})}))
+                          **({"format": "factory"} if style == "2d" else {}),
+                          **({"cup": meta["cup"]} if meta.get("cup") else {})}))
         except Exception as e:
             failed += 1
             traceback.print_exc()

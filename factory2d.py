@@ -26,6 +26,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from countries import COUNTRIES
 
+CUP = {}   # World Cup info for the current render: banner, roster (codes), points (before this race), final, round
+
 # countries with the biggest YouTube audiences (Shorts always include most of them)
 POPULAR = {"IN", "US", "BR", "ID", "MX", "PH", "PK", "BD", "NG", "EG", "TR", "VN", "JP", "RU", "DE", "GB", "FR", "IT",
            "ES", "CO", "AR", "SA", "KR", "TH", "PL", "CA", "UA", "MA", "DZ", "PE", "MY", "IQ", "CN", "AU", "NL", "KE"}
@@ -650,8 +652,12 @@ def build_audio(seconds, events, rng):
 
 
 # ---------------------------------------------------------------- the show
-def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme="factory"):
-    """render=False runs only the physics (for testing that no level ever gets stuck)."""
+def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme="factory",
+                 cup=None):
+    """render=False runs only the physics (for testing that no level ever gets stuck).
+    cup: {"banner", "roster": [codes], "points": {code: points before this race}, "final": bool} for World Cup Shorts."""
+    CUP.clear()
+    CUP.update(cup or {})
     L.clear()
     L.update(LAYOUTS[layout])
     T.clear()
@@ -664,7 +670,12 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     n_start = min(n_start, len(COUNTRIES))
     idx = rng.permutation(len(COUNTRIES))[:n_start]
     start = [COUNTRIES[i] for i in idx]
-    if not long_form and n_start < len(COUNTRIES):
+    if CUP.get("roster"):                  # World Cup: the season's fixed countries
+        by_code = {c[0]: c for c in COUNTRIES}
+        start = [by_code[c] for c in CUP["roster"] if c in by_code]
+        rng.shuffle(start)
+        n_start = len(start)
+    elif not long_form and n_start < len(COUNTRIES):
         # Shorts can't show every country: make sure most viewers find THEIR country (the biggest YouTube
         # audiences), otherwise "find your country" makes them swipe away. The rest stay random for variety.
         pool = [c for c in COUNTRIES if c[0] in POPULAR]
@@ -877,6 +888,12 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         li += 1
 
     champ = alive[0]
+    # World Cup points: 1 per level survived, the champion gets 2 extra
+    code_of = {c[2]: c[0] for c in start}
+    race_points = {code_of[nm]: k for k, h in enumerate(history) for nm in h["eliminated"]}
+    race_points[champ[0]] = len(history) + 2
+    if CUP:
+        CUP["race_points"] = race_points
     events.append((vt(), "win", 0))
     chapters.append((vt(), f"Champion: {champ[2].title()}"))
     if render:
@@ -890,6 +907,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
             "countries": [c[2] for c in start], "runners": [c[2] for c in start], "winner": champ[2],
             "eliminated": [[c, f"LEVEL {h['level']}"] for h in history for c in h["eliminated"]],
             "levels": len(history), "level_run_seconds": level_times, "duration_s": round(total, 1),
+            "race_points": race_points,
             "chapters": "\n".join(f"{int(t_ // 60)}:{int(t_ % 60):02d} {name_}" for t_, name_ in chapters)}
     if not render:
         return None, meta
@@ -1029,7 +1047,7 @@ def draw_frame(lv, bg, bodies, balls, info, r, qualified, quota, li, n, final, p
         text_c(d, (W / 2, 45), "WHICH COUNTRY WINS?", 60, (255, 220, 50), stroke=7)
         y_box, sy = 100, 145
     else:
-        text_c(d, (W / 2, 62), "WHICH COUNTRY WINS?", 74, (255, 220, 50), stroke=8)
+        text_c(d, (W / 2, 62), CUP.get("banner", "WHICH COUNTRY WINS?"), 74, (255, 220, 50), stroke=8, max_w=W - 50)
         y_box, sy = 180, 285
     d.rounded_rectangle([40, y_box, 330, y_box + 56], 20, fill=(60, 66, 84))
     text_c(d, (185, y_box + 28), "THE FINAL" if final else f"LEVEL {li + 1}", 34, (255, 255, 255), stroke=0)
@@ -1141,7 +1159,7 @@ def draw_pit(d, W, H, now):
         text_c(d, (W / 2, H - 50), T["pit"], 56, (255, 255, 255), stroke=8, sf=_mix(T["pit_bg"], (0, 0, 0), 0.5))
 
 
-def pick_seed(base_seed, n_start, layout, lo, hi, max_level_s, tries=40, avoid_winners=(), avoid_paths=()):
+def pick_seed(base_seed, n_start, layout, lo, hi, max_level_s, tries=40, avoid_winners=(), avoid_paths=(), cup=None):
     """Test-runs the physics (fast, no rendering) and returns the first seed whose video fits [lo, hi] seconds,
     whose slowest level is under max_level_s (flows smoothly), whose champion did not win recently and whose
     machine layout differs from the other videos of the day."""
@@ -1151,7 +1169,7 @@ def pick_seed(base_seed, n_start, layout, lo, hi, max_level_s, tries=40, avoid_w
     for k in range(tries):
         s = base_seed * 100 + k
         try:
-            _, m = render_video(s, "/tmp", n_start, layout, render=False)
+            _, m = render_video(s, "/tmp", n_start, layout, render=False, cup=cup)
         except RuntimeError:
             continue
         fresh = m["winner"] not in avoid_winners and tuple(map(tuple, m["paths"])) not in avoid_paths
@@ -1193,6 +1211,8 @@ def draw_recap(eliminated, li, base_bg, balls, info, emit, W, H, seconds):
 
 
 def outro_seconds(long_form):
+    if CUP and not long_form:
+        return 4.2                          # champion, then the World Cup standings
     return 5.0 if long_form else 2.2      # short end: Shorts loop, and a replay counts as another view
 
 
@@ -1203,6 +1223,9 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
     name = champ[2]
     for f in range(int(outro_seconds(long_form) * FPS)):
         tt = f / FPS
+        if CUP and not long_form and tt >= 1.5:
+            emit(draw_standings(champ, base_bg, balls, W, H, tt - 1.5))
+            continue
         img = base_bg.copy()
         d = ImageDraw.Draw(img)
         for (cx0, cy0, vy, vx, cc, rot) in conf:
@@ -1225,14 +1248,67 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
         else:
             spr = balls.sprite(champ[0], 230, math.sin(tt * 3) * 20)
             img.paste(spr, (int(W / 2 - spr.width / 2), int(1000 - bounce - spr.height / 2)), spr)
-            text_c(d, (W / 2, 220), "CHAMPION", 80, (255, 220, 50), stroke=8)
-            text_c(d, (W / 2, 380), name, (150 if len(name) < 9 else 100) * pop, (255, 255, 255), stroke=14)
-            text_c(d, (W / 2, 520), "WINS THE " + T["title"].upper() + "!", 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
+            text_c(d, (W / 2, 220), "WORLD CUP CHAMPION" if CUP.get("final") else "CHAMPION", 80, (255, 220, 50), stroke=8,
+                   max_w=W - 60)
+            text_c(d, (W / 2, 380), name, (150 if len(name) < 9 else 100) * pop, (255, 255, 255), stroke=14, max_w=W - 60)
+            sub = ("+%d POINTS!" % CUP["race_points"][champ[0]]) if CUP and not CUP.get("final") else \
+                  "WINS THE WORLD CUP!" if CUP else "WINS THE " + T["title"].upper() + "!"
+            text_c(d, (W / 2, 520), sub, 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
             if tt > 0.3:
                 text_c(d, (W / 2, 1440), "Did your country win?", 66, (255, 255, 255), stroke=7)
             if tt > 0.6:
                 text_c(d, (W / 2, 1530), "Comment it & Subscribe!", 56, (255, 220, 50), stroke=6)
         emit(img)
+
+
+def cup_table(points_before, race_points):
+    """Standings after this race: [(code, total, gained, rank_change)], best first."""
+    codes = set(points_before) | set(race_points)
+    before = sorted(codes, key=lambda c: (-points_before.get(c, 0), c))
+    after = sorted(codes, key=lambda c: (-(points_before.get(c, 0) + race_points.get(c, 0)), c))
+    return [(c, points_before.get(c, 0) + race_points.get(c, 0), race_points.get(c, 0), before.index(c) - i)
+            for i, c in enumerate(after)]
+
+
+def draw_standings(champ, base_bg, balls, W, H, tt):
+    img = base_bg.copy()
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, H], fill=(10, 12, 20))
+    final = CUP.get("final")
+    text_c(d, (W / 2, 150), "WORLD CUP" if not final else "WORLD CUP FINAL", 96, (255, 220, 50), stroke=10, max_w=W - 60)
+    text_c(d, (W / 2, 250), CUP.get("after", "STANDINGS"), 54, (255, 255, 255), stroke=6, max_w=W - 60)
+    names = {c[0]: c[2] for c in COUNTRIES}
+    table = cup_table(CUP.get("points", {}), CUP.get("race_points", {}))
+    rows = table[:7]
+    if champ[0] not in [r_[0] for r_ in rows]:
+        rows = rows[:6] + [r_ for r_ in table if r_[0] == champ[0]]
+    y0, rh = 370, 150
+    for k, (code, tot, gain, mv) in enumerate(rows):
+        appear = min(1, max(0, (tt - k * 0.12) / 0.2))
+        if appear <= 0:
+            continue
+        rank = [r_[0] for r_ in table].index(code) + 1
+        y = y0 + k * rh
+        x_off = int((1 - appear) * W)
+        hl = code == champ[0]
+        d.rounded_rectangle([40 + x_off, y, W - 40 + x_off, y + rh - 18], 28,
+                            fill=(70, 55, 10) if hl else (34, 38, 54), outline=(255, 220, 50) if hl else None, width=5)
+        cy = y + (rh - 18) / 2
+        text_c(d, (95 + x_off, cy), f"{rank}", 58, (255, 220, 50) if rank <= 3 else (255, 255, 255), stroke=5)
+        spr = balls.sprite(code, 46, 0)
+        img.paste(spr, (int(195 + x_off - spr.width / 2), int(cy - spr.height / 2)), spr)
+        nm = names.get(code, code)
+        text_c(d, (260 + x_off, cy), nm[:14], 50 if len(nm) <= 10 else 40, (255, 255, 255), stroke=5, anchor="lm")
+        text_c(d, (W - 210 + x_off, cy), f"{tot}", 60, (255, 255, 255), stroke=5)
+        if gain:
+            text_c(d, (W - 105 + x_off, cy), f"+{gain}", 42, (90, 230, 120), stroke=4)
+        if mv and not final:
+            arrow = "▲" if mv > 0 else "▼"
+            text_c(d, (W - 300 + x_off, cy), arrow, 38, (90, 230, 120) if mv > 0 else (240, 80, 80), stroke=3)
+    if tt > 0.9:
+        text_c(d, (W / 2, H - 260), "Follow your country!", 66, (255, 255, 255), stroke=7)
+        text_c(d, (W / 2, H - 175), "Subscribe for the next round", 52, (255, 220, 50), stroke=6, max_w=W - 60)
+    return img
 
 
 def make_thumbnail(path, start, balls, pyr):

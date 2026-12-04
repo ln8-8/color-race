@@ -64,7 +64,8 @@ def main():
             continue
         if not v.get("starter"):
             try:
-                yt.post_comment(v["video_id"], "Which country did you pick? 👇 Comment it before level 1 ends!")
+                yt.post_comment(v["video_id"], "Which country are you supporting in the World Cup? 👇 Standings after every round!"
+                                if v.get("cup") else "Which country did you pick? 👇 Comment it before level 1 ends!")
                 v["starter"] = True
                 brain.spend(state, 50)
             except Exception as e:  # noqa: BLE001
