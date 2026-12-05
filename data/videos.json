@@ -132,7 +132,7 @@
   ],
   "winner": "LIME",
   "stats": {
-   "views": 30,
+   "views": 31,
    "likes": 3,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 138,
+   "views": 140,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 239,
+   "views": 253,
    "likes": 4,
    "comments": 0
   }
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 186,
+   "views": 190,
    "likes": 4,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1082,
+   "views": 1083,
    "likes": 5,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 61,
+   "views": 63,
    "likes": 0,
    "comments": 0
   }
@@ -8508,7 +8508,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 26,
+   "views": 27,
    "likes": 3,
    "comments": 0
   }
@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 44,
+   "views": 46,
    "likes": 0,
    "comments": 0
   }
@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 109,
+   "views": 111,
    "likes": 1,
    "comments": 0
   }
@@ -10684,7 +10684,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1064,
+   "views": 1065,
    "likes": 9,
    "comments": 1
   }
@@ -10860,8 +10860,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 931,
-   "likes": 9,
+   "views": 933,
+   "likes": 10,
    "comments": 0
   }
  },
@@ -11036,7 +11036,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1046,
+   "views": 1048,
    "likes": 5,
    "comments": 0
   }
@@ -12036,7 +12036,7 @@
    "PALESTINE"
   ],
   "stats": {
-   "views": 47,
+   "views": 48,
    "likes": 1,
    "comments": 0
   }
@@ -13212,7 +13212,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1145,
+   "views": 1146,
    "likes": 5,
    "comments": 0
   }
@@ -13388,7 +13388,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 624,
+   "views": 626,
    "likes": 4,
    "comments": 0
   }
@@ -13431,7 +13431,7 @@
    "PURPLE"
   ],
   "stats": {
-   "views": 896,
+   "views": 897,
    "likes": 6,
    "comments": 0
   }
@@ -14431,7 +14431,7 @@
    "COSTA RICA"
   ],
   "stats": {
-   "views": 47,
+   "views": 48,
    "likes": 0,
    "comments": 0
   }
@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 62,
+   "views": 64,
    "likes": 0,
    "comments": 0
   }
@@ -15607,7 +15607,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 960,
+   "views": 965,
    "likes": 3,
    "comments": 0
   }
@@ -15783,7 +15783,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1096,
+   "views": 1099,
    "likes": 6,
    "comments": 0
   }
@@ -15959,7 +15959,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 50,
+   "views": 52,
    "likes": 3,
    "comments": 0
   }
@@ -16959,7 +16959,7 @@
    "CHINA"
   ],
   "stats": {
-   "views": 33,
+   "views": 36,
    "likes": 0,
    "comments": 0
   }
@@ -17959,7 +17959,7 @@
    "MADAGASCAR"
   ],
   "stats": {
-   "views": 31,
+   "views": 44,
    "likes": 0,
    "comments": 0
   }
@@ -18135,7 +18135,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1018,
+   "views": 1036,
    "likes": 4,
    "comments": 0
   }
@@ -18354,7 +18354,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1095,
+   "views": 1099,
    "likes": 3,
    "comments": 2
   }
@@ -19354,7 +19354,7 @@
    "SRI LANKA"
   ],
   "stats": {
-   "views": 24,
+   "views": 34,
    "likes": 0,
    "comments": 0
   }
@@ -20354,8 +20354,8 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 69,
-   "likes": 0,
+   "views": 84,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -20401,8 +20401,8 @@
    "BLACK"
   ],
   "stats": {
-   "views": 865,
-   "likes": 5,
+   "views": 863,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -20448,8 +20448,8 @@
    "WHITE"
   ],
   "stats": {
-   "views": 903,
-   "likes": 9,
+   "views": 909,
+   "likes": 10,
    "comments": 0
   }
  },
@@ -20624,8 +20624,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1583,
-   "likes": 8,
+   "views": 2317,
+   "likes": 11,
    "comments": 0
   }
  },
@@ -20633,7 +20633,7 @@
   "video_id": "pXgMPajrb4s",
   "kind": "long",
   "title": "197 Country Balls Elimination: Jungle Temple Edition — Find Your Country! 🏁",
-  "published": "2026-12-05T07:08:47Z",
+  "published": "2026-12-05T15:00:13Z",
   "format": "factory",
   "style": "marble-long",
   "world": "jungle",
@@ -21625,7 +21625,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   }
@@ -22808,8 +22808,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 1037,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -22817,7 +22817,7 @@
   "video_id": "DG89OHbzeJI",
   "kind": "short",
   "title": "World Cup Round 2: Find Your Country in the Neon City 🌃 #shorts",
-  "published": "2026-12-05T07:09:03Z",
+  "published": "2026-12-05T13:00:03Z",
   "style": "2d",
   "world": "neon",
   "character": "flags",
@@ -22990,8 +22990,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 665,
+   "likes": 4,
    "comments": 0
   }
  },
@@ -22999,7 +22999,7 @@
   "video_id": "hHT6iz3VMkA",
   "kind": "short",
   "title": "Can Poland Stay #1? 🏆 Country World Cup Round 3 #shorts",
-  "published": "2026-12-05T07:09:06Z",
+  "published": "2026-12-05T18:00:22Z",
   "style": "2d",
   "world": "factory",
   "character": "flags",
@@ -23172,7 +23172,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 0,
+   "views": 53,
    "likes": 0,
    "comments": 0
   }
