@@ -4,7 +4,7 @@
   "kind": "short",
   "published": "2026-11-25T17:00:12Z",
   "stats": {
-   "views": 23,
+   "views": 24,
    "likes": 4,
    "comments": 0
   },
@@ -15,7 +15,7 @@
   "kind": "short",
   "published": "2026-11-25T14:00:12Z",
   "stats": {
-   "views": 1195,
+   "views": 1197,
    "likes": 13,
    "comments": 0
   },
@@ -37,7 +37,7 @@
   "kind": "short",
   "published": "2026-11-25T08:00:15Z",
   "stats": {
-   "views": 1212,
+   "views": 1213,
    "likes": 9,
    "comments": 2
   },
@@ -178,7 +178,7 @@
    "RED"
   ],
   "stats": {
-   "views": 1215,
+   "views": 1216,
    "likes": 8,
    "comments": 0
   }
@@ -262,7 +262,7 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1163,
+   "views": 1164,
    "likes": 10,
    "comments": 0
   }
@@ -308,7 +308,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 19,
+   "views": 21,
    "likes": 3,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 140,
+   "views": 141,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 278,
+   "views": 288,
    "likes": 4,
    "comments": 0
   }
@@ -2349,7 +2349,7 @@
    "GREEN"
   ],
   "stats": {
-   "views": 1241,
+   "views": 1243,
    "likes": 9,
    "comments": 0
   }
@@ -2525,7 +2525,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1264,
+   "views": 1267,
    "likes": 4,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1084,
+   "views": 1085,
    "likes": 5,
    "comments": 0
   }
@@ -5450,7 +5450,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 993,
+   "views": 994,
    "likes": 6,
    "comments": 0
   }
@@ -5627,7 +5627,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 20,
+   "views": 21,
    "likes": 1,
    "comments": 0
   }
@@ -5804,7 +5804,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 19,
+   "views": 20,
    "likes": 1,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 63,
+   "views": 65,
    "likes": 0,
    "comments": 0
   }
@@ -7804,7 +7804,7 @@
    "SAMOA"
   ],
   "stats": {
-   "views": 76,
+   "views": 77,
    "likes": 1,
    "comments": 0
   }
@@ -7980,7 +7980,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1272,
+   "views": 1273,
    "likes": 6,
    "comments": 0
   }
@@ -8156,7 +8156,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1212,
+   "views": 1213,
    "likes": 5,
    "comments": 0
   }
@@ -8332,7 +8332,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1080,
+   "views": 1081,
    "likes": 7,
    "comments": 0
   }
@@ -8508,7 +8508,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 28,
+   "views": 29,
    "likes": 3,
    "comments": 0
   }
@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 47,
+   "views": 49,
    "likes": 0,
    "comments": 0
   }
@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 113,
+   "views": 114,
    "likes": 1,
    "comments": 0
   }
@@ -10684,7 +10684,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1068,
+   "views": 1069,
    "likes": 9,
    "comments": 1
   }
@@ -10860,7 +10860,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 934,
+   "views": 935,
    "likes": 10,
    "comments": 0
   }
@@ -11036,7 +11036,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1049,
+   "views": 1050,
    "likes": 5,
    "comments": 0
   }
@@ -13212,7 +13212,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1147,
+   "views": 1149,
    "likes": 5,
    "comments": 0
   }
@@ -13389,7 +13389,7 @@
   "format": "factory",
   "stats": {
    "views": 628,
-   "likes": 4,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -13431,7 +13431,7 @@
    "PURPLE"
   ],
   "stats": {
-   "views": 897,
+   "views": 900,
    "likes": 6,
    "comments": 0
   }
@@ -14431,7 +14431,7 @@
    "COSTA RICA"
   ],
   "stats": {
-   "views": 50,
+   "views": 52,
    "likes": 0,
    "comments": 0
   }
@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 64,
+   "views": 66,
    "likes": 0,
    "comments": 0
   }
@@ -15607,7 +15607,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 967,
+   "views": 970,
    "likes": 3,
    "comments": 0
   }
@@ -15783,7 +15783,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1100,
+   "views": 1104,
    "likes": 6,
    "comments": 0
   }
@@ -15959,7 +15959,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 53,
+   "views": 56,
    "likes": 3,
    "comments": 0
   }
@@ -18135,7 +18135,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1043,
+   "views": 1053,
    "likes": 4,
    "comments": 0
   }
@@ -18178,7 +18178,7 @@
    "PINK"
   ],
   "stats": {
-   "views": 665,
+   "views": 668,
    "likes": 3,
    "comments": 0
   }
@@ -18354,7 +18354,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1108,
+   "views": 1119,
    "likes": 3,
    "comments": 2
   }
@@ -20354,8 +20354,8 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 103,
-   "likes": 1,
+   "views": 110,
+   "likes": 2,
    "comments": 0
   }
  },
@@ -20401,7 +20401,7 @@
    "BLACK"
   ],
   "stats": {
-   "views": 865,
+   "views": 866,
    "likes": 6,
    "comments": 0
   }
@@ -20448,8 +20448,8 @@
    "WHITE"
   ],
   "stats": {
-   "views": 1035,
-   "likes": 11,
+   "views": 1045,
+   "likes": 12,
    "comments": 1
   }
  },
@@ -20624,8 +20624,8 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 2404,
-   "likes": 11,
+   "views": 2500,
+   "likes": 12,
    "comments": 0
   }
  },
@@ -21625,7 +21625,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 39,
+   "views": 80,
    "likes": 0,
    "comments": 0
   }
@@ -22626,7 +22626,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 49,
+   "views": 67,
    "likes": 0,
    "comments": 0
   }
@@ -22808,7 +22808,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1106,
+   "views": 1132,
    "likes": 6,
    "comments": 0
   }
@@ -22990,8 +22990,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 944,
-   "likes": 4,
+   "views": 960,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -23172,8 +23172,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1269,
-   "likes": 4,
+   "views": 1412,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -23181,7 +23181,7 @@
   "video_id": "B3HiknZlIfU",
   "kind": "long",
   "title": "Every Country in the World Races Through the Ice Cave — Only 1 Champion! 🌍",
-  "published": "2026-12-06T07:06:54Z",
+  "published": "2026-12-06T15:00:05Z",
   "format": "factory",
   "style": "marble-long",
   "world": "ice",
@@ -25356,8 +25356,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 901,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -25365,7 +25365,7 @@
   "video_id": "q0tGhr-wVu8",
   "kind": "short",
   "title": "World Cup Round 5: Find Your Country in the Deep Sea 🦈 #shorts",
-  "published": "2026-12-06T07:07:08Z",
+  "published": "2026-12-06T13:00:10Z",
   "style": "2d",
   "world": "sea",
   "character": "flags",
@@ -25538,8 +25538,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 858,
+   "likes": 7,
    "comments": 0
   }
  },
@@ -25547,7 +25547,7 @@
   "video_id": "tkY3nUQN0g4",
   "kind": "short",
   "title": "7 Days Until the Final! 🏆 Country World Cup Round 6 #shorts",
-  "published": "2026-12-06T07:07:11Z",
+  "published": "2026-12-06T18:00:14Z",
   "style": "2d",
   "world": "neon",
   "character": "flags",
@@ -25720,7 +25720,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 0,
+   "views": 9,
    "likes": 0,
    "comments": 0
   }
