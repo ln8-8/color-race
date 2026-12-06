@@ -1,0 +1,63 @@
+name: social
+
+# Posts the day's Shorts to Instagram Reels + Facebook Reels when their publish time has come.
+# Started by the daily-timer at each Short time (and once right after the daily run); also by hand:
+# Actions -> social -> Run workflow. Needs the secrets META_TOKEN + IG_USER_ID and/or FB_PAGE_ID (see social.py).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: agent-memory
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Find the latest daily run that has videos
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=""
+          for id in $(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?status=completed&per_page=15" --jq '.workflow_runs[].id'); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" --jq '.total_count')
+            if [ "$n" != "0" ]; then RUN_ID=$id; break; fi
+          done
+          echo "id=$RUN_ID" >> "$GITHUB_OUTPUT"
+          echo "using daily run $RUN_ID"
+      - uses: actions/download-artifact@v4
+        if: steps.run.outputs.id != ''
+        with:
+          name: shorts-${{ steps.run.outputs.id }}
+          path: social
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Post due Shorts
+        if: steps.run.outputs.id != ''
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python social.py social
+      - name: Save agent memory
+        if: always()
+        run: |
+          git config user.name "color-race-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add data || true
+          git commit -m "agent memory: social posts $(date -u +%F)" || echo "nothing to save"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"

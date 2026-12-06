@@ -77,6 +77,8 @@ jobs:
           else
             echo "timer already running"
           fi
+          # post the Shorts that are already due (e.g. the 08:00 one) to Instagram/Facebook right away
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/social.yml/dispatches" -f ref=main || true
 
       - uses: actions/upload-artifact@v4
         if: always()
