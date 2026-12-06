@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 276,
+   "views": 278,
    "likes": 4,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 25,
+   "views": 26,
    "likes": 3,
    "comments": 0
   }
@@ -4920,7 +4920,7 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 173,
+   "views": 174,
    "likes": 5,
    "comments": 0
   }
@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 46,
+   "views": 47,
    "likes": 0,
    "comments": 0
   }
@@ -10684,7 +10684,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1066,
+   "views": 1068,
    "likes": 9,
    "comments": 1
   }
@@ -13431,7 +13431,7 @@
    "PURPLE"
   ],
   "stats": {
-   "views": 899,
+   "views": 897,
    "likes": 6,
    "comments": 0
   }
@@ -14431,7 +14431,7 @@
    "COSTA RICA"
   ],
   "stats": {
-   "views": 48,
+   "views": 50,
    "likes": 0,
    "comments": 0
   }
@@ -15783,7 +15783,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1101,
+   "views": 1100,
    "likes": 6,
    "comments": 0
   }
@@ -17959,7 +17959,7 @@
    "MADAGASCAR"
   ],
   "stats": {
-   "views": 44,
+   "views": 46,
    "likes": 0,
    "comments": 0
   }
@@ -18135,7 +18135,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1041,
+   "views": 1043,
    "likes": 4,
    "comments": 0
   }
@@ -18354,7 +18354,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1106,
+   "views": 1108,
    "likes": 3,
    "comments": 2
   }
@@ -19354,7 +19354,7 @@
    "SRI LANKA"
   ],
   "stats": {
-   "views": 35,
+   "views": 39,
    "likes": 0,
    "comments": 0
   }
@@ -20354,7 +20354,7 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 94,
+   "views": 103,
    "likes": 1,
    "comments": 0
   }
@@ -20401,7 +20401,7 @@
    "BLACK"
   ],
   "stats": {
-   "views": 864,
+   "views": 865,
    "likes": 6,
    "comments": 0
   }
@@ -20448,9 +20448,9 @@
    "WHITE"
   ],
   "stats": {
-   "views": 918,
-   "likes": 10,
-   "comments": 0
+   "views": 1035,
+   "likes": 11,
+   "comments": 1
   }
  },
  {
@@ -20624,7 +20624,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 2396,
+   "views": 2404,
    "likes": 11,
    "comments": 0
   }
@@ -21625,7 +21625,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 12,
+   "views": 39,
    "likes": 0,
    "comments": 0
   }
@@ -22626,7 +22626,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 1,
+   "views": 49,
    "likes": 0,
    "comments": 0
   }
@@ -22808,7 +22808,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1094,
+   "views": 1106,
    "likes": 6,
    "comments": 0
   }
@@ -22990,7 +22990,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 938,
+   "views": 944,
    "likes": 4,
    "comments": 0
   }
@@ -23172,8 +23172,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 964,
-   "likes": 3,
+   "views": 1269,
+   "likes": 4,
    "comments": 0
   }
  },
@@ -23181,7 +23181,7 @@
   "video_id": "B3HiknZlIfU",
   "kind": "long",
   "title": "Every Country in the World Races Through the Ice Cave — Only 1 Champion! 🌍",
-  "published": "2026-12-06T15:00:00Z",
+  "published": "2026-12-06T07:06:54Z",
   "format": "factory",
   "style": "marble-long",
   "world": "ice",
@@ -24171,13 +24171,18 @@
    "INDONESIA",
    "EGYPT"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "I3WhnT7XoGE",
   "kind": "long",
   "title": "ALL 197 COUNTRIES in the Space Station — Only ONE Survives! 🌍🚀",
-  "published": "2026-12-06T19:00:00Z",
+  "published": "2026-12-06T07:06:59Z",
   "format": "factory",
   "style": "marble-long",
   "world": "space",
@@ -25167,13 +25172,18 @@
    "SAMOA",
    "DR CONGO"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "H1tE2FSAd3Q",
   "kind": "short",
   "title": "Thailand Is Coming for Poland! 😱 World Cup Round 4 #shorts",
-  "published": "2026-12-06T08:00:00Z",
+  "published": "2026-12-06T08:00:16Z",
   "style": "2d",
   "world": "candy",
   "character": "flags",
@@ -25344,13 +25354,18 @@
    "round": 4,
    "final": false
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "q0tGhr-wVu8",
   "kind": "short",
   "title": "World Cup Round 5: Find Your Country in the Deep Sea 🦈 #shorts",
-  "published": "2026-12-06T13:00:00Z",
+  "published": "2026-12-06T07:07:08Z",
   "style": "2d",
   "world": "sea",
   "character": "flags",
@@ -25521,13 +25536,18 @@
    "round": 5,
    "final": false
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "tkY3nUQN0g4",
   "kind": "short",
   "title": "7 Days Until the Final! 🏆 Country World Cup Round 6 #shorts",
-  "published": "2026-12-06T18:00:00Z",
+  "published": "2026-12-06T07:07:11Z",
   "style": "2d",
   "world": "neon",
   "character": "flags",
@@ -25698,6 +25718,11 @@
    "round": 6,
    "final": false
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
