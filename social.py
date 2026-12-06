@@ -5,10 +5,11 @@ publish time (the daily-timer starts it). Every Short whose YouTube publish time
 platform; what was posted is remembered in data/state.json ("social").
 
 Secrets (GitHub -> Settings -> Secrets and variables -> Actions):
-  META_TOKEN    a long-lived Facebook PAGE access token with instagram_basic, instagram_content_publish,
-                pages_show_list, pages_read_engagement, pages_manage_posts
-  FB_PAGE_ID    the Facebook Page id                 (leave empty to skip Facebook)
-  IG_USER_ID    the Instagram professional account id (leave empty to skip Instagram)
+  Instagram only (no Facebook Page needed - "Instagram API with Instagram Login"):
+    IG_TOKEN      long-lived Instagram user access token (instagram_business_basic, instagram_business_content_publish)
+    IG_USER_ID    the Instagram professional account id
+  Facebook Page (+ Instagram linked to it) - optional:
+    META_TOKEN    long-lived Facebook PAGE access token; FB_PAGE_ID the Page id
 """
 import datetime as dt
 import glob
@@ -22,6 +23,7 @@ import requests
 import brain
 
 GRAPH = "https://graph.facebook.com/v21.0"
+IG_GRAPH = "https://graph.instagram.com/v21.0"      # Instagram Login tokens (no Facebook Page)
 HASHTAGS = "#countryballs #marblerace #countries #worldcup #flags #reels"
 
 
@@ -43,8 +45,9 @@ def _upload_bytes(url, token, path):
     return _check(r)
 
 
-def post_instagram(ig_user, token, path, caption):
+def post_instagram(ig_user, token, path, caption, graph=GRAPH):
     """Reels via resumable upload: create container, upload the file, wait until processed, publish."""
+    GRAPH = graph                                        # noqa: N806
     c = _check(requests.post(f"{GRAPH}/{ig_user}/media", timeout=60, data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true",
         "access_token": token}))
@@ -87,11 +90,23 @@ def caption_for(e):
 
 def main(root="social"):
     token = os.environ.get("META_TOKEN", "").strip()
-    page = os.environ.get("FB_PAGE_ID", "").strip()
-    ig = os.environ.get("IG_USER_ID", "").strip()
-    if not token or not (page or ig):
-        print("no META_TOKEN / FB_PAGE_ID / IG_USER_ID configured - nothing to do")
+    ig_token = os.environ.get("IG_TOKEN", "").strip()
+    page = os.environ.get("FB_PAGE_ID", "").strip() if token else ""
+    ig = os.environ.get("IG_USER_ID", "").strip() if (ig_token or token) else ""
+    if not (page or ig):
+        print("no IG_TOKEN + IG_USER_ID (or META_TOKEN + FB_PAGE_ID) configured - nothing to do")
         return
+    ig_graph, ig_tok = (IG_GRAPH, ig_token) if ig_token else (GRAPH, token)
+    if ig_token:                     # keep the 60-day Instagram token alive (allowed once it is 24 h old)
+        try:
+            r = requests.get("https://graph.instagram.com/refresh_access_token", timeout=30,
+                             params={"grant_type": "ig_refresh_token", "access_token": ig_token})
+            if r.ok and r.json().get("access_token") and r.json()["access_token"] != ig_token:
+                print("!! Instagram returned a NEW token - update the IG_TOKEN secret before it expires")
+            elif r.ok:
+                print(f"Instagram token refreshed (valid {r.json().get('expires_in', 0) // 86400} more days)")
+        except Exception as ex:                          # noqa: BLE001
+            print("token refresh skipped:", str(ex)[:120])
     now = dt.datetime.now(dt.timezone.utc)
     state = brain.load_state()
     done = state.setdefault("social", {})               # file name -> {"ig": id, "fb": id}
@@ -115,11 +130,14 @@ def main(root="social"):
             print(f"   {name}: file missing - skipping")
             continue
         cap = caption_for(e)
-        for key, enabled, fn, target in (("ig", ig, post_instagram, ig), ("fb", page, post_facebook, page)):
+        for key, enabled in (("ig", ig), ("fb", page)):
             if not enabled or rec.get(key):
                 continue
             try:
-                rec[key] = fn(target, token, e["_path"], cap)
+                if key == "ig":
+                    rec[key] = post_instagram(ig, ig_tok, e["_path"], cap, ig_graph)
+                else:
+                    rec[key] = post_facebook(page, token, e["_path"], cap)
                 print(f"   {name}: posted to {'Instagram' if key == 'ig' else 'Facebook'} ({rec[key]})")
             except Exception as ex:                      # noqa: BLE001
                 failed += 1

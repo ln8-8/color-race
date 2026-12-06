@@ -2,7 +2,7 @@ name: social
 
 # Posts the day's Shorts to Instagram Reels + Facebook Reels when their publish time has come.
 # Started by the daily-timer at each Short time (and once right after the daily run); also by hand:
-# Actions -> social -> Run workflow. Needs the secrets META_TOKEN + IG_USER_ID and/or FB_PAGE_ID (see social.py).
+# Actions -> social -> Run workflow. Needs the secrets IG_TOKEN + IG_USER_ID (Instagram), see social.py.
 on:
   workflow_dispatch: {}
 
@@ -48,6 +48,7 @@ jobs:
       - name: Post due Shorts
         if: steps.run.outputs.id != ''
         env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
