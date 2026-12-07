@@ -48,7 +48,7 @@
   "kind": "long",
   "published": "2026-11-24T21:17:23Z",
   "stats": {
-   "views": 65,
+   "views": 68,
    "likes": 5,
    "comments": 0
   },
@@ -132,7 +132,7 @@
   ],
   "winner": "LIME",
   "stats": {
-   "views": 31,
+   "views": 34,
    "likes": 3,
    "comments": 0
   }
@@ -262,7 +262,7 @@
    "YELLOW"
   ],
   "stats": {
-   "views": 1164,
+   "views": 1166,
    "likes": 10,
    "comments": 0
   }
@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 141,
+   "views": 143,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 288,
+   "views": 290,
    "likes": 4,
    "comments": 0
   }
@@ -2701,7 +2701,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 996,
+   "views": 998,
    "likes": 11,
    "comments": 0
   }
@@ -2744,7 +2744,7 @@
    "WHITE"
   ],
   "stats": {
-   "views": 26,
+   "views": 25,
    "likes": 3,
    "comments": 0
   }
@@ -2920,7 +2920,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 32,
+   "views": 35,
    "likes": 3,
    "comments": 0
   }
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 191,
+   "views": 192,
    "likes": 4,
    "comments": 0
   }
@@ -5096,7 +5096,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1028,
+   "views": 1030,
    "likes": 10,
    "comments": 0
   }
@@ -5273,7 +5273,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1085,
+   "views": 1089,
    "likes": 5,
    "comments": 0
   }
@@ -5450,7 +5450,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 994,
+   "views": 996,
    "likes": 6,
    "comments": 0
   }
@@ -5627,7 +5627,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 21,
+   "views": 23,
    "likes": 1,
    "comments": 0
   }
@@ -5804,7 +5804,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 20,
+   "views": 22,
    "likes": 1,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 65,
+   "views": 67,
    "likes": 0,
    "comments": 0
   }
@@ -7980,7 +7980,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1273,
+   "views": 1276,
    "likes": 6,
    "comments": 0
   }
@@ -8156,7 +8156,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1213,
+   "views": 1215,
    "likes": 5,
    "comments": 0
   }
@@ -8332,7 +8332,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1081,
+   "views": 1083,
    "likes": 7,
    "comments": 0
   }
@@ -8508,7 +8508,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 29,
+   "views": 31,
    "likes": 3,
    "comments": 0
   }
@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 49,
+   "views": 51,
    "likes": 0,
    "comments": 0
   }
@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 114,
+   "views": 117,
    "likes": 1,
    "comments": 0
   }
@@ -10684,7 +10684,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1069,
+   "views": 1071,
    "likes": 9,
    "comments": 1
   }
@@ -10860,7 +10860,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 935,
+   "views": 937,
    "likes": 10,
    "comments": 0
   }
@@ -11036,7 +11036,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1050,
+   "views": 1053,
    "likes": 5,
    "comments": 0
   }
@@ -13212,7 +13212,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1149,
+   "views": 1152,
    "likes": 5,
    "comments": 0
   }
@@ -13388,7 +13388,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 628,
+   "views": 633,
    "likes": 5,
    "comments": 0
   }
@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 66,
+   "views": 70,
    "likes": 0,
    "comments": 0
   }
@@ -15607,7 +15607,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 970,
+   "views": 973,
    "likes": 3,
    "comments": 0
   }
@@ -15783,7 +15783,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1104,
+   "views": 1107,
    "likes": 6,
    "comments": 0
   }
@@ -15959,7 +15959,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 56,
+   "views": 59,
    "likes": 3,
    "comments": 0
   }
@@ -18135,7 +18135,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1053,
+   "views": 1054,
    "likes": 4,
    "comments": 0
   }
@@ -18178,7 +18178,7 @@
    "PINK"
   ],
   "stats": {
-   "views": 668,
+   "views": 667,
    "likes": 3,
    "comments": 0
   }
@@ -18354,7 +18354,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1119,
+   "views": 1120,
    "likes": 3,
    "comments": 2
   }
@@ -19354,7 +19354,7 @@
    "SRI LANKA"
   ],
   "stats": {
-   "views": 39,
+   "views": 41,
    "likes": 0,
    "comments": 0
   }
@@ -20354,7 +20354,7 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 110,
+   "views": 118,
    "likes": 2,
    "comments": 0
   }
@@ -20401,7 +20401,7 @@
    "BLACK"
   ],
   "stats": {
-   "views": 866,
+   "views": 867,
    "likes": 6,
    "comments": 0
   }
@@ -20624,7 +20624,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 2500,
+   "views": 2511,
    "likes": 12,
    "comments": 0
   }
@@ -21625,7 +21625,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 80,
+   "views": 137,
    "likes": 0,
    "comments": 0
   }
@@ -22626,7 +22626,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 67,
+   "views": 72,
    "likes": 0,
    "comments": 0
   }
@@ -22808,7 +22808,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1132,
+   "views": 1135,
    "likes": 6,
    "comments": 0
   }
@@ -22990,7 +22990,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 960,
+   "views": 962,
    "likes": 5,
    "comments": 0
   }
@@ -23172,7 +23172,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1412,
+   "views": 1430,
    "likes": 6,
    "comments": 0
   }
@@ -24173,7 +24173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 0,
+   "views": 17,
    "likes": 0,
    "comments": 0
   }
@@ -24182,7 +24182,7 @@
   "video_id": "I3WhnT7XoGE",
   "kind": "long",
   "title": "ALL 197 COUNTRIES in the Space Station — Only ONE Survives! 🌍🚀",
-  "published": "2026-12-06T07:06:59Z",
+  "published": "2026-12-06T19:00:33Z",
   "format": "factory",
   "style": "marble-long",
   "world": "space",
@@ -25174,7 +25174,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 0,
+   "views": 4,
    "likes": 0,
    "comments": 0
   }
@@ -25356,7 +25356,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 901,
+   "views": 925,
    "likes": 8,
    "comments": 0
   }
@@ -25538,8 +25538,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 858,
-   "likes": 7,
+   "views": 933,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -25720,8 +25720,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 9,
-   "likes": 0,
+   "views": 643,
+   "likes": 3,
    "comments": 0
   }
  }
