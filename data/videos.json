@@ -1307,7 +1307,7 @@
    "CANADA"
   ],
   "stats": {
-   "views": 168,
+   "views": 169,
    "likes": 5,
    "comments": 0
   }
@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 302,
+   "views": 309,
    "likes": 4,
    "comments": 0
   }
@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 127,
+   "views": 128,
    "likes": 1,
    "comments": 0
   }
@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 73,
+   "views": 74,
    "likes": 0,
    "comments": 0
   }
@@ -15959,7 +15959,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 70,
+   "views": 71,
    "likes": 3,
    "comments": 0
   }
@@ -16959,7 +16959,7 @@
    "CHINA"
   ],
   "stats": {
-   "views": 45,
+   "views": 46,
    "likes": 0,
    "comments": 0
   }
@@ -19354,7 +19354,7 @@
    "SRI LANKA"
   ],
   "stats": {
-   "views": 52,
+   "views": 53,
    "likes": 0,
    "comments": 0
   }
@@ -20354,7 +20354,7 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 138,
+   "views": 141,
    "likes": 2,
    "comments": 0
   }
@@ -21625,7 +21625,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 162,
+   "views": 164,
    "likes": 0,
    "comments": 0
   }
@@ -23172,7 +23172,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1475,
+   "views": 1478,
    "likes": 7,
    "comments": 0
   }
@@ -24173,8 +24173,8 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 87,
-   "likes": 1,
+   "views": 94,
+   "likes": 2,
    "comments": 0
   }
  },
@@ -25174,7 +25174,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 59,
+   "views": 63,
    "likes": 1,
    "comments": 0
   }
@@ -25538,7 +25538,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1014,
+   "views": 1018,
    "likes": 9,
    "comments": 0
   }
@@ -26721,7 +26721,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 39,
+   "views": 44,
    "likes": 1,
    "comments": 0
   }
@@ -27722,7 +27722,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 51,
+   "views": 69,
    "likes": 2,
    "comments": 0
   }
@@ -27904,7 +27904,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 928,
+   "views": 1017,
    "likes": 11,
    "comments": 0
   }
@@ -28086,7 +28086,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1049,
+   "views": 1055,
    "likes": 6,
    "comments": 0
   }
@@ -28268,7 +28268,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 965,
+   "views": 970,
    "likes": 3,
    "comments": 0
   }
@@ -29269,7 +29269,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 8,
+   "views": 20,
    "likes": 0,
    "comments": 0
   }
@@ -30270,8 +30270,8 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 131,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -30452,8 +30452,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 885,
-   "likes": 3,
+   "views": 903,
+   "likes": 4,
    "comments": 0
   }
  },
@@ -30634,8 +30634,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 995,
-   "likes": 2,
+   "views": 1010,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -30816,8 +30816,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 516,
-   "likes": 5,
+   "views": 1124,
+   "likes": 7,
    "comments": 0
   }
  },
@@ -30825,7 +30825,7 @@
   "video_id": "FFw05EC4Zh0",
   "kind": "long",
   "title": "197 Countries vs the Chocolate… Who Wins? 🏆",
-  "published": "2026-12-09T15:00:00Z",
+  "published": "2026-12-09T07:08:22Z",
   "format": "factory",
   "style": "marble-long",
   "world": "candy",
@@ -31815,13 +31815,18 @@
    "CENTRAL AFRICAN REP.",
    "NETHERLANDS"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "gdNMKerXFCI",
   "kind": "long",
   "title": "197 Countries vs the Shredder… Who Wins? 🏆",
-  "published": "2026-12-09T19:00:00Z",
+  "published": "2026-12-09T07:08:28Z",
   "format": "factory",
   "style": "marble-long",
   "world": "factory",
@@ -32811,13 +32816,18 @@
    "ANGOLA",
    "ESTONIA"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "vUnSwOdvSwU",
   "kind": "short",
   "title": "Thailand vs Saudi Arabia vs Israel — World Cup Round 13 🧊 #shorts",
-  "published": "2026-12-09T08:00:00Z",
+  "published": "2026-12-09T08:00:31Z",
   "style": "2d",
   "world": "ice",
   "character": "flags",
@@ -32988,13 +32998,18 @@
    "round": 13,
    "final": false
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 309,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "5ZX-GMKtRfs",
   "kind": "short",
   "title": "Israel Is Coming for Thailand! 😱 World Cup Round 14 #shorts",
-  "published": "2026-12-09T13:00:00Z",
+  "published": "2026-12-09T07:08:38Z",
   "style": "2d",
   "world": "sea",
   "character": "flags",
@@ -33165,13 +33180,18 @@
    "round": 14,
    "final": false
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "ihG90N2kOAo",
   "kind": "short",
   "title": "4 Days Until the Final! 🏆 Country World Cup Round 15 #shorts",
-  "published": "2026-12-09T18:00:00Z",
+  "published": "2026-12-09T07:08:41Z",
   "style": "2d",
   "world": "jungle",
   "character": "flags",
@@ -33342,6 +33362,11 @@
    "round": 15,
    "final": false
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]

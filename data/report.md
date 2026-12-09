@@ -1,6 +1,6 @@
-# Channel report — 2026-12-08
+# Channel report — 2026-12-09
 
-**54 Shorts + 26 long videos tracked · 51,079 total views**
+**57 Shorts + 28 long videos tracked · 52,331 total views**
 
 ## Character
 
@@ -9,7 +9,7 @@
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,047 | 1,212 |
-| flags | 35 | 943 | 2,555 |
+| flags | 38 | 897 | 2,555 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 534 | 906 |
 
@@ -17,25 +17,25 @@
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| sea | 7 | 1,247 | 2,555 |
 | forest | 1 | 1,166 | 1,166 |
-| candy | 8 | 1,092 | 1,218 |
+| sea | 8 | 1,094 | 2,555 |
+| candy | 8 | 1,094 | 1,218 |
 | stadium | 2 | 1,075 | 1,244 |
 | snow | 2 | 1,046 | 1,217 |
 | desert | 2 | 866 | 1,055 |
-| factory | 7 | 845 | 1,475 |
+| factory | 7 | 847 | 1,478 |
 | neon | 4 | 795 | 1,115 |
-| volcano | 3 | 743 | 1,281 |
+| volcano | 3 | 773 | 1,281 |
+| ice | 2 | 716 | 1,124 |
 | space | 3 | 648 | 980 |
 | city | 2 | 618 | 1,212 |
-| jungle | 3 | 595 | 1,075 |
-| ice | 1 | 516 | 516 |
+| jungle | 4 | 447 | 1,075 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 34 | 979 | 2,555 |
+| 2d | 37 | 928 | 2,555 |
 | 3d | 7 | 856 | 1,244 |
 | factory | 4 | 534 | 1,091 |
 
@@ -51,7 +51,7 @@
 | views | likes | avg % viewed | video |
 |---|---|---|---|
 | 2,555 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
-| 1,475 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
+| 1,478 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,281 | 7 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
 | 1,268 | 4 | - | [Country Ball Elimination — Who Wins? 🏆 #shorts](https://youtu.be/ASwL97Bgx5Q) |
 | 1,252 | 11 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/1rC3YhM4gws) |
