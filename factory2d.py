@@ -1372,7 +1372,8 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
             text_c(d, (W / 2, 220), "WORLD CUP CHAMPION" if CUP.get("final") else "CHAMPION", 80, (255, 220, 50), stroke=8,
                    max_w=W - 60)
             text_c(d, (W / 2, 380), name, (150 if len(name) < 9 else 100) * pop, (255, 255, 255), stroke=14, max_w=W - 60)
-            sub = ("+%d POINTS!" % CUP["race_points"][champ[0]]) if CUP and not CUP.get("final") else \
+            sub = "WINS GOLD!" if CUP.get("medals") is not None and not CUP.get("final") else \
+                  ("+%d POINTS!" % CUP["race_points"][champ[0]]) if CUP and not CUP.get("final") else \
                   "WINS THE WORLD CUP!" if CUP else "WINS THE " + T["title"].upper() + "!"
             text_c(d, (W / 2, 520), sub, 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
             if tt > 0.3:
@@ -1391,7 +1392,69 @@ def cup_table(points_before, race_points):
             for i, c in enumerate(after)]
 
 
+MEDAL_COLS = [(255, 205, 50), (205, 210, 220), (210, 130, 70)]
+
+
+def cup_podium():
+    if CUP.get("podium"):
+        return list(CUP["podium"])
+    rp = CUP.get("race_points", {})
+    return sorted(rp, key=lambda c: -rp[c])[:3]
+
+
+def medal_table(medals_before, podium):
+    """[(code, [gold, silver, bronze], medal won now or None)], best first."""
+    after = {c: list(m) for c, m in medals_before.items()}
+    for k, c in enumerate(podium[:3]):
+        after.setdefault(c, [0, 0, 0])[k] += 1
+    order = sorted(after, key=lambda c: (-after[c][0], -after[c][1], -after[c][2], c))
+    return [(c, after[c], podium.index(c) if c in podium[:3] else None) for c in order]
+
+
+def draw_medals(champ, base_bg, balls, W, H, tt):
+    img = base_bg.copy()
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, H], fill=(10, 12, 20))
+    text_c(d, (W / 2, 150), "MEDAL TABLE", 104, (255, 220, 50), stroke=10, max_w=W - 60)
+    text_c(d, (W / 2, 250), CUP.get("after", "COUNTRY OLYMPICS"), 50, (255, 255, 255), stroke=6, max_w=W - 60)
+    names = {c[0]: c[2] for c in COUNTRIES}
+    podium = cup_podium()
+    table = medal_table(CUP.get("medals", {}), podium)
+    missing = [r_ for r_ in table[7:] if r_[0] in podium[:3]]      # this event's medal winners are always shown
+    rows = table[:7 - len(missing)] + missing
+    y0, rh = 340, 150
+    for k, (code, med, won) in enumerate(rows):
+        appear = min(1, max(0, (tt - k * 0.12) / 0.2))
+        if appear <= 0:
+            continue
+        rank = [r_[0] for r_ in table].index(code) + 1
+        y = y0 + k * rh
+        x_off = int((1 - appear) * W)
+        hl = won is not None
+        d.rounded_rectangle([30 + x_off, y, W - 30 + x_off, y + rh - 18], 28,
+                            fill=(60, 50, 14) if hl else (34, 38, 54), outline=MEDAL_COLS[won] if hl else None, width=5)
+        cy = y + (rh - 18) / 2
+        text_c(d, (78 + x_off, cy), f"{rank}", 52, (255, 220, 50) if rank <= 3 else (255, 255, 255), stroke=5)
+        spr = balls.sprite(code, 42, 0)
+        img.paste(spr, (int(170 + x_off - spr.width / 2), int(cy - spr.height / 2)), spr)
+        nm = names.get(code, code)
+        text_c(d, (228 + x_off, cy), nm[:12], 46 if len(nm) <= 9 else 36, (255, 255, 255), stroke=5, anchor="lm")
+        for j in range(3):                                   # gold / silver / bronze discs with counts
+            mx = W - 330 + j * 104 + x_off
+            grow = 1 + (0.25 * max(0, 1 - abs(tt - 0.9) * 3) if won == j else 0)
+            rr = 38 * grow
+            d.ellipse([mx - rr - 4, cy - rr - 4, mx + rr + 4, cy + rr + 4], fill=OL)
+            d.ellipse([mx - rr, cy - rr, mx + rr, cy + rr], fill=MEDAL_COLS[j] if med[j] else (70, 74, 90))
+            text_c(d, (mx, cy), str(med[j]), 40, (30, 30, 30) if med[j] else (150, 150, 160), stroke=0)
+    if tt > 0.9:
+        text_c(d, (W / 2, H - 250), "Follow your country!", 66, (255, 255, 255), stroke=7)
+        text_c(d, (W / 2, H - 165), "New event every day - Subscribe", 52, (255, 220, 50), stroke=6, max_w=W - 60)
+    return img
+
+
 def draw_standings(champ, base_bg, balls, W, H, tt):
+    if CUP.get("medals") is not None:
+        return draw_medals(champ, base_bg, balls, W, H, tt)
     img = base_bg.copy()
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, H], fill=(10, 12, 20))
