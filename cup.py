@@ -18,7 +18,7 @@ CODE_OF = {c[2]: c[0] for c in COUNTRIES}
 SHORT_NAMES = {"US": "USA", "GB": "UK", "AE": "UAE", "KR": "South Korea", "CD": "DR Congo"}
 FINAL_SIZE = 8
 # Country Olympics: every round is an event in a different sport, the podium wins medals
-EVENTS = ["penalties", "sumo", "bowling", "skijump", "marble", "basketball", "football"]
+EVENTS = ["penalties", "sumo", "bowling", "marble", "basketball", "football"]   # ski jump: built, not in use
 EVENT_NAMES = {"penalties": "Penalty Shootout", "sumo": "Sumo Ring", "bowling": "Bowling Duels", "marble": "Marble Run",
                "skijump": "Ski Jump", "football": "Football Race", "basketball": "Basketball Shootout"}
 EVENT_EMOJI = {"penalties": "⚽", "sumo": "🥋", "bowling": "🎳", "marble": "🏁", "skijump": "⛷️", "football": "⚽",
@@ -215,7 +215,7 @@ def olympics_description(cup, p, meta):
     else:
         lines.append(f"{EVENT_EMOJI[sport]} Country Olympics, season {cup['no']} — event {p['round']}: {EVENT_NAMES[sport]}.")
         lines.append(f"Gold, silver and bronze go to the medal table. Every day new sports: penalties, sumo, bowling, "
-                     f"ski jump, basketball, football and the marble run. The top {FINAL_SIZE} race in the GRAND FINAL "
+                     f"basketball, football and the marble run. The top {FINAL_SIZE} race in the GRAND FINAL "
                      f"on Sunday {cup['final']}.")
         lines.append("")
         lines.append("Medal table before this event (gold / silver / bronze):")
