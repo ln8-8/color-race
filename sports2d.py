@@ -783,15 +783,7 @@ def sj_world(fx):
 
 
 def draw_skier(d, img, show, cc, sx, sy, r, ski_ang, v_shape, crash_rot=0.0):
-    """Flag ball + two skis (parallel on the snow, a V in the air)."""
-    L_ = 2.6 * r
-    for k, off in enumerate((-1, 1) if v_shape else (0, 0)):
-        a = ski_ang + off * math.radians(13)
-        ox, oy = sx + math.cos(ski_ang + math.pi / 2) * r * 0.85, sy + math.sin(ski_ang + math.pi / 2) * r * 0.85
-        p0 = (ox - math.cos(a) * L_ * 0.35, oy - math.sin(a) * L_ * 0.35)
-        p1 = (ox + math.cos(a) * L_ * 0.65, oy + math.sin(a) * L_ * 0.65)
-        d.line([p0, p1], fill=OL, width=14)
-        d.line([p0, p1], fill=(230, 40, 50) if k == 0 else (250, 210, 40), width=8)
+    """Just the flag ball (no skis)."""
     ball(show, img, cc, sx, sy, r, crash_rot, shadow=False)
 
 
@@ -881,9 +873,6 @@ def skijump(show, field, pyr, fx):
                     d.ellipse([sx_ - cx0 - rr, sy_ - cy0 - rr, sx_ - cx0 + rr, sy_ - cy0 + rr], fill=(255, 255, 255))
             if J["crash"] and state == "land":
                 k = f - n_in - len(flight)
-                for s_ in (-1, 1):                             # skis fly away
-                    qx, qy = px - cx0 + k * 9 * s_, py - cy0 - 40 - k * 6 + k * k * 0.5
-                    d.line([(qx - 30, qy), (qx + 30, qy + 10 * s_)], fill=(230, 40, 50), width=8)
                 ball(show, img, cc, px - cx0, py - cy0 - r, r, rot)
             else:
                 draw_skier(d, img, show, cc, px - cx0, py - cy0 + ypx_off, r, ang, state == "flight")
@@ -912,7 +901,7 @@ def skijump(show, field, pyr, fx):
                      anchor="rm")
             # leaderboard
             if board:
-                d.rounded_rectangle([W - 380, HUD_H + 130, W - 20, HUD_H + 160 + min(5, len(board)) * 56], 22,
+                d.rounded_rectangle([W - 380, HUD_H + 130, W - 20, HUD_H + 215 + (min(5, len(board)) - 1) * 56 + 42], 22,
                                     fill=(14, 16, 26))
                 F.text_c(d, (W - 200, HUD_H + 165), "LEADERBOARD", 32, (255, 220, 50), stroke=0)
             for k2, (c2, js) in enumerate(board[:5]):
