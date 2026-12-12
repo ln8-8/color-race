@@ -18,9 +18,11 @@ CODE_OF = {c[2]: c[0] for c in COUNTRIES}
 SHORT_NAMES = {"US": "USA", "GB": "UK", "AE": "UAE", "KR": "South Korea", "CD": "DR Congo"}
 FINAL_SIZE = 8
 # Country Olympics: every round is an event in a different sport, the podium wins medals
-EVENTS = ["penalties", "sumo", "bowling", "marble"]
-EVENT_NAMES = {"penalties": "Penalty Shootout", "sumo": "Sumo Ring", "bowling": "Bowling Duels", "marble": "Marble Run"}
-EVENT_EMOJI = {"penalties": "⚽", "sumo": "🥋", "bowling": "🎳", "marble": "🏁"}
+EVENTS = ["penalties", "sumo", "bowling", "skijump", "marble", "basketball", "football"]
+EVENT_NAMES = {"penalties": "Penalty Shootout", "sumo": "Sumo Ring", "bowling": "Bowling Duels", "marble": "Marble Run",
+               "skijump": "Ski Jump", "football": "Football Race", "basketball": "Basketball Shootout"}
+EVENT_EMOJI = {"penalties": "⚽", "sumo": "🥋", "bowling": "🎳", "marble": "🏁", "skijump": "⛷️", "football": "⚽",
+               "basketball": "🏀"}
 
 
 def nice(code):
@@ -141,6 +143,15 @@ OLY_TITLES = {
     "bowling": ["🎳 Country Bowling Duels: Who Gets the Strike? #shorts",
                 "🎳 {l1} vs {l2} — Bowling Duel! Country Olympics #shorts",
                 "STRIKE! 🎳 8 Countries Bowling Knockout #shorts"],
+    "skijump": ["⛷️ Country Ski Jump: Who Flies the Furthest? #shorts",
+                "Can {l1} Win the Ski Jump? ⛷️ Country Olympics #shorts",
+                "⛷️ 10 Countries, 1 Giant Ski Jump — Who Wins Gold? #shorts"],
+    "football": ["⚽ 32 Countries Football Race — Only ONE Scores Last! #shorts",
+                 "Country Football Race: Can {l1} Get Past the Defenders? ⚽ #shorts",
+                 "⚽ Score or Go Home! Country Football — Olympics Event {r} #shorts"],
+    "basketball": ["🏀 Country Basketball: Miss and You're OUT! #shorts",
+                   "🏀 Half-Court Shot for Gold? Country Basketball Shootout #shorts",
+                   "Can {l1} Make the Three? 🏀 Country Olympics #shorts"],
     "marble": ["🏁 Country Marble Run — Olympics Event {r} #shorts",
                "Can {l1} Win the Marble Run? 🏁 Country Olympics #shorts"],
     "final": ["🏆 OLYMPICS GRAND FINAL: {l1} vs {l2} vs {l3}… Who Wins Gold? #shorts",
@@ -204,7 +215,8 @@ def olympics_description(cup, p, meta):
     else:
         lines.append(f"{EVENT_EMOJI[sport]} Country Olympics, season {cup['no']} — event {p['round']}: {EVENT_NAMES[sport]}.")
         lines.append(f"Gold, silver and bronze go to the medal table. Every day new sports: penalties, sumo, bowling, "
-                     f"marble run. The top {FINAL_SIZE} race in the GRAND FINAL on Sunday {cup['final']}.")
+                     f"ski jump, basketball, football and the marble run. The top {FINAL_SIZE} race in the GRAND FINAL "
+                     f"on Sunday {cup['final']}.")
         lines.append("")
         lines.append("Medal table before this event (gold / silver / bronze):")
         for k, (c, _) in enumerate(standings(cup)[:10]):

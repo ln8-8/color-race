@@ -25,11 +25,14 @@ W, H = 1080, 1920
 FPS, SUB = F.FPS, 4
 OL = (22, 22, 28)
 HUD_H = 250
-SPORTS = ["penalties", "sumo", "bowling"]
+SPORTS = ["penalties", "sumo", "bowling", "skijump", "football", "basketball"]
 INFO = {
     "penalties": dict(title="Penalty Shootout", venue="Stadium", icon="⚽", n=32),
     "sumo": dict(title="Sumo Ring", venue="Sumo Arena", icon="🥋", n=32),
     "bowling": dict(title="Bowling Duels", venue="Bowling Alley", icon="🎳", n=8),
+    "skijump": dict(title="Ski Jump", venue="Ski Jump Hill", icon="⛷️", n=10),
+    "football": dict(title="Football Race", venue="Football Stadium", icon="⚽", n=32),
+    "basketball": dict(title="Basketball Shootout", venue="Basketball Arena", icon="🏀", n=16),
 }
 POINTS = [10, 7, 5, 4, 3, 3, 2, 2]
 SUMO_POWER, SUMO_SHRINK, SUMO_BOUNCE = 150, 10.0, 0.5          # participation points by final position (medal ties are broken by these)
@@ -463,6 +466,7 @@ def penalties(show, field, pyr, fx):
 # =============================================================== BOWLING
 LANE_W, LANE_TOP, LANE_BOT = 330, 330, 1700
 PIN_R, BALL_R = 17, 34
+FB_PUSH, FB_DAMP, FB_TIME = 850, 0.75, 7.5
 BOWL_HOOK, BOWL_AIM = 400, 75
 
 
@@ -648,6 +652,470 @@ def throw_pair(show, bg, info, pair, spots, pyr, rname, players):
     return down
 
 
+# =============================================================== SKI JUMP
+SJ_STEP = 12                         # flight shown 3x faster than real time
+TAKEOFF = (300, 760)                 # end of the in-run (screen px)
+PX_PER_M = 5.4                       # landing hill scale
+
+
+def hill_y(x):
+    """Landing hill profile (screen px): steep after the table, flattening out (the outrun)."""
+    u = max(0.0, x - TAKEOFF[0])
+    return TAKEOFF[1] + 60 + 1.05 * u - 0.00052 * u * u if u < 1010 else TAKEOFF[1] + 60 + 1.05 * 1010 - 0.00052 * 1010 ** 2
+
+
+def hill_dist(x):
+    """Distance in metres along the hill from the table edge to x."""
+    d, prev = 0.0, (TAKEOFF[0], hill_y(TAKEOFF[0]))
+    for k in range(1, 81):
+        xx = TAKEOFF[0] + (x - TAKEOFF[0]) * k / 80
+        p = (xx, hill_y(xx))
+        d += math.dist(prev, p)
+        prev = p
+    return d / PX_PER_M
+
+
+def skijump(show, field, pyr, fx):
+    """Everyone jumps once, the best 4 jump again; total distance wins."""
+    info = {c[0]: c for c in field}
+    r = 30
+    bg = None
+    if show.render:
+        bg = Image.new("RGB", (W, H))
+        d = ImageDraw.Draw(bg)
+        for y in range(0, H, 4):
+            d.rectangle([0, y, W, y + 4], fill=_mix((120, 180, 240), (225, 240, 252), y / H))
+        for k, (mx, mh, col) in enumerate([(160, 420, (190, 210, 235)), (560, 520, (170, 195, 225)), (930, 380, (190, 210, 235))]):
+            d.polygon([(mx - 420, 1150), (mx, 1150 - mh), (mx + 420, 1150)], fill=col)
+            d.polygon([(mx - 90, 1150 - mh + 90), (mx, 1150 - mh), (mx + 90, 1150 - mh + 90)], fill=(250, 252, 255))
+        pts = [(x, hill_y(x)) for x in range(TAKEOFF[0], W + 20, 10)]
+        d.polygon(pts + [(W, H), (TAKEOFF[0], H)], fill=(246, 250, 255))
+        d.line(pts, fill=(170, 200, 230), width=6)
+        for m in range(60, 160, 10):                           # distance lines with numbers
+            x = next((x for x in range(TAKEOFF[0], W + 400, 4) if hill_dist(x) >= m), None)
+            if x is None or x > W - 10:
+                continue
+            y = hill_y(x)
+            col = (220, 40, 40) if m == 120 else (60, 120, 220)
+            d.line([(x - 18, y + 8), (x + 30, y + 60)], fill=col, width=5)
+            F.text_c(d, (x + 50, y + 80), f"{m}", 30, col, stroke=0)
+        # in-run (wooden/steel ramp) from the top-left down to the table
+        top = (-40, 330)
+        d.line([top, TAKEOFF], fill=OL, width=44)
+        d.line([top, TAKEOFF], fill=(200, 205, 215), width=32)
+        d.line([(top[0], top[1] - 10), (TAKEOFF[0], TAKEOFF[1] - 10)], fill=(255, 255, 255), width=8)
+        for k in range(6):                                     # supports
+            sx = 20 + k * 50
+            sy = top[1] + (TAKEOFF[1] - top[1]) * (sx - top[0]) / (TAKEOFF[0] - top[0])
+            d.line([(sx, sy + 16), (sx, H)], fill=(110, 90, 70), width=10)
+        for k in range(160):                                   # crowd at the bottom
+            px, py = fx.uniform(TAKEOFF[0] + 300, W), fx.uniform(1720, 1900)
+            if py > hill_y(px) + 40:
+                d.ellipse([px - 8, py - 8, px + 8, py + 8],
+                          fill=fx.choice([(220, 60, 60), (60, 100, 220), (250, 200, 40), (40, 160, 90), (240, 240, 240)]))
+    results = {}                                               # cc -> [jump1, jump2]
+
+    def jump(cc, rnd, leader_dist):
+        # takeoff speed / angle / wind -> flight (drag + a little lift) until the trajectory meets the hill
+        skill = pyr.gauss(0, 1)
+        v = 26.3 + 1.5 * skill + pyr.uniform(-0.6, 0.6)        # m/s
+        ang = math.radians(-9 + pyr.uniform(-3, 3))
+        wind = pyr.uniform(-1.2, 1.6)
+        vx, vy = v * math.cos(ang) * PX_PER_M, -v * math.sin(ang) * PX_PER_M
+        x, y = TAKEOFF
+        path = []
+        dt = 1 / 120
+        while y < hill_y(x) or x <= TAKEOFF[0] + 5:
+            ax = -0.012 * vx
+            ay = 9.81 * PX_PER_M - (0.05 + 0.01 * wind) * abs(vx) * 0.9
+            vx += ax * dt
+            vy += ay * dt
+            x += vx * dt
+            y += vy * dt
+            path.append((x, y))
+            if x > W + 600:
+                break
+        dist = round(hill_dist(x) * 2) / 2
+        crash = dist > 147 or pyr.random() < 0.05
+        return path, dist, crash
+
+    def show_jump(cc, rnd, idx, total_n, path, dist, crash):
+        if not show.render:
+            show.skip(0.45 + len(path[::SJ_STEP]) / FPS + 0.8)
+            return
+        # in-run: slide down the ramp
+        top = (-40, 330)
+        frames_in = int(0.45 * FPS)
+        board = sorted(results.items(), key=lambda kv: -sum(kv[1]))
+        best = board[0] if board else None
+        for f in range(frames_in + len(path[::SJ_STEP]) + int(0.8 * FPS)):
+            img = bg.copy()
+            d = ImageDraw.Draw(img)
+            if best:                                           # green line = the distance to beat
+                bx = next((x for x in range(TAKEOFF[0], W + 400, 4) if hill_dist(x) >= (best[1][rnd] if rnd < len(best[1]) else best[1][0])), None)
+                if bx and bx < W:
+                    by = hill_y(bx)
+                    d.line([(bx - 30, by - 10), (bx + 40, by + 70)], fill=(40, 220, 90), width=8)
+            if f < frames_in:
+                u = (f / frames_in) ** 2
+                x, y = top[0] + (TAKEOFF[0] - top[0]) * u, top[1] + (TAKEOFF[1] - top[1]) * u - r
+                rot = 0
+            elif f < frames_in + len(path[::SJ_STEP]):
+                x, y = path[::SJ_STEP][f - frames_in]
+                y -= r * 0.6
+                rot = 20
+            else:
+                x, y = path[-1]
+                k = f - frames_in - len(path[::SJ_STEP])
+                x += k * (6 if not crash else 3)
+                y = hill_y(x) - r
+                rot = (k * 40) if crash else 0
+            if 0 < x < W + r:
+                d.line([(x - r - 14, y + r + 4), (x + r + 26, y + r + 4 + (8 if rot == 20 else 0))], fill=(220, 30, 40), width=8)
+                ball(show, img, cc, x, y, r, rot)
+            if f >= frames_in + len(path[::SJ_STEP]):
+                F.text_c(d, (W / 2, 1000), f"{dist:.1f} m" if not crash else "CRASH!", 130,
+                         (255, 220, 50) if not crash else (255, 80, 70), stroke=12)
+                if not crash and (best is None or dist > max(best[1])):
+                    F.text_c(d, (W / 2, 1120), "NEW LEADER!", 70, (40, 220, 90), stroke=8)
+            # leaderboard (top 5) on the right
+            d.rounded_rectangle([W - 400, HUD_H + 10, W - 20, HUD_H + 20 + 6 * 62], 20, fill=(16, 18, 28))
+            F.text_c(d, (W - 210, HUD_H + 42), "LEADERBOARD", 34, (255, 220, 50), stroke=0)
+            for k, (c2, js) in enumerate(board[:5]):
+                yy = HUD_H + 90 + k * 60
+                spr = show.balls.sprite(c2, 20)
+                img.paste(spr, (int(W - 370 - spr.width / 2), int(yy - spr.height / 2)), spr)
+                F.text_c(d, (W - 300, yy), info[c2][1], 32, (255, 255, 255), stroke=0, anchor="lm")
+                F.text_c(d, (W - 60, yy), f"{sum(js):.1f}", 32, (255, 255, 255), stroke=0, anchor="rm")
+            show.hud(d, img, f"SKI JUMP  ·  {'FINAL ROUND' if rnd else 'ROUND 1'}  ·  JUMP {idx}/{total_n}",
+                     f"{info[cc][2]}", "skijump")
+            show.hook(d, show.t(), "WHO JUMPS", "THE FURTHEST?", "FIND YOUR COUNTRY")
+            show.draw_pops(d)
+            show.emit(img)
+
+    order = [c[0] for c in field]
+    for idx, cc in enumerate(order):
+        path, dist, crash = jump(cc, 0, None)
+        if crash:
+            dist = max(40.0, dist - 45)
+        show.ev("go")
+        show_jump(cc, 0, idx + 1, len(order), path, dist, crash)
+        show.ev("gate" if crash else "qualify")
+        results[cc] = [dist]
+    finalists = sorted(order, key=lambda c: -results[c][0])[:3][::-1]   # best jumps last
+    show.pop("FINAL ROUND!", "Top 3 jump again", (255, 220, 50), 1.0)
+    for idx, cc in enumerate(finalists):
+        path, dist, crash = jump(cc, 1, None)
+        if crash:
+            dist = max(40.0, dist - 45)
+        show.ev("go")
+        show_jump(cc, 1, idx + 1, len(finalists), path, dist, crash)
+        show.ev("gate" if crash else "qualify")
+        results[cc].append(dist)
+    return sorted(order, key=lambda c: (-(c in finalists), -sum(results[c])))
+
+
+# =============================================================== FOOTBALL GOAL RACE
+def football(show, field, pyr, fx):
+    """All balls dribble toward the goal past defenders; the first half in the net go through, until one is left."""
+    info = {c[0]: c for c in field}
+    alive = [c[0] for c in field]
+    out_order = []
+    cx, X0, X1 = W / 2, 60, W - 60
+    GW = 250                                               # half the goal width
+    goal_y, start_y = 470, 1330
+    bg = None
+    if show.render:
+        bg = Image.new("RGB", (W, H))
+        d = ImageDraw.Draw(bg)
+        for k in range(0, H, 110):
+            d.rectangle([0, k, W, k + 110], fill=(56, 148, 68) if (k // 110) % 2 else (64, 160, 76))
+        d.rectangle([X0, goal_y, X1, H - 60], outline=(240, 240, 240), width=8)
+        d.rectangle([cx - 330, goal_y, cx + 330, goal_y + 300], outline=(240, 240, 240), width=7)
+        d.ellipse([cx - 150, 1500 - 150, cx + 150, 1500 + 150], outline=(240, 240, 240), width=7)
+        d.line([(X0, 1500), (X1, 1500)], fill=(240, 240, 240), width=7)
+        d.rectangle([cx - GW, goal_y - 120, cx + GW, goal_y], fill=(40, 110, 50))
+        for x in range(int(cx - GW), int(cx + 191), 20):
+            d.line([(x, goal_y - 120), (x, goal_y)], fill=(225, 235, 225), width=2)
+        for y in range(goal_y - 120, goal_y + 1, 20):
+            d.line([(cx - GW, y), (cx + GW, y)], fill=(225, 235, 225), width=2)
+        for sx in (-1, 1):
+            d.rectangle([cx + sx * GW - 10, goal_y - 126, cx + sx * GW + 10, goal_y + 8], fill=(250, 250, 250), outline=OL, width=3)
+        d.rectangle([0, HUD_H - 60, W, goal_y - 140], fill=(46, 50, 66))
+        for k in range(500):
+            px, py = fx.uniform(0, W), fx.uniform(HUD_H - 50, goal_y - 150)
+            d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=fx.choice([(220, 60, 60), (240, 240, 240), (60, 100, 220), (250, 200, 40)]))
+    li = 0
+    while len(alive) > 1:
+        n = len(alive)
+        quota = max(1, n // 4 if n > 8 else n // 2)
+        r = 26 if n > 16 else 32 if n > 8 else 40
+        space = pymunk.Space()
+        space.damping = FB_DAMP
+        sb = space.static_body
+        walls = [((X0, goal_y), (cx - GW, goal_y)), ((cx + GW, goal_y), (X1, goal_y)), ((X0, goal_y), (X0, H - 60)),
+                 ((X1, goal_y), (X1, H - 60)), ((X0, H - 60), (X1, H - 60)),
+                 ((cx - GW, goal_y - 125), (cx + GW, goal_y - 125)), ((cx - GW, goal_y - 125), (cx - GW, goal_y)),
+                 ((cx + GW, goal_y - 125), (cx + GW, goal_y))]
+        for a, b in walls:
+            s = pymunk.Segment(sb, a, b, 8)
+            s.elasticity = 0.7
+            space.add(s)
+        defenders = []
+        rows = [goal_y + 300, goal_y + 580]
+        for j, yy in enumerate(rows):
+            k_n = 2 + (j % 2) + (1 if n <= 8 else 0)
+            for k in range(k_n):
+                b = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+                x0 = X0 + (X1 - X0) * (k + 0.5) / k_n
+                b.position = (x0, yy)
+                s = pymunk.Circle(b, 34)
+                s.elasticity = 0.45
+                space.add(b, s)
+                defenders.append([b, x0, yy, pyr.uniform(0.8, 1.6) * pyr.choice([-1, 1]), pyr.uniform(0, 6.28),
+                                  (X1 - X0) / k_n * 0.42])
+        kb = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+        kb.position = (cx, goal_y + 30)
+        ks = pymunk.Segment(kb, (-45, 0), (45, 0), 22)
+        ks.elasticity = 0.8
+        space.add(kb, ks)
+        bodies = {}
+        cols = max(1, int((X1 - X0 - 40) // (2 * r + 10)))
+        for k, cc in enumerate(alive):
+            b = pymunk.Body(1, pymunk.moment_for_circle(1, 0, r))
+            b.position = (X0 + 30 + r + (k % cols) * (2 * r + 10) + pyr.uniform(-4, 4), start_y + (k // cols) * (2 * r + 10))
+            s = pymunk.Circle(b, r)
+            s.elasticity, s.friction = 0.6, 0.4
+            space.add(b, s)
+            bodies[cc] = [b, s, pyr.uniform(0.0, 0.4)]
+        scored = []
+        t, dt = 0.0, 1 / FPS
+        show.ev("level", li)
+        show.pop("THE FINAL!" if quota == 1 else f"LEVEL {li + 1}", "First into the net wins!" if quota == 1 else
+                 f"First {quota} of {n} into the net go through", (255, 220, 50), 1.0)
+        while len(scored) < quota:
+            for b, x0, yy, w, ph, amp in defenders:
+                b.position = (x0 + amp * math.sin(t * w + ph), yy)
+                b.velocity = (amp * w * math.cos(t * w + ph), 0)
+            ball_ys = [(v[0].position.y, v[0].position.x) for v in bodies.values()]
+            if ball_ys:
+                lead_x = min(ball_ys)[1]
+                kx = kb.position.x
+                kb.velocity = (max(-260, min(260, (lead_x - kx) * 4)), 0)
+                if abs(kx - cx) > 120:
+                    kb.velocity = (min(0, kb.velocity.x) if kx > cx else max(0, kb.velocity.x), 0)
+            for cc, v in bodies.items():                       # dribble: a kick toward the goal now and then
+                b = v[0]
+                if t >= v[2]:
+                    near = b.position.y < goal_y + 380
+                    tx = cx + pyr.uniform(-GW + 60, GW - 60) * (0.8 if near else 1.0)
+                    dx, dy = tx - b.position.x, goal_y - 80 - b.position.y
+                    L_ = math.hypot(dx, dy) or 1
+                    pw = pyr.uniform(0.8, 1.2) * FB_PUSH * (1.2 if near else 1.0)
+                    spread = 60 if near else 140
+                    b.apply_impulse_at_local_point((dx / L_ * pw + pyr.uniform(-spread, spread), dy / L_ * pw))
+                    v[2] = t + pyr.uniform(0.25, 0.5) if near else t + pyr.uniform(0.35, 0.75)
+            for _ in range(SUB):
+                space.step(dt / SUB)
+            for cc, v in list(bodies.items()):
+                b = v[0]
+                if b.position.y < goal_y - 10 and abs(b.position.x - cx) < GW and len(scored) < quota:
+                    space.remove(b, v[1])
+                    del bodies[cc]
+                    scored.append(cc)
+                    show.ev("qualify", li)
+                    if quota <= 4:
+                        show.pop("GOAL!", info[cc][2], (90, 240, 110), 0.9)
+            if t > FB_TIME and len(scored) < quota:            # time up: the closest to the goal go through
+                rest_ = sorted(bodies, key=lambda c: bodies[c][0].position.y)[:quota - len(scored)]
+                for cc in rest_:
+                    space.remove(bodies[cc][0], bodies[cc][1])
+                    del bodies[cc]
+                    scored.append(cc)
+                show.pop("TIME UP!", "The closest go through", (255, 220, 50), 0.9)
+                show.ev("gate")
+            if show.render:
+                img = bg.copy()
+                d = ImageDraw.Draw(img)
+                for b, *_ in defenders:
+                    x, y = b.position
+                    d.ellipse([x - 40, y - 40, x + 40, y + 40], fill=OL)
+                    d.ellipse([x - 34, y - 34, x + 34, y + 34], fill=(220, 40, 50))
+                    d.ellipse([x - 14, y - 26, x + 14, y - 4], fill=(250, 210, 170))
+                    F.text_c(d, (x, y + 14), "D", 26, (255, 255, 255), stroke=0)
+                kx, ky = kb.position
+                d.rounded_rectangle([kx - 70, ky - 24, kx + 70, ky + 24], 24, fill=OL)
+                d.rounded_rectangle([kx - 64, ky - 18, kx + 64, ky + 18], 18, fill=(255, 140, 30))
+                F.text_c(d, (kx, ky), "GK", 30, (255, 255, 255), stroke=3)
+                for cc, v in bodies.items():
+                    b = v[0]
+                    lab = info[cc][1] if len(bodies) <= 12 else None
+                    ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
+                show.hud(d, img, f"FOOTBALL RACE  ·  {'THE FINAL' if quota == 1 else f'LEVEL {li + 1}'}",
+                         f"IN THE NET: {len(scored)}/{quota}", "football")
+                show.hook(d, show.t(), "ONLY 1 OF 32", "SCORES THE LAST GOAL!")
+                show.draw_pops(d, cy=H * 0.62)
+                show.emit(img)
+            else:
+                show.frame_no += 1
+            t += dt
+        rest = sorted(bodies, key=lambda c: bodies[c][0].position.y)     # closest to the goal ranks higher
+        out_order += rest[::-1]
+        if quota > 1:
+            show.pop(f"{len(rest)} OUT!", "", (255, 80, 70), 0.7)
+        if show.render:
+            for _ in range(int(0.4 * FPS)):
+                show.emit(img)
+        else:
+            show.skip(0.4)
+        alive = scored
+        li += 1
+    return [alive[0]] + out_order[::-1]
+
+
+# =============================================================== BASKETBALL
+HOOP = (820, 760)                    # rim centre (screen px)
+RIM_HALF = 58
+
+
+def basketball(show, field, pyr, fx):
+    """Everybody shoots; scorers stay, misses are out; the shot gets longer every round."""
+    info = {c[0]: c for c in field}
+    alive = [c[0] for c in field]
+    out_order = []
+    floor = 1640
+    spots = [(560, "FREE THROW"), (380, "MID RANGE"), (230, "THREE POINTER"), (110, "DEEP THREE"), (60, "HALF COURT!")]
+    r = 30
+    bg = None
+    if show.render:
+        bg = Image.new("RGB", (W, H))
+        d = ImageDraw.Draw(bg)
+        for y in range(0, H, 4):
+            d.rectangle([0, y, W, y + 4], fill=_mix((30, 26, 48), (12, 10, 20), y / H))
+        for k in range(700):                                   # crowd
+            px, py = fx.uniform(0, W), fx.uniform(HUD_H - 40, 1250)
+            d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=_mix(fx.choice([(220, 60, 60), (240, 240, 240), (60, 100, 220),
+                                                                                    (250, 200, 40)]), (30, 26, 48), 0.5))
+        for k in range(14):                                    # wooden floor
+            d.rectangle([0, floor + k * 22, W, floor + k * 22 + 22], fill=_mix((214, 160, 100), (190, 136, 80), (k % 3) / 3))
+        d.line([(0, floor), (W, floor)], fill=(250, 250, 250), width=6)
+        for x_, nm in spots[:4]:
+            d.line([(x_, floor - 4), (x_, floor + 30)], fill=(250, 250, 250), width=5)
+        bx = HOOP[0] + RIM_HALF + 40                           # pole, backboard, red square
+        d.rectangle([bx + 40, HOOP[1] - 20, bx + 60, floor], fill=(70, 74, 90))
+        d.rectangle([bx - 6, HOOP[1] - 230, bx + 18, HOOP[1] + 40], fill=OL)
+        d.rectangle([bx - 2, HOOP[1] - 226, bx + 14, HOOP[1] + 36], fill=(245, 245, 250))
+        d.rectangle([bx - 2, HOOP[1] - 120, bx + 14, HOOP[1] - 10], outline=(220, 40, 40), width=5)
+    rnd = 0
+    while len(alive) > 1:
+        sx, spot_name = spots[min(rnd, len(spots) - 1)]
+        one_by_one = len(alive) <= 4
+        space = pymunk.Space()
+        space.gravity = (0, 1800)
+        sb = space.static_body
+        bx = HOOP[0] + RIM_HALF + 40
+        for p in ((HOOP[0] - RIM_HALF, HOOP[1]), (HOOP[0] + RIM_HALF, HOOP[1])):
+            c = pymunk.Circle(sb, 7, p)
+            c.elasticity = 0.6
+            space.add(c)
+        board = pymunk.Segment(sb, (bx + 4, HOOP[1] - 226), (bx + 4, HOOP[1] + 36), 8)
+        board.elasticity = 0.7
+        fl = pymunk.Segment(sb, (-400, floor), (W + 400, floor), 6)
+        fl.elasticity = 0.6
+        space.add(board, fl)
+        show.pop(spot_name, f"{len(alive)} left · miss and you're out", (255, 220, 50), 1.0)
+        shots = {}
+        made = []
+        t, dt = 0.0, 1 / FPS
+        gap = 0.9 if one_by_one else 0.3
+        for k, cc in enumerate(alive):
+            # perfect-ish arc to the hoop, with an error that grows with the distance
+            T = 1.0 + (HOOP[0] - sx) / 1400
+            x0, y0 = sx, floor - 260
+            vx = (HOOP[0] - x0) / T
+            vy = (HOOP[1] - y0 - 0.5 * 1800 * T * T) / T
+            err = 0.025 + 0.02 * rnd
+            vx *= 1 + pyr.gauss(0, err)
+            vy *= 1 + pyr.gauss(0, err * 0.8)
+            shots[cc] = dict(t0=0.5 + k * gap, v=(vx, vy), body=None, res=None, above=False, swish=True)
+        end_t = 0.5 + len(alive) * gap + 2.2
+        while t < end_t:
+            for cc, sh in shots.items():
+                if sh["body"] is None and t >= sh["t0"]:
+                    b = pymunk.Body(1, pymunk.moment_for_circle(1, 0, r))
+                    b.position = (sx, floor - 260)
+                    b.velocity = sh["v"]
+                    s = pymunk.Circle(b, r)
+                    s.elasticity, s.friction = 0.55, 0.5
+                    space.add(b, s)
+                    sh["body"] = (b, s)
+                    show.ev("go")
+            for _ in range(SUB):
+                space.step(dt / SUB)
+            for cc, sh in shots.items():
+                if not sh["body"] or sh["res"]:
+                    continue
+                b = sh["body"][0]
+                x, y = b.position
+                if y < HOOP[1] - 10:
+                    sh["above"] = True
+                if abs(x - HOOP[0]) < RIM_HALF + r + 8 and abs(y - HOOP[1]) < r + 12:
+                    sh["swish"] = sh["swish"] and abs(x - HOOP[0]) < RIM_HALF - r + 4
+                if sh["above"] and HOOP[1] + 4 < y < HOOP[1] + 60 and abs(x - HOOP[0]) < RIM_HALF - 6 and b.velocity.y > 0:
+                    sh["res"] = "in"
+                    made.append(cc)
+                    show.ev("qualify")
+                    if one_by_one or pyr.random() < 0.25:
+                        show.pop("SWISH!" if sh["swish"] else "SCORES!", info[cc][2], (90, 240, 110), 0.8)
+                elif y > floor - r - 5 or x > W + 200 or x < -200:
+                    sh["res"] = "miss"
+                    show.ev("gate")
+                    if one_by_one:
+                        show.pop("MISS!", info[cc][2], (255, 80, 70), 0.8)
+            if show.render:
+                img = bg.copy()
+                d = ImageDraw.Draw(img)
+                for cc, sh in shots.items():                   # waiting shooters stand at the spot
+                    if sh["body"] is None:
+                        ball(show, img, cc, sx, floor - r, r)
+                        break
+                for cc, sh in shots.items():
+                    if sh["body"]:
+                        b = sh["body"][0]
+                        if sh["res"] and b.position.y > floor - r - 6 and t > sh["t0"] + 2.5:
+                            continue
+                        ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle),
+                             label=info[cc][1] if one_by_one or len(alive) <= 8 else None)
+                # rim + net in front of the balls
+                d.line([(HOOP[0] - RIM_HALF, HOOP[1]), (HOOP[0] + RIM_HALF, HOOP[1])], fill=(240, 100, 30), width=12)
+                swing = 6 * math.sin(t * 9) if any(s_["res"] == "in" and t - s_["t0"] < 2 for s_ in shots.values()) else 0
+                for k in range(7):
+                    xa = HOOP[0] - RIM_HALF + k * (2 * RIM_HALF) / 6
+                    xb = HOOP[0] - RIM_HALF * 0.6 + k * (1.2 * RIM_HALF) / 6 + swing
+                    d.line([(xa, HOOP[1] + 4), (xb, HOOP[1] + 80)], fill=(245, 245, 245), width=3)
+                d.line([(HOOP[0] - RIM_HALF * 0.85, HOOP[1] + 40), (HOOP[0] + RIM_HALF * 0.85, HOOP[1] + 40)], fill=(245, 245, 245), width=3)
+                show.hud(d, img, f"BASKETBALL  ·  {spot_name}  ·  {len(alive)} LEFT", f"SCORED: {len(made)}", "basketball")
+                show.hook(d, show.t(), "MISS AND", "YOU'RE OUT!", "FIND YOUR COUNTRY")
+                show.draw_pops(d, cy=H * 0.36)
+                show.emit(img)
+            else:
+                show.frame_no += 1
+            t += dt
+        missed = [c for c in alive if c not in made]
+        if made and missed:
+            pyr.shuffle(missed)
+            out_order += missed
+            alive = [c for c in alive if c in made]
+            rnd += 1
+        elif not made:
+            show.pop("NOBODY SCORED!", "Shoot again", (255, 220, 50), 0.8)
+        else:
+            rnd += 1                                           # everybody scored: step back
+        if rnd > 12 or show.t() > 90:
+            raise RuntimeError("basketball did not finish")
+    return [alive[0]] + out_order[::-1]
+
+
 # =============================================================== the video
 def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme=None,
                  cup=None, sport="sumo"):
@@ -663,7 +1131,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     field = pick_field(pyr, INFO[sport]["n"])
     show = Show(render, out_dir, name or f"{sport}_{seed}", preview)
     show.chapters.append((0.0, INFO[sport]["title"]))
-    order = {"sumo": sumo, "penalties": penalties, "bowling": bowling}[sport](show, field, pyr, fx)
+    order = {"sumo": sumo, "penalties": penalties, "bowling": bowling, "skijump": skijump, "football": football,
+             "basketball": basketball}[sport](show, field, pyr, fx)
     info = {c[0]: c for c in field}
     champ = info[order[0]]
     podium = order[:3]
