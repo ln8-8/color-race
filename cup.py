@@ -7,6 +7,7 @@
 State lives in data/state.json under "cup".
 """
 import datetime as dt
+import os
 import random
 
 import factory2d
@@ -16,6 +17,10 @@ NAMES = {c[0]: c[2] for c in COUNTRIES}
 CODE_OF = {c[2]: c[0] for c in COUNTRIES}
 SHORT_NAMES = {"US": "USA", "GB": "UK", "AE": "UAE", "KR": "South Korea", "CD": "DR Congo"}
 FINAL_SIZE = 8
+# Country Olympics: every round is an event in a different sport, the podium wins medals
+EVENTS = ["penalties", "sumo", "bowling", "marble"]
+EVENT_NAMES = {"penalties": "Penalty Shootout", "sumo": "Sumo Ring", "bowling": "Bowling Duels", "marble": "Marble Run"}
+EVENT_EMOJI = {"penalties": "⚽", "sumo": "🥋", "bowling": "🎳", "marble": "🏁"}
 
 
 def nice(code):
@@ -48,11 +53,21 @@ def season(state, today):
     roster = sorted(popular[:26] + others[:6])
     cup = {"no": no, "start": today.isoformat(), "final": final.isoformat(), "roster": roster,
            "points": {c: 0 for c in roster}, "round": 0, "champions": (cup or {}).get("champions", [])}
+    if os.environ.get("OLYMPICS", "1") != "0":
+        cup["mode"] = "olympics"
+        cup["medals"] = {c: [0, 0, 0] for c in roster}
     state["cup"] = cup
     return cup
 
 
+def olympics(cup):
+    return cup.get("mode") == "olympics"
+
+
 def standings(cup):
+    if olympics(cup):
+        m = cup["medals"]
+        return sorted(cup["points"].items(), key=lambda kv: (-m[kv[0]][0], -m[kv[0]][1], -m[kv[0]][2], -kv[1], kv[0]))
     return sorted(cup["points"].items(), key=lambda kv: (-kv[1], kv[0]))
 
 
@@ -66,8 +81,16 @@ def plan(cup, today, i, n_shorts):
     final_day = today.isoformat() == cup["final"]
     if final_day and i == n_shorts - 1:
         top = [c for c, _ in standings(cup)[:FINAL_SIZE]]
+        if olympics(cup):
+            return {"final": True, "roster": top, "banner": "OLYMPICS GRAND FINAL", "after": "FINAL RESULT", "points": {},
+                    "sport": "marble"}
         return {"final": True, "roster": top, "banner": "WORLD CUP FINAL", "after": "FINAL RESULT", "points": {}}
     r = cup["round"] + 1
+    if olympics(cup):
+        sport = EVENTS[(r - 1) % len(EVENTS)]
+        return {"final": False, "round": r, "roster": list(cup["roster"]), "sport": sport,
+                "banner": f"COUNTRY OLYMPICS · EVENT {r}", "after": f"AFTER EVENT {r} OF {total_rounds(cup, n_shorts)}",
+                "points": dict(cup["points"]), "medals": {c: list(m) for c, m in cup["medals"].items()}}
     return {"final": False, "round": r, "roster": list(cup["roster"]), "banner": f"WORLD CUP · ROUND {r}",
             "after": f"AFTER ROUND {r} OF {total_rounds(cup, n_shorts)}", "points": dict(cup["points"])}
 
@@ -81,6 +104,11 @@ def apply(cup, p, meta):
     else:
         for c, pts in meta["race_points"].items():
             cup["points"][c] = cup["points"].get(c, 0) + pts
+        if olympics(cup):
+            rp = meta["race_points"]
+            podium = meta.get("podium") or sorted(rp, key=lambda c: -rp[c])[:3]
+            for k, c in enumerate(podium[:3]):
+                cup["medals"].setdefault(c, [0, 0, 0])[k] += 1
         cup["round"] = p["round"]
 
 
@@ -103,6 +131,23 @@ FINAL_TITLES = [
 ]
 
 
+OLY_TITLES = {
+    "penalties": ["⚽ Penalty Shootout: Can {l1} Beat the Keeper? Country Olympics #shorts",
+                  "32 Countries Penalty Shootout — Miss and You're OUT! ⚽ #shorts",
+                  "⚽ Country Penalty Battle: Who Scores Last? Event {r} #shorts"],
+    "sumo": ["🥋 32 Countries Sumo Battle — Last One in the Ring Wins! #shorts",
+             "Country Sumo Royale: Can {l1} Survive the Ring? 🥋 #shorts",
+             "🥋 Push Them OUT! Country Sumo — Olympics Event {r} #shorts"],
+    "bowling": ["🎳 Country Bowling Duels: Who Gets the Strike? #shorts",
+                "🎳 {l1} vs {l2} — Bowling Duel! Country Olympics #shorts",
+                "STRIKE! 🎳 8 Countries Bowling Knockout #shorts"],
+    "marble": ["🏁 Country Marble Run — Olympics Event {r} #shorts",
+               "Can {l1} Win the Marble Run? 🏁 Country Olympics #shorts"],
+    "final": ["🏆 OLYMPICS GRAND FINAL: {l1} vs {l2} vs {l3}… Who Wins Gold? #shorts",
+              "The Country Olympics Final! Top 8, Only ONE Champion 🏆 #shorts"],
+}
+
+
 def title_fmt(cup, p, place, emoji, today):
     order = [c for c, _ in standings(cup)] if not p["final"] else p["roster"]
     days = (dt.date.fromisoformat(cup["final"]) - today).days
@@ -111,6 +156,8 @@ def title_fmt(cup, p, place, emoji, today):
 
 
 def templates(cup, p, today):
+    if olympics(cup):
+        return OLY_TITLES["final" if p["final"] else p.get("sport", "marble")]
     if p["final"]:
         return FINAL_TITLES
     if p["round"] == 1:
@@ -122,6 +169,8 @@ def templates(cup, p, today):
 
 
 def description(cup, p, meta):
+    if olympics(cup):
+        return olympics_description(cup, p, meta)
     lines = []
     if p["final"]:
         lines.append(f"🏆 THE COUNTRY WORLD CUP FINAL (season {cup['no']}): the top {len(p['roster'])} countries race "
@@ -141,4 +190,29 @@ def description(cup, p, meta):
     if cup.get("champions"):
         last = cup["champions"][-1]
         lines.append(f"Last World Champion: {flag(last['code'])} {nice(last['code'])} (season {last['season']})")
+    return "\n".join(lines)
+
+
+def olympics_description(cup, p, meta):
+    sport = p.get("sport", "marble")
+    lines = []
+    if p["final"]:
+        lines.append(f"🏆 COUNTRY OLYMPICS GRAND FINAL (season {cup['no']}): the top {len(p['roster'])} countries of the "
+                     "medal table race for the title. Only ONE becomes Olympic Champion!")
+        lines.append("")
+        lines.append("Finalists: " + ", ".join(f"{flag(c)} {nice(c)}" for c in p["roster"]))
+    else:
+        lines.append(f"{EVENT_EMOJI[sport]} Country Olympics, season {cup['no']} — event {p['round']}: {EVENT_NAMES[sport]}.")
+        lines.append(f"Gold, silver and bronze go to the medal table. Every day new sports: penalties, sumo, bowling, "
+                     f"marble run. The top {FINAL_SIZE} race in the GRAND FINAL on Sunday {cup['final']}.")
+        lines.append("")
+        lines.append("Medal table before this event (gold / silver / bronze):")
+        for k, (c, _) in enumerate(standings(cup)[:10]):
+            g, s_, b = cup["medals"].get(c, [0, 0, 0])
+            lines.append(f"{k + 1}. {flag(c)} {nice(c)} — 🥇{g} 🥈{s_} 🥉{b}")
+    lines.append("")
+    lines.append("Which country are you supporting? Comment it 👇  Subscribe to follow your country every day!")
+    if cup.get("champions"):
+        last = cup["champions"][-1]
+        lines.append(f"Last champion: {flag(last['code'])} {nice(last['code'])} (season {last['season']})")
     return "\n".join(lines)

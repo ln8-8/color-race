@@ -22,6 +22,7 @@ import render
 import cup
 import factory2d
 import marble2d
+import sports2d
 import render2d
 import tournament
 
@@ -234,27 +235,38 @@ def main():
                 print(f"   -> country race in: {world}", flush=True)
                 season = cup.season(state, today) if world_cup else None
                 cp = cup.plan(season, today, i, len(times)) if season else None
+                eng = short_engine
+                sport = (cp or {}).get("sport")
+                if sport == "marble":
+                    eng = marble2d
+                elif sport:
+                    eng = sports2d.engine(sport)            # Olympics event: penalties / sumo / bowling
                 if cp and cp["final"]:
-                    print(f"   -> WORLD CUP FINAL: {', '.join(cp['roster'])}", flush=True)
-                    fseed = fresh_seed(seed, len(cp["roster"]), "portrait", 10, 34, 12, cp, short_engine)
+                    print(f"   -> FINAL: {', '.join(cp['roster'])}", flush=True)
+                    fseed = fresh_seed(seed, len(cp["roster"]), "portrait", 10, 34, 12, cp, eng)
                 else:
                     if cp:
-                        print(f"   -> World Cup season {season['no']}, round {cp['round']}", flush=True)
-                    lo, hi = (28, 40) if short_engine is marble2d else (24, 34)
-                    fseed = fresh_seed(seed, 32, "portrait", lo, hi, 10, cp, short_engine)  # pre-tested, fresh winner
-                path, meta = short_engine.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}",
-                                                       theme=world, cup=cp)
+                        print(f"   -> season {season['no']}, round {cp['round']}" + (f": {sport}" if sport else ""), flush=True)
+                    lo, hi, mx = (22, 42, 99) if isinstance(eng, sports2d.engine) else \
+                                 (28, 40, 10) if eng is marble2d else (24, 34, 10)
+                    fseed = fresh_seed(seed, 32, "portrait", lo, hi, mx, cp, eng)  # pre-tested, fresh winner
+                path, meta = eng.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}",
+                                              theme=world, cup=cp)
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
                 n3d += 1
                 path, meta = render.render_video(seed, out_dir, world=world, character=character, camera=camera)
             if style == "2d" and cp:
                 fmt = cup.title_fmt(season, cp, meta["place"], PLACE_EMOJI.get(world, "🌍"), today)
+                if meta.get("headline"):                     # a duel that is really in this video
+                    fmt.update(l1=cup.nice(meta["headline"][0]), l2=cup.nice(meta["headline"][1]))
                 title = fresh_title(cup.templates(season, cp, today), fmt, random.Random(seed))
                 desc = cup.description(season, cp, meta)
-                tags = ["country world cup", "world cup", "countryballs"] + FACTORY_TAGS + [meta["place"].lower()]
+                tags = (["country olympics", "olympics", meta.get("sport", "marble run")] if cup.olympics(season) else
+                        ["country world cup", "world cup"]) + ["countryballs"] + FACTORY_TAGS + [meta["place"].lower()]
                 cup.apply(season, cp, meta)
-                meta["cup"] = {"season": season["no"], "round": cp.get("round"), "final": cp["final"]}
+                meta["cup"] = {"season": season["no"], "round": cp.get("round"), "final": cp["final"],
+                               "mode": season.get("mode", "cup"), "sport": sport}
             elif style == "2d":
                 fmt = dict(place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(world, "🌍"))
                 title = fresh_title(FACTORY_TITLES, fmt, random.Random(seed))
