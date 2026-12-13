@@ -1,6 +1,6 @@
-# Channel report — 2026-12-12
+# Channel report — 2026-12-13
 
-**66 Shorts + 34 long videos tracked · 65,730 total views**
+**69 Shorts + 36 long videos tracked · 67,134 total views**
 
 ## Character
 
@@ -9,7 +9,7 @@
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,049 | 1,212 |
-| flags | 47 | 992 | 2,572 |
+| flags | 50 | 956 | 2,572 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -17,25 +17,25 @@
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| sea | 10 | 1,210 | 2,572 |
+| ice | 4 | 1,205 | 1,584 |
 | forest | 1 | 1,166 | 1,166 |
-| ice | 4 | 1,134 | 1,584 |
+| sea | 11 | 1,154 | 2,572 |
 | candy | 8 | 1,102 | 1,219 |
 | stadium | 2 | 1,076 | 1,244 |
 | snow | 2 | 1,048 | 1,217 |
-| factory | 8 | 870 | 1,487 |
 | desert | 2 | 868 | 1,057 |
-| neon | 5 | 846 | 1,121 |
-| space | 5 | 803 | 1,121 |
+| space | 5 | 806 | 1,129 |
 | volcano | 3 | 779 | 1,282 |
-| jungle | 5 | 727 | 1,076 |
+| jungle | 5 | 778 | 1,076 |
+| factory | 9 | 776 | 1,487 |
+| neon | 6 | 713 | 1,121 |
 | city | 2 | 618 | 1,212 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 46 | 1,019 | 2,572 |
+| 2d | 49 | 981 | 2,572 |
 | 3d | 7 | 857 | 1,244 |
 | factory | 4 | 535 | 1,092 |
 
