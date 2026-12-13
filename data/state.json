@@ -18,10 +18,10 @@
   "2026-12-09": 613,
   "2026-12-10": 609,
   "2026-12-11": 613,
-  "2026-12-12": 4
+  "2026-12-12": 609
  },
- "uploads_done_pt": "2026-12-11",
- "last_daily": "2026-12-12",
+ "uploads_done_pt": "2026-12-12",
+ "last_daily": "2026-12-13",
  "playlists": {
   "Every Country in the World 🌍 Full Races": "PLSfS0MBZBTDI",
   "Country Marble Races 🌍 Shorts": "PLb8iLXTLb4HY"
@@ -65,40 +65,48 @@
    "VN"
   ],
   "points": {
-   "AR": 9,
-   "AU": 26,
-   "BF": 30,
-   "BR": 27,
-   "BZ": 24,
-   "CO": 22,
-   "DE": 22,
+   "AR": 16,
+   "AU": 27,
+   "BF": 34,
+   "BR": 29,
+   "BZ": 28,
+   "CO": 26,
+   "DE": 24,
    "EG": 29,
-   "ES": 30,
-   "FR": 20,
-   "GB": 22,
+   "ES": 33,
+   "FR": 24,
+   "GB": 23,
    "IL": 29,
-   "IN": 30,
-   "IQ": 32,
+   "IN": 31,
+   "IQ": 33,
    "IT": 31,
-   "JO": 26,
-   "JP": 21,
-   "KE": 19,
-   "KR": 27,
+   "JO": 30,
+   "JP": 22,
+   "KE": 26,
+   "KR": 29,
    "MA": 23,
-   "MM": 15,
-   "MX": 22,
-   "MY": 35,
-   "NG": 23,
-   "NL": 15,
+   "MM": 18,
+   "MX": 23,
+   "MY": 36,
+   "NG": 25,
+   "NL": 19,
    "PK": 22,
    "PL": 22,
-   "SA": 31,
+   "SA": 34,
    "TH": 35,
-   "TV": 18,
+   "TV": 22,
    "UA": 34,
    "VN": 21
   },
-  "round": 24,
-  "champions": []
+  "round": 26,
+  "champions": [
+   {
+    "season": 1,
+    "code": "ES",
+    "date": "2026-12-13",
+    "final": true
+   }
+  ],
+  "done": true
  }
 }
