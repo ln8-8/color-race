@@ -49,7 +49,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           SHORT_TIMES_UTC: ${{ vars.SHORT_TIMES_UTC || '08:00,13:00,18:00' }}
           LONG_TIMES_UTC: ${{ vars.LONG_TIMES_UTC || '15:00,19:00' }}
-          LONG_FORMAT: ${{ vars.LONG_FORMAT || 'factory' }}
+          LONG_FORMAT: ${{ vars.LONG_FORMAT || 'mixed' }}
           SHORT_FORMAT: ${{ vars.SHORT_FORMAT || 'countries' }}
           STYLES: ${{ vars.STYLES || '3d,2d,2d,3d,2d' }}
           UPLOAD: ${{ vars.UPLOAD || '1' }}

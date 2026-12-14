@@ -3,7 +3,9 @@
 Env vars (all optional):
   SHORT_TIMES_UTC  HH:MM list, one Short per time       (default "08:00,13:00,18:00")
   LONG_TIMES_UTC   HH:MM list, one long video per time  (default "15:00,19:00"; "off" = none)
-  LONG_FORMAT      "factory" (all countries, 2-3 min, default) or "tournament" (color race tournament)
+  LONG_FORMAT      "mixed" (default: every day one Olympic Games + one classic marble run), "games" (Country
+                   Olympic Games, all sports, ~4 min), "factory" (all 197 countries
+                   marble run, 2-3 min) or "tournament" (color race tournament)
   SHORT_FORMAT     "countries" (default): every Short is a country race, each in a different place
                    "mixed": the old rotation of 3D colour races + country races (uses STYLES)
   STYLES           styles cycled over the Shorts in "mixed" mode (default "3d,2d,2d,3d,2d")
@@ -21,6 +23,7 @@ import brain
 import render
 import cup
 import factory2d
+import games_long
 import marble2d
 import sports2d
 import render2d
@@ -91,6 +94,28 @@ Chapters:
 New place every day — subscribe and see if your country becomes champion!
 
 #countries #countryballs #marblerace #flags #elimination #whowillwin"""
+GAMES_TITLES = [
+    "COUNTRY OLYMPIC GAMES 🏅 {n} Countries, {k} Sports — Who Wins the Most Gold?",
+    "{n} Countries Compete in {k} Sports! 🏅 Country Olympics Full Games",
+    "The Country Olympics: Football, Sumo, Bowling, Ski Jump & More 🏅 Who Wins?",
+    "Which Country Wins the Olympics? 🏅 {k} Sports, Only ONE Champion",
+    "Country Balls Olympic Games 🏅 Penalties, Basketball, Ski Jump… Find Your Country!",
+]
+GAMES_DESCRIPTION = """🏅 The COUNTRY OLYMPIC GAMES: {n} countries compete in {k} sports — penalty shootout, sumo, bowling, ski jump,
+marble run, basketball and football. Gold, silver and bronze in every event, and one Olympic Champion at the end.
+Find your country and comment how many medals it won! 👇
+
+Chapters:
+{chapters}
+
+Final medal table (top 10):
+{table}
+
+New Olympic Games every day — subscribe and follow your country!
+
+#olympics #countryballs #countries #sports #flags #whowillwin"""
+GAMES_TAGS = ["country olympics", "olympic games", "countryballs", "countries", "sports", "flags", "penalty shootout",
+              "sumo", "bowling", "ski jump", "basketball", "football", "who will win"]
 LONG_FACTORY_TAGS = ["all countries", "countries race", "country balls", "flags", "marble race", "elimination", "who will win"]
 FACTORY_TAGS = ["countries", "country balls", "flags", "marble race", "elimination", "who will win", "shorts", "satisfying"]
 TAGS = ["pick a color", "color race", "who will win", "survival race", "shorts", "satisfying", "race simulation", "choose your color"]
@@ -111,7 +136,7 @@ def main():
     times = [t.strip() for t in os.environ.get("SHORT_TIMES_UTC", "08:00,13:00,18:00").split(",") if t.strip()]
     long_raw = os.environ.get("LONG_TIMES_UTC", os.environ.get("LONG_TIME_UTC", "15:00,19:00")).strip()
     long_times = [] if long_raw == "off" else [t.strip() for t in long_raw.split(",") if t.strip()]
-    long_format = os.environ.get("LONG_FORMAT", "factory")
+    long_format = os.environ.get("LONG_FORMAT", "mixed")
     short_format = os.environ.get("SHORT_FORMAT", "countries")
     world_cup = os.environ.get("WORLD_CUP", "1") != "0"
     # "marble" (default): Algodoo-style scrolling marble run; "factory": the old flag-factory machine
@@ -290,8 +315,24 @@ def main():
     for j, lt in enumerate(long_times):
         try:
             lseed = int(today.strftime("%Y%m%d")) * 10 + 5 + j
-            print(f"-- long video {j + 1}/{len(long_times)}: {long_format}", flush=True)
-            if long_format == "tournament":
+            fmt_j = long_format
+            if long_format == "mixed":          # one Olympic Games + one classic all-countries marble run every day,
+                fmt_j = ["games", "factory"][(day + j) % 2]          # swapping time slots day by day
+            print(f"-- long video {j + 1}/{len(long_times)}: {fmt_j}", flush=True)
+            if fmt_j == "games":
+                import cup as cup_mod
+                print("   -> Country Olympic Games (all sports)", flush=True)
+                path, meta = games_long.render_video(lseed, out_dir, name=f"games_long_{lseed}")
+                names = {c[2]: c[0] for c in factory2d.COUNTRIES}
+                fmt = dict(n=len(meta["countries"]), k=len(meta["events"]))
+                title = fresh_title(GAMES_TITLES, fmt, random.Random(lseed))
+                table = "\n".join(f"{k + 1}. {cup_mod.flag(c)} {cup_mod.nice(c)} — 🥇{m[0]} 🥈{m[1]} 🥉{m[2]}"
+                                   for k, (c, m) in enumerate(meta["medals"].items()))
+                desc = GAMES_DESCRIPTION.format(chapters=meta["chapters"], table=table, **fmt)
+                tags = GAMES_TAGS
+                extra = {"format": "factory", "style": "games-long", "world": "olympics", "winner": meta["winner"],
+                         "eliminated": [], "runners": meta["runners"]}
+            elif fmt_j == "tournament":
                 character = brain.best(videos, "character", CHARACTER_ORDER, CHARACTER_ORDER[day % len(CHARACTER_ORDER)])
                 path, meta = tournament.make_tournament(lseed, out_dir, character, start_world=(day + j) % len(WORLD_ORDER),
                                                         race_no=day * len(long_times) + j + 1)
@@ -300,8 +341,9 @@ def main():
             else:
                 place = next_place(5 + j, random.Random(lseed))
                 print(f"   -> all countries in: {place}", flush=True)
-                fseed = fresh_seed(lseed, 999, "landscape", 120, 180, 20, None, long_engine)   # pre-tested: 2-3 min
-                path, meta = long_engine.render_video(fseed, out_dir, 999, "landscape", name=f"factory_long_{lseed}", theme=place)
+                lay = "landscape"                                                   # long videos: widescreen
+                fseed = fresh_seed(lseed, 999, lay, 120, 180, 20, None, long_engine)   # pre-tested: 2-3 min
+                path, meta = long_engine.render_video(fseed, out_dir, 999, lay, name=f"factory_long_{lseed}", theme=place)
                 n_c = len(meta["countries"])
                 fmt = dict(n=n_c, place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(place, "🌍"))
                 title = fresh_title(LONG_FACTORY_TITLES, fmt, random.Random(lseed))
