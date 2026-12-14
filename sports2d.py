@@ -21,10 +21,73 @@ from PIL import Image, ImageDraw, ImageFilter
 import factory2d as F
 from countries import COUNTRIES
 
-W, H = 1080, 1920
+W, H = 1080, 1920                    # the screen (portrait for Shorts, landscape for long videos)
+FW, FH, FHUD = 1080, 1920, 250       # the "field" penalties / bowling / football are designed on (portrait)
 FPS, SUB = F.FPS, 4
 OL = (22, 22, 28)
 HUD_H = 250
+LAND = False
+HOOP, BB_FLOOR, BB_SPOTS = (820, 760), 1640, [560, 380, 230, 110, 60]
+
+
+def _set_layout(layout):
+    global W, H, HUD_H, LAND, HOOP, BB_FLOOR, BB_SPOTS
+    LAND = layout == "landscape"
+    W, H = (1920, 1080) if LAND else (1080, 1920)
+    HUD_H = 170 if LAND else 250
+    if LAND:
+        HOOP, BB_FLOOR = (1560, 430), 1000
+        BB_SPOTS = [int(HOOP[0] - d_ * 1.25) for d_ in (260, 440, 590, 710, 760)]
+    else:
+        HOOP, BB_FLOOR, BB_SPOTS = (820, 760), 1640, [560, 380, 230, 110, 60]
+
+
+class Stage:
+    """Shows a portrait-designed field on the screen. Portrait: as it is. Landscape: the field region `crop` is
+    turned 90 degrees clockwise (its top - the goal / the pins - goes to the right), scaled to fit under the HUD,
+    and the flag balls are drawn upright on top at the mapped positions."""
+
+    def __init__(self, crop, backdrop=None):
+        self.crop = crop
+        if LAND:
+            x0, y0, x1, y1 = crop
+            self.s = min(W / (y1 - y0), (H - HUD_H) / (x1 - x0))
+            self.ow, self.oh = int((y1 - y0) * self.s), int((x1 - x0) * self.s)
+            self.ox, self.oy = (W - self.ow) / 2, HUD_H + (H - HUD_H - self.oh) / 2
+            self.base = backdrop
+        else:
+            self.s = 1.0
+
+    def pt(self, x, y):
+        if not LAND:
+            return x, y
+        x0, y0, x1, y1 = self.crop
+        return self.ox + (y1 - y) * self.s, self.oy + (x - x0) * self.s
+
+    def frame(self, fld):
+        if not LAND:
+            return fld
+        img = self.base.copy()
+        part = fld.crop(tuple(int(v) for v in self.crop)).rotate(-90, expand=True)
+        img.paste(part.resize((self.ow, self.oh), Image.BILINEAR), (int(self.ox), int(self.oy)))
+        return img
+
+    def ball(self, show, img, cc, x, y, r, angle=0.0, scale=1.0, label=None, shadow=True):
+        px, py = self.pt(x, y)
+        ball(show, img, cc, px, py, r * self.s, angle, scale, label, shadow)
+
+
+def land_backdrop(top=(30, 34, 52), bottom=(12, 12, 22), crowd=True, fx=None):
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
+    for y in range(0, H, 4):
+        d.rectangle([0, y, W, y + 4], fill=_mix(top, bottom, y / H))
+    if crowd and fx:
+        for _ in range(1400):
+            px, py = fx.uniform(0, W), fx.uniform(HUD_H - 30, H)
+            d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=_mix(fx.choice([(220, 60, 60), (240, 240, 240), (60, 100, 220),
+                                                                                (250, 200, 40)]), top, 0.5))
+    return img
 SPORTS = ["penalties", "sumo", "bowling", "skijump", "football", "basketball"]
 INFO = {
     "penalties": dict(title="Penalty Shootout", venue="Stadium", icon="⚽", n=32),
@@ -101,26 +164,37 @@ class Show:
     def pop(self, text, sub="", col=(255, 220, 50), dur=0.9):
         self.pops.append((text, sub, col, self.t(), dur))
 
-    def draw_pops(self, d, cy=H * 0.47):
+    def draw_pops(self, d, cy=None, cx=None, maxw=None):
         now = self.t()
+        cy = H * 0.47 if cy is None else cy
+        cx = W / 2 if cx is None else cx
+        maxw = W - 60 if maxw is None else maxw
         self.pops = [p for p in self.pops if now - p[3] < p[4]]
         for text, sub, col, t0, dur in self.pops[-1:]:
             u = (now - t0) / dur
             pop = min(1, (now - t0) / 0.12) * (1 + 0.08 * math.sin((now - t0) * 20) * (1 - u))
-            F.text_c(d, (W / 2, cy), text, 150 * pop, col, stroke=14, max_w=W - 60)
+            F.text_c(d, (cx, cy), text, 150 * pop, col, stroke=14, max_w=maxw)
             if sub:
-                F.text_c(d, (W / 2, cy + 110), sub, 60, (255, 255, 255), stroke=7, max_w=W - 80)
+                F.text_c(d, (cx, cy + 110), sub, 60, (255, 255, 255), stroke=7, max_w=maxw)
 
     def hud(self, d, img, line1, line2, sport):
+        if LAND:
+            d.rounded_rectangle([20, 12, W - 20, 112], 30, fill=(16, 18, 28), outline=(255, 220, 50), width=4)
+            F.text_c(d, (W / 2, 44), F.CUP.get("banner", "COUNTRY OLYMPICS"), 50, (255, 220, 50), stroke=5, max_w=W - 80)
+            F.text_c(d, (W / 2, 88), line1, 34, (255, 255, 255), stroke=0, max_w=W - 80)
+            if line2:
+                F.text_c(d, (W / 2, 142), line2, 40, (255, 255, 255), stroke=6, max_w=W - 60)
+            return
         d.rounded_rectangle([20, 14, W - 20, HUD_H - 60], 34, fill=(16, 18, 28), outline=(255, 220, 50), width=4)
         F.text_c(d, (W / 2, 60), F.CUP.get("banner", "COUNTRY OLYMPICS"), 64, (255, 220, 50), stroke=7, max_w=W - 80)
         F.text_c(d, (W / 2, 128), line1, 44, (255, 255, 255), stroke=0, max_w=W - 80)
         if line2:
             F.text_c(d, (W / 2, HUD_H - 22), line2, 46, (255, 255, 255), stroke=6, max_w=W - 60)
 
-    def hook(self, d, now, l1, l2, l3="FIND YOUR COUNTRY", cy=H * 0.5):
+    def hook(self, d, now, l1, l2, l3="FIND YOUR COUNTRY", cy=None):
         if now > 2.6:
             return
+        cy = H * 0.5 if cy is None else cy
         pop = min(1, now / 0.15)
         wob = 1 + 0.04 * math.sin(now * 14)
         F.text_c(d, (W / 2, cy - 90), l1, 110 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
@@ -164,7 +238,8 @@ def sumo(show, field, pyr, fx):
     n = len(field)
     info = {c[0]: c for c in field}
     r = 34 if n > 20 else 42
-    cx, cy, R0 = W / 2, 1090, 470
+    cx, cy = W / 2, (1090 if not LAND else HUD_H + (H - HUD_H) / 2)
+    R0 = 470 if not LAND else min(470, (H - HUD_H) / 2 - 55)
     space = pymunk.Space()
     space.damping = 0.35
     bodies = {}
@@ -190,7 +265,7 @@ def sumo(show, field, pyr, fx):
         for y in range(0, H, 4):                               # warm arena light
             d.rectangle([0, y, W, y + 4], fill=_mix((58, 36, 30), (18, 12, 14), abs(y - cy) / H * 1.6))
         for _ in range(900):                                   # the crowd
-            a, rr = fx.uniform(0, 6.283), fx.uniform(R0 + 90, 1200)
+            a, rr = fx.uniform(0, 6.283), fx.uniform(R0 + 90, 1200 if not LAND else 1150)
             px, py = cx + rr * math.cos(a), cy + rr * math.sin(a) * 1.05
             if HUD_H - 40 < py < H:
                 col = fx.choice([(200, 70, 60), (230, 200, 90), (80, 120, 200), (220, 220, 220), (90, 170, 100)])
@@ -262,7 +337,10 @@ def sumo(show, field, pyr, fx):
                 ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
             show.hud(d, img, f"SUMO RING  ·  {len(bodies)} LEFT", "Pushed out of the ring = OUT", "sumo")
             show.hook(d, t, "LAST ONE IN", "THE RING WINS!")
-            show.draw_pops(d, cy=H * 0.30)
+            if LAND:
+                show.draw_pops(d, cy=H * 0.5, cx=W * 0.17, maxw=W * 0.3)
+            else:
+                show.draw_pops(d, cy=H * 0.30)
             show.emit(img)
         else:
             show.frame_no += 1
@@ -280,17 +358,18 @@ def penalties(show, field, pyr, fx):
     info = {c[0]: c for c in field}
     alive = [c[0] for c in field]
     out_order = []
-    cx = W / 2
+    cx = FW / 2
     bg = None
+    stage = Stage((90, 190, 990, 1710), land_backdrop((34, 70, 44), (16, 40, 24), True, fx) if LAND else None)
     if show.render:
-        bg = Image.new("RGB", (W, H))
+        bg = Image.new("RGB", (FW, FH))
         d = ImageDraw.Draw(bg)
-        for k in range(0, H, 120):                             # striped grass
-            d.rectangle([0, k, W, k + 120], fill=(58, 150, 70) if (k // 120) % 2 else (66, 162, 78))
+        for k in range(0, FH, 120):                            # striped grass
+            d.rectangle([0, k, FW, k + 120], fill=(58, 150, 70) if (k // 120) % 2 else (66, 162, 78))
         d.rectangle([cx - 420, GOAL_Y, cx + 420, GOAL_Y + 420], outline=(240, 240, 240), width=8)   # penalty box
         d.rectangle([cx - 210, GOAL_Y, cx + 210, GOAL_Y + 150], outline=(240, 240, 240), width=8)   # goal area
         d.arc([cx - 230, GOAL_Y + 300, cx + 230, GOAL_Y + 640], 20, 160, fill=(240, 240, 240), width=8)
-        d.line([(0, GOAL_Y), (W, GOAL_Y)], fill=(240, 240, 240), width=8)
+        d.line([(0, GOAL_Y), (FW, GOAL_Y)], fill=(240, 240, 240), width=8)
         d.ellipse([cx - 12, 1420 - 12, cx + 12, 1420 + 12], fill=(250, 250, 250))                  # penalty spot
         # the goal: net behind the line
         d.rectangle([cx - POST_W, GOAL_Y - 150, cx + POST_W, GOAL_Y], fill=(40, 110, 50))
@@ -303,7 +382,7 @@ def penalties(show, field, pyr, fx):
             d.rectangle([cx + sx * POST_W - 10, GOAL_Y - 156, cx + sx * POST_W + 10, GOAL_Y + 10], fill=(250, 250, 250),
                         outline=OL, width=3)
         for k in range(9):                                     # crowd stands at the top
-            d.rectangle([0, HUD_H - 60 + k * 22, W, HUD_H - 60 + k * 22 + 22], fill=_mix((40, 44, 60), (70, 76, 96), k / 9))
+            d.rectangle([0, FHUD - 60 + k * 22, FW, FHUD - 60 + k * 22 + 22], fill=_mix((40, 44, 60), (70, 76, 96), k / 9))
     rnd = 0
     t_total = 0.0
     while len(alive) > 1:
@@ -400,8 +479,8 @@ def penalties(show, field, pyr, fx):
                             show.ev("gate")
                             if not group:
                                 show.pop("MISS!", info[cc][2], (255, 80, 70), 1.0)
-                    elif (b.velocity.length < 120 or b.velocity.y > 0 or not (0 < b.position.x < W)
-                          or b.position.y > H) and t > v[4] + 0.3:
+                    elif (b.velocity.length < 120 or b.velocity.y > 0 or not (0 < b.position.x < FW)
+                          or b.position.y > FH) and t > v[4] + 0.3:
                         resolved[cc] = "saved"
                         show.ev("gate")
                         if not group:
@@ -424,7 +503,9 @@ def penalties(show, field, pyr, fx):
                         gx = kx + sx * (keeper_w + 8)
                         d.ellipse([gx - 26, ky - 26, gx + 26, ky + 26], fill=OL)
                         d.ellipse([gx - 20, ky - 20, gx + 20, ky + 20], fill=(250, 250, 250))
-                    F.text_c(d, (kx, ky), "GK", 30, (255, 255, 255), stroke=3)
+                    img = stage.frame(img)
+                    d = ImageDraw.Draw(img)
+                    F.text_c(d, stage.pt(kx, ky), "GK", 30, (255, 255, 255), stroke=3)
                     for cc, v in balls_.items():
                         b = v[0]
                         res = resolved.get(cc)
@@ -432,13 +513,13 @@ def penalties(show, field, pyr, fx):
                             b.position = (b.position.x, GOAL_Y - 150)
                             b.velocity = (0, 0)
                         lab = info[cc][1] if (not group or len(batch) <= 12) else None
-                        ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
+                        stage.ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
                     sc = sum(1 for x in resolved.values() if x == "goal")
                     line2 = (f"ROUND {rnd}: {sc} GOALS" if group else
                              f"{info[batch[0]][2]} SHOOTS")
                     show.hud(d, img, f"PENALTY SHOOTOUT  ·  {len(alive)} LEFT", line2, "penalties")
                     show.hook(d, t_total, "ONLY 1 OF 32", "SCORES LAST!", "FIND YOUR COUNTRY")
-                    show.draw_pops(d, cy=H * 0.58)
+                    show.draw_pops(d, cy=H * (0.5 if LAND else 0.58))
                     show.emit(img)
                 else:
                     show.frame_no += 1
@@ -471,15 +552,15 @@ BOWL_HOOK, BOWL_AIM = 400, 75
 
 
 def lane_x(k):
-    return W / 2 + (-1 if k == 0 else 1) * 262
+    return FW / 2 + (-1 if k == 0 else 1) * 262
 
 
 def bowl_frame(lanes, pins_xy):
     """Static picture of the two lanes."""
-    bg = Image.new("RGB", (W, H), (20, 16, 30))
+    bg = Image.new("RGB", (FW, FH), (20, 16, 30))
     d = ImageDraw.Draw(bg)
-    for y in range(0, H, 4):
-        d.rectangle([0, y, W, y + 4], fill=_mix((44, 24, 70), (12, 10, 22), y / H))
+    for y in range(0, FH, 4):
+        d.rectangle([0, y, FW, y + 4], fill=_mix((44, 24, 70), (12, 10, 22), y / FH))
     for k in range(2):
         x = lane_x(k)
         d.rounded_rectangle([x - LANE_W / 2 - 52, LANE_TOP - 90, x + LANE_W / 2 + 52, LANE_BOT + 70], 30, fill=(46, 46, 56))
@@ -516,6 +597,7 @@ def bowling(show, field, pyr, fx):
     players = [c[0] for c in field][:8]
     spots = [pin_spots(0), pin_spots(1)]
     bg = bowl_frame(2, spots) if show.render else None
+    stage = Stage((40, LANE_TOP - 150, 1040, LANE_BOT + 20), land_backdrop((44, 24, 70), (12, 10, 22)) if LAND else None)
     best = {}                                                  # best score per player (bronze tiebreak)
     lost = {}                                                  # player -> round index lost in
     rounds = ["QUARTER-FINALS", "SEMI-FINALS", "THE FINAL"]
@@ -523,7 +605,7 @@ def bowling(show, field, pyr, fx):
     while len(players) > 1:
         show.pop(rounds[ri] if len(players) <= 8 else "ROUND", f"{len(players)} countries left", (255, 220, 50), 1.0)
         if show.render:
-            img = bg.copy()
+            img = stage.frame(bg.copy())
             d = ImageDraw.Draw(img)
             show.hud(d, img, f"BOWLING DUELS  ·  {rounds[ri]}", "", "bowling")
             show.draw_pops(d)
@@ -535,7 +617,7 @@ def bowling(show, field, pyr, fx):
         for m in range(0, len(players), 2):
             a, b_ = players[m], players[m + 1]
             while True:
-                score = throw_pair(show, bg, info, (a, b_), spots, pyr, rounds[ri], players)
+                score = throw_pair(show, bg, info, (a, b_), spots, pyr, rounds[ri], players, stage)
                 best[a] = max(best.get(a, 0), score[0])
                 best[b_] = max(best.get(b_, 0), score[1])
                 if score[0] != score[1]:
@@ -547,7 +629,7 @@ def bowling(show, field, pyr, fx):
             show.pop(info[w][2], "WINS THE DUEL!", (90, 240, 110), 1.0)
             show.ev("qualify")
             if show.render:
-                img = bg.copy()
+                img = stage.frame(bg.copy())
                 d = ImageDraw.Draw(img)
                 show.hud(d, img, f"BOWLING DUELS  ·  {rounds[ri]}", f"{info[a][1]} {score[0]} - {score[1]} {info[b_][1]}", "bowling")
                 ball(show, img, w, W / 2, H * 0.58, 90)
@@ -564,7 +646,7 @@ def bowling(show, field, pyr, fx):
     return order
 
 
-def throw_pair(show, bg, info, pair, spots, pyr, rname, players):
+def throw_pair(show, bg, info, pair, spots, pyr, rname, players, stage):
     space = pymunk.Space()
     space.damping = 0.72
     pins = [[], []]
@@ -632,19 +714,28 @@ def throw_pair(show, bg, info, pair, spots, pyr, rname, players):
                     d.ellipse([x - PIN_R - 3, y - PIN_R - 3, x + PIN_R + 3, y + PIN_R + 3], fill=OL)
                     d.ellipse([x - PIN_R, y - PIN_R, x + PIN_R, y + PIN_R], fill=_mix((250, 250, 250), (200, 200, 205), tilt))
                     d.ellipse([x - 8, y - 8, x + 8, y + 8], outline=(220, 40, 40), width=4)
+            img = stage.frame(img)
+            d = ImageDraw.Draw(img)
             for k, v in enumerate(balls_):
                 b = v[0]
-                ball(show, img, pair[k], b.position.x, b.position.y, BALL_R, -math.degrees(b.angle))
-            for k in range(2):                                 # score boards under the lanes
-                x = lane_x(k)
-                d.rounded_rectangle([x - 200, LANE_BOT + 90, x + 200, LANE_BOT + 200], 26, fill=(16, 18, 28),
+                stage.ball(show, img, pair[k], b.position.x, b.position.y, BALL_R, -math.degrees(b.angle))
+            for k in range(2):                                 # score boards (under the lanes / left of them)
+                if LAND:
+                    x, yb = 130, stage.pt(lane_x(k), LANE_BOT)[1]
+                    box = [x - 115, yb - 100, x + 115, yb + 100]
+                    pos_f, pos_n, pos_s = (x - 55, yb - 45), (x + 30, yb - 45), (x, yb + 40)
+                else:
+                    x, yb = lane_x(k), LANE_BOT + 145
+                    box = [x - 200, yb - 55, x + 200, yb + 55]
+                    pos_f, pos_n, pos_s = (x - 150, yb), (x - 30, yb), (x + 130, yb)
+                d.rounded_rectangle(box, 26, fill=(16, 18, 28),
                                     outline=(255, 220, 50) if down[k] >= down[1 - k] and t > 2.2 else (80, 84, 100), width=4)
                 spr = show.balls.sprite(pair[k], 34)
-                img.paste(spr, (int(x - 150 - spr.width / 2), int(LANE_BOT + 145 - spr.height / 2)), spr)
-                F.text_c(d, (x - 30, LANE_BOT + 145), info[pair[k]][1], 46, (255, 255, 255), stroke=0)
-                F.text_c(d, (x + 130, LANE_BOT + 145), str(down[k]), 70, (255, 220, 50), stroke=5)
+                img.paste(spr, (int(pos_f[0] - spr.width / 2), int(pos_f[1] - spr.height / 2)), spr)
+                F.text_c(d, pos_n, info[pair[k]][1], 46, (255, 255, 255), stroke=0)
+                F.text_c(d, pos_s, str(down[k]), 70, (255, 220, 50), stroke=5)
             show.hud(d, img, f"BOWLING DUELS  ·  {rname}", f"{info[pair[0]][2]}  vs  {info[pair[1]][2]}", "bowling")
-            show.draw_pops(d, cy=H * 0.40)
+            show.draw_pops(d, cy=H * (0.5 if LAND else 0.40))
             show.emit(img)
         else:
             show.frame_no += 1
@@ -944,16 +1035,17 @@ def football(show, field, pyr, fx):
     info = {c[0]: c for c in field}
     alive = [c[0] for c in field]
     out_order = []
-    cx, X0, X1 = W / 2, 60, W - 60
+    cx, X0, X1 = FW / 2, 60, FW - 60
     GW = 250                                               # half the goal width
     goal_y, start_y = 470, 1330
     bg = None
+    stage = Stage((40, 190, 1040, 1560), land_backdrop((34, 70, 44), (16, 40, 24), True, fx) if LAND else None)
     if show.render:
-        bg = Image.new("RGB", (W, H))
+        bg = Image.new("RGB", (FW, FH))
         d = ImageDraw.Draw(bg)
-        for k in range(0, H, 110):
-            d.rectangle([0, k, W, k + 110], fill=(56, 148, 68) if (k // 110) % 2 else (64, 160, 76))
-        d.rectangle([X0, goal_y, X1, H - 60], outline=(240, 240, 240), width=8)
+        for k in range(0, FH, 110):
+            d.rectangle([0, k, FW, k + 110], fill=(56, 148, 68) if (k // 110) % 2 else (64, 160, 76))
+        d.rectangle([X0, goal_y, X1, FH - 60], outline=(240, 240, 240), width=8)
         d.rectangle([cx - 330, goal_y, cx + 330, goal_y + 300], outline=(240, 240, 240), width=7)
         d.ellipse([cx - 150, 1500 - 150, cx + 150, 1500 + 150], outline=(240, 240, 240), width=7)
         d.line([(X0, 1500), (X1, 1500)], fill=(240, 240, 240), width=7)
@@ -964,9 +1056,9 @@ def football(show, field, pyr, fx):
             d.line([(cx - GW, y), (cx + GW, y)], fill=(225, 235, 225), width=2)
         for sx in (-1, 1):
             d.rectangle([cx + sx * GW - 10, goal_y - 126, cx + sx * GW + 10, goal_y + 8], fill=(250, 250, 250), outline=OL, width=3)
-        d.rectangle([0, HUD_H - 60, W, goal_y - 140], fill=(46, 50, 66))
+        d.rectangle([0, FHUD - 60, FW, goal_y - 140], fill=(46, 50, 66))
         for k in range(500):
-            px, py = fx.uniform(0, W), fx.uniform(HUD_H - 50, goal_y - 150)
+            px, py = fx.uniform(0, FW), fx.uniform(FHUD - 50, goal_y - 150)
             d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=fx.choice([(220, 60, 60), (240, 240, 240), (60, 100, 220), (250, 200, 40)]))
     li = 0
     while len(alive) > 1:
@@ -976,8 +1068,8 @@ def football(show, field, pyr, fx):
         space = pymunk.Space()
         space.damping = FB_DAMP
         sb = space.static_body
-        walls = [((X0, goal_y), (cx - GW, goal_y)), ((cx + GW, goal_y), (X1, goal_y)), ((X0, goal_y), (X0, H - 60)),
-                 ((X1, goal_y), (X1, H - 60)), ((X0, H - 60), (X1, H - 60)),
+        walls = [((X0, goal_y), (cx - GW, goal_y)), ((cx + GW, goal_y), (X1, goal_y)), ((X0, goal_y), (X0, FH - 60)),
+                 ((X1, goal_y), (X1, FH - 60)), ((X0, FH - 60), (X1, FH - 60)),
                  ((cx - GW, goal_y - 125), (cx + GW, goal_y - 125)), ((cx - GW, goal_y - 125), (cx - GW, goal_y)),
                  ((cx + GW, goal_y - 125), (cx + GW, goal_y))]
         for a, b in walls:
@@ -1064,20 +1156,21 @@ def football(show, field, pyr, fx):
                     x, y = b.position
                     d.ellipse([x - 40, y - 40, x + 40, y + 40], fill=OL)
                     d.ellipse([x - 34, y - 34, x + 34, y + 34], fill=(220, 40, 50))
-                    d.ellipse([x - 14, y - 26, x + 14, y - 4], fill=(250, 210, 170))
-                    F.text_c(d, (x, y + 14), "D", 26, (255, 255, 255), stroke=0)
+                    d.ellipse([x - 14, y - 14, x + 14, y + 14], fill=(250, 250, 250))
                 kx, ky = kb.position
                 d.rounded_rectangle([kx - 70, ky - 24, kx + 70, ky + 24], 24, fill=OL)
                 d.rounded_rectangle([kx - 64, ky - 18, kx + 64, ky + 18], 18, fill=(255, 140, 30))
-                F.text_c(d, (kx, ky), "GK", 30, (255, 255, 255), stroke=3)
+                img = stage.frame(img)
+                d = ImageDraw.Draw(img)
+                F.text_c(d, stage.pt(kx, ky), "GK", 30, (255, 255, 255), stroke=3)
                 for cc, v in bodies.items():
                     b = v[0]
                     lab = info[cc][1] if len(bodies) <= 12 else None
-                    ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
+                    stage.ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
                 show.hud(d, img, f"FOOTBALL RACE  ·  {'THE FINAL' if quota == 1 else f'LEVEL {li + 1}'}",
                          f"IN THE NET: {len(scored)}/{quota}", "football")
                 show.hook(d, show.t(), "ONLY 1 OF 32", "SCORES THE LAST GOAL!")
-                show.draw_pops(d, cy=H * 0.62)
+                show.draw_pops(d, cy=H * (0.5 if LAND else 0.62))
                 show.emit(img)
             else:
                 show.frame_no += 1
@@ -1097,8 +1190,7 @@ def football(show, field, pyr, fx):
 
 
 # =============================================================== BASKETBALL
-HOOP = (820, 760)                    # rim centre (screen px)
-RIM_HALF = 58
+RIM_HALF = 58                        # HOOP (rim centre), BB_FLOOR, BB_SPOTS: see _set_layout
 
 
 def basketball(show, field, pyr, fx):
@@ -1106,8 +1198,9 @@ def basketball(show, field, pyr, fx):
     info = {c[0]: c for c in field}
     alive = [c[0] for c in field]
     out_order = []
-    floor = 1640
-    spots = [(560, "FREE THROW"), (380, "MID RANGE"), (230, "THREE POINTER"), (110, "DEEP THREE"), (60, "HALF COURT!")]
+    floor = BB_FLOOR
+    spots = list(zip(BB_SPOTS, ["FREE THROW", "MID RANGE", "THREE POINTER", "DEEP THREE", "HALF COURT!"]))
+    lift = 260 if not LAND else 200                            # release height above the floor
     r = 30
     bg = None
     if show.render:
@@ -1116,7 +1209,7 @@ def basketball(show, field, pyr, fx):
         for y in range(0, H, 4):
             d.rectangle([0, y, W, y + 4], fill=_mix((30, 26, 48), (12, 10, 20), y / H))
         for k in range(700):                                   # crowd
-            px, py = fx.uniform(0, W), fx.uniform(HUD_H - 40, 1250)
+            px, py = fx.uniform(0, W), fx.uniform(HUD_H - 40, floor - 390)
             d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=_mix(fx.choice([(220, 60, 60), (240, 240, 240), (60, 100, 220),
                                                                                     (250, 200, 40)]), (30, 26, 48), 0.5))
         for k in range(14):                                    # wooden floor
@@ -1153,8 +1246,8 @@ def basketball(show, field, pyr, fx):
         gap = 0.9 if one_by_one else 0.3
         for k, cc in enumerate(alive):
             # perfect-ish arc to the hoop, with an error that grows with the distance
-            T = 1.0 + (HOOP[0] - sx) / 1400
-            x0, y0 = sx, floor - 260
+            T = (1.0 + (HOOP[0] - sx) / 1400) * (1 if not LAND else 0.85)
+            x0, y0 = sx, floor - lift
             vx = (HOOP[0] - x0) / T
             vy = (HOOP[1] - y0 - 0.5 * 1800 * T * T) / T
             err = 0.025 + 0.02 * rnd
@@ -1166,7 +1259,7 @@ def basketball(show, field, pyr, fx):
             for cc, sh in shots.items():
                 if sh["body"] is None and t >= sh["t0"]:
                     b = pymunk.Body(1, pymunk.moment_for_circle(1, 0, r))
-                    b.position = (sx, floor - 260)
+                    b.position = (sx, floor - lift)
                     b.velocity = sh["v"]
                     s = pymunk.Circle(b, r)
                     s.elasticity, s.friction = 0.55, 0.5
@@ -1219,7 +1312,10 @@ def basketball(show, field, pyr, fx):
                 d.line([(HOOP[0] - RIM_HALF * 0.85, HOOP[1] + 40), (HOOP[0] + RIM_HALF * 0.85, HOOP[1] + 40)], fill=(245, 245, 245), width=3)
                 show.hud(d, img, f"BASKETBALL  ·  {spot_name}  ·  {len(alive)} LEFT", f"SCORED: {len(made)}", "basketball")
                 show.hook(d, show.t(), "MISS AND", "YOU'RE OUT!", "FIND YOUR COUNTRY")
-                show.draw_pops(d, cy=H * 0.36)
+                if LAND:
+                    show.draw_pops(d, cy=H * 0.5, cx=W * 0.3, maxw=W * 0.5)
+                else:
+                    show.draw_pops(d, cy=H * 0.36)
                 show.emit(img)
             else:
                 show.frame_no += 1
@@ -1242,7 +1338,7 @@ def basketball(show, field, pyr, fx):
 # =============================================================== the video
 def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme=None,
                  cup=None, sport="sumo"):
-    assert layout == "portrait"
+    _set_layout(layout)
     F.CUP.clear()
     F.CUP.update(cup or {})
     F.T.clear()
@@ -1267,9 +1363,9 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     show.chapters.append((show.t(), f"Champion: {champ[2].title()}"))
     if render:
         base = Image.new("RGB", (W, H), (18, 20, 30))
-        F.draw_outro(champ, base, show.balls, show.emit, W, H, False, pyr)
+        F.draw_outro(champ, base, show.balls, show.emit, W, H, LAND, pyr)
     else:
-        show.skip(F.outro_seconds(False))
+        show.skip(F.outro_seconds(LAND))
     total, mp4 = show.finish(rng)
     meta = {"seed": seed, "style": "sport", "sport": sport, "world": sport, "place": INFO[sport]["venue"], "pit": "",
             "paths": [[sport]], "character": "flags", "layout": layout, "countries": [c[2] for c in field],

@@ -341,7 +341,7 @@ def main():
             else:
                 place = next_place(5 + j, random.Random(lseed))
                 print(f"   -> all countries in: {place}", flush=True)
-                lay = "portrait" if long_engine is marble2d else "landscape"         # vertical, like the Shorts
+                lay = "landscape"                                                   # long videos: widescreen
                 fseed = fresh_seed(lseed, 999, lay, 120, 180, 20, None, long_engine)   # pre-tested: 2-3 min
                 path, meta = long_engine.render_video(fseed, out_dir, 999, lay, name=f"factory_long_{lseed}", theme=place)
                 n_c = len(meta["countries"])

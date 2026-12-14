@@ -405,7 +405,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                  cup=None):
     global BIG
     _set_layout(layout)
-    long_form = LONG or n_start > 64            # vertical long videos too (all countries)
+    long_form = n_start > 64                    # all-country long video (either orientation); 32 = Short-style race
     BIG = long_form
     F.CUP.clear()
     F.CUP.update(cup or {})
