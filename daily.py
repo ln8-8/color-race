@@ -341,8 +341,9 @@ def main():
             else:
                 place = next_place(5 + j, random.Random(lseed))
                 print(f"   -> all countries in: {place}", flush=True)
-                fseed = fresh_seed(lseed, 999, "landscape", 120, 180, 20, None, long_engine)   # pre-tested: 2-3 min
-                path, meta = long_engine.render_video(fseed, out_dir, 999, "landscape", name=f"factory_long_{lseed}", theme=place)
+                lay = "portrait" if long_engine is marble2d else "landscape"         # vertical, like the Shorts
+                fseed = fresh_seed(lseed, 999, lay, 120, 180, 20, None, long_engine)   # pre-tested: 2-3 min
+                path, meta = long_engine.render_video(fseed, out_dir, 999, lay, name=f"factory_long_{lseed}", theme=place)
                 n_c = len(meta["countries"])
                 fmt = dict(n=n_c, place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(place, "🌍"))
                 title = fresh_title(LONG_FACTORY_TITLES, fmt, random.Random(lseed))

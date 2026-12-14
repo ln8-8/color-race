@@ -27,6 +27,7 @@ X0, X1 = 40, 1040
 WIDTH = X1 - X0
 HUD_H = 250
 LONG = False
+BIG = False          # a long video with (almost) every country: small marbles, a third out per level
 
 
 def _set_layout(layout):
@@ -57,7 +58,7 @@ PARTS = ["zigzag", "funnel", "pegs", "wheel", "conveyor", "jump", "seesaw", "spl
 
 
 def ball_radius(n):
-    if LONG and n > 20:
+    if BIG and n > 20:
         return 15 if n > 150 else 18 if n > 80 else 22 if n > 40 else 27
     return 30 if n > 20 else 36 if n > 10 else 44 if n > 5 else 52 if n > 2 else 60
 
@@ -402,8 +403,10 @@ def draw_hud(d, img, balls, info, n, quota, qualified, li, final, order, alive_c
 # ---------------------------------------------------------------- the race
 def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme="factory",
                  cup=None):
+    global BIG
     _set_layout(layout)
-    long_form = LONG
+    long_form = LONG or n_start > 64            # vertical long videos too (all countries)
+    BIG = long_form
     F.CUP.clear()
     F.CUP.update(cup or {})
     F.T.clear()
@@ -631,11 +634,11 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         dd = ImageDraw.Draw(base)
         for y in range(0, H, 4):
             dd.rectangle([0, y, W, y + 4], fill=_mix(LOOK["bg"][0], LOOK["bg"][1], y / H))
-        F.draw_outro(champ, base, balls, emit, W, H, long_form, pyr)
+        F.draw_outro(champ, base, balls, emit, W, H, LONG, pyr)
         ff.stdin.close()
         ff.wait()
     else:
-        frame_no[0] += int(F.outro_seconds(long_form) * FPS)
+        frame_no[0] += int(F.outro_seconds(LONG) * FPS)
     total = frame_no[0] / FPS
     meta = {"seed": seed, "style": "marble", "world": theme, "place": F.T["title"], "pit": F.T["pit"], "paths": paths,
             "character": "flags", "layout": layout, "countries": [c[2] for c in start], "runners": [c[2] for c in start],
