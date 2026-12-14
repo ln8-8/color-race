@@ -3,7 +3,8 @@
 Env vars (all optional):
   SHORT_TIMES_UTC  HH:MM list, one Short per time       (default "08:00,13:00,18:00")
   LONG_TIMES_UTC   HH:MM list, one long video per time  (default "15:00,19:00"; "off" = none)
-  LONG_FORMAT      "games" (Country Olympic Games, all sports, ~4 min, default), "factory" (all 197 countries
+  LONG_FORMAT      "mixed" (default: every day one Olympic Games + one classic marble run), "games" (Country
+                   Olympic Games, all sports, ~4 min), "factory" (all 197 countries
                    marble run, 2-3 min) or "tournament" (color race tournament)
   SHORT_FORMAT     "countries" (default): every Short is a country race, each in a different place
                    "mixed": the old rotation of 3D colour races + country races (uses STYLES)
@@ -135,7 +136,7 @@ def main():
     times = [t.strip() for t in os.environ.get("SHORT_TIMES_UTC", "08:00,13:00,18:00").split(",") if t.strip()]
     long_raw = os.environ.get("LONG_TIMES_UTC", os.environ.get("LONG_TIME_UTC", "15:00,19:00")).strip()
     long_times = [] if long_raw == "off" else [t.strip() for t in long_raw.split(",") if t.strip()]
-    long_format = os.environ.get("LONG_FORMAT", "games")
+    long_format = os.environ.get("LONG_FORMAT", "mixed")
     short_format = os.environ.get("SHORT_FORMAT", "countries")
     world_cup = os.environ.get("WORLD_CUP", "1") != "0"
     # "marble" (default): Algodoo-style scrolling marble run; "factory": the old flag-factory machine
@@ -314,8 +315,11 @@ def main():
     for j, lt in enumerate(long_times):
         try:
             lseed = int(today.strftime("%Y%m%d")) * 10 + 5 + j
-            print(f"-- long video {j + 1}/{len(long_times)}: {long_format}", flush=True)
-            if long_format == "games":
+            fmt_j = long_format
+            if long_format == "mixed":          # one Olympic Games + one classic all-countries marble run every day,
+                fmt_j = ["games", "factory"][(day + j) % 2]          # swapping time slots day by day
+            print(f"-- long video {j + 1}/{len(long_times)}: {fmt_j}", flush=True)
+            if fmt_j == "games":
                 import cup as cup_mod
                 print("   -> Country Olympic Games (all sports)", flush=True)
                 path, meta = games_long.render_video(lseed, out_dir, name=f"games_long_{lseed}")
@@ -328,7 +332,7 @@ def main():
                 tags = GAMES_TAGS
                 extra = {"format": "factory", "style": "games-long", "world": "olympics", "winner": meta["winner"],
                          "eliminated": [], "runners": meta["runners"]}
-            elif long_format == "tournament":
+            elif fmt_j == "tournament":
                 character = brain.best(videos, "character", CHARACTER_ORDER, CHARACTER_ORDER[day % len(CHARACTER_ORDER)])
                 path, meta = tournament.make_tournament(lseed, out_dir, character, start_world=(day + j) % len(WORLD_ORDER),
                                                         race_no=day * len(long_times) + j + 1)
