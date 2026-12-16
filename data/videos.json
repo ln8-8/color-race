@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 208,
+   "views": 209,
    "likes": 4,
    "comments": 0
   }
@@ -6804,7 +6804,7 @@
    "SOMALIA"
   ],
   "stats": {
-   "views": 85,
+   "views": 86,
    "likes": 0,
    "comments": 0
   }
@@ -11036,7 +11036,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1061,
+   "views": 1063,
    "likes": 5,
    "comments": 0
   }
@@ -30270,7 +30270,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 185,
+   "views": 186,
    "likes": 1,
    "comments": 0
   }
@@ -32818,7 +32818,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 205,
+   "views": 206,
    "likes": 1,
    "comments": 0
   }
@@ -34365,7 +34365,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 92,
+   "views": 94,
    "likes": 0,
    "comments": 0
   }
@@ -35366,7 +35366,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 82,
+   "views": 84,
    "likes": 1,
    "comments": 0
   }
@@ -39461,7 +39461,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 37,
+   "views": 39,
    "likes": 0,
    "comments": 0
   }
@@ -40462,7 +40462,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 151,
+   "views": 152,
    "likes": 0,
    "comments": 0
   }
@@ -41008,7 +41008,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1098,
+   "views": 1100,
    "likes": 4,
    "comments": 0
   }
@@ -42009,7 +42009,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 180,
+   "views": 189,
    "likes": 2,
    "comments": 0
   }
@@ -43010,7 +43010,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 95,
+   "views": 100,
    "likes": 0,
    "comments": 0
   }
@@ -43194,7 +43194,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1064,
+   "views": 1066,
    "likes": 4,
    "comments": 0
   }
@@ -43378,7 +43378,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1029,
+   "views": 1032,
    "likes": 7,
    "comments": 0
   }
@@ -43442,7 +43442,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1265,
+   "views": 1286,
    "likes": 6,
    "comments": 0
   }
@@ -44443,7 +44443,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 60,
+   "views": 75,
    "likes": 0,
    "comments": 0
   }
@@ -45444,8 +45444,8 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 8,
-   "likes": 0,
+   "views": 29,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -45628,7 +45628,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1132,
+   "views": 1139,
    "likes": 8,
    "comments": 0
   }
@@ -45812,7 +45812,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1054,
+   "views": 1056,
    "likes": 4,
    "comments": 0
   }
@@ -45927,7 +45927,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 2,
+   "views": 36,
    "likes": 1,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 4,
+   "views": 53,
    "likes": 0,
    "comments": 0
   }
@@ -46987,7 +46987,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 864,
+   "views": 885,
    "likes": 5,
    "comments": 0
   }
@@ -47171,8 +47171,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 911,
-   "likes": 7,
+   "views": 921,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -47284,7 +47284,7 @@
   "video_id": "EXnXLC0gHIk",
   "kind": "long",
   "title": "197 Country Balls Elimination: Deep Sea Edition — Find Your Country! 🏁",
-  "published": "2026-12-16T15:00:00Z",
+  "published": "2026-12-16T07:10:05Z",
   "format": "factory",
   "style": "marble-long",
   "world": "sea",
@@ -48274,13 +48274,18 @@
    "SURINAME",
    "QATAR"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "rqiEc_uDtIU",
   "kind": "long",
   "title": "Country Balls Olympic Games 🏅 Penalties, Basketball, Ski Jump… Find Your Country!",
-  "published": "2026-12-16T19:00:00Z",
+  "published": "2026-12-16T07:10:10Z",
   "format": "factory",
   "style": "games-long",
   "world": "olympics",
@@ -48320,13 +48325,18 @@
    "UKRAINE",
    "USA"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "ySQuuREJL0Y",
   "kind": "short",
   "title": "⚽ Score or Go Home! Country Football — Olympics Event 7 #shorts",
-  "published": "2026-12-16T08:00:00Z",
+  "published": "2026-12-16T08:00:13Z",
   "style": "2d",
   "world": "ice",
   "character": "flags",
@@ -48499,13 +48509,18 @@
    "mode": "olympics",
    "sport": "football"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 436,
+   "likes": 2,
+   "comments": 0
+  }
  },
  {
   "video_id": "Ot4VUGaJjcI",
   "kind": "short",
   "title": "⚽ Penalty Shootout: Can Russia Beat the Keeper? Country Olympics #shorts",
-  "published": "2026-12-16T13:00:00Z",
+  "published": "2026-12-16T07:10:20Z",
   "style": "2d",
   "world": "factory",
   "character": "flags",
@@ -48678,13 +48693,18 @@
    "mode": "olympics",
    "sport": "penalties"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "2rD1s-Rv6l0",
   "kind": "short",
   "title": "🥋 Push Them OUT! Country Sumo — Olympics Event 9 #shorts",
-  "published": "2026-12-16T18:00:00Z",
+  "published": "2026-12-16T07:10:23Z",
   "style": "2d",
   "world": "candy",
   "character": "flags",
@@ -48857,6 +48877,11 @@
    "mode": "olympics",
    "sport": "sumo"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
