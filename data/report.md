@@ -1,6 +1,6 @@
 # Channel report — 2026-12-17
 
-**81 Shorts + 44 long videos tracked · 81,166 total views**
+**81 Shorts + 44 long videos tracked · 82,222 total views**
 
 ## Character
 
@@ -9,7 +9,7 @@
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 62 | 977 | 2,579 |
+| flags | 62 | 992 | 2,579 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -18,16 +18,16 @@
 | option | videos | avg views | best |
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
-| ice | 5 | 1,163 | 1,590 |
-| candy | 10 | 1,077 | 1,223 |
+| ice | 5 | 1,164 | 1,590 |
+| sea | 14 | 1,079 | 2,579 |
+| candy | 10 | 1,078 | 1,223 |
 | stadium | 2 | 1,076 | 1,244 |
 | snow | 2 | 1,048 | 1,217 |
-| sea | 14 | 1,028 | 2,579 |
-| factory | 12 | 937 | 1,490 |
+| factory | 12 | 938 | 1,490 |
 | neon | 7 | 879 | 1,124 |
 | desert | 2 | 869 | 1,059 |
-| space | 6 | 851 | 1,168 |
-| jungle | 6 | 793 | 1,103 |
+| space | 6 | 852 | 1,168 |
+| jungle | 6 | 822 | 1,103 |
 | volcano | 3 | 782 | 1,290 |
 | city | 2 | 618 | 1,212 |
 
@@ -35,7 +35,7 @@
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 61 | 997 | 2,579 |
+| 2d | 61 | 1,012 | 2,579 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,096 |
 
@@ -53,7 +53,7 @@
 | 2,579 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
 | 1,590 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
 | 1,490 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
-| 1,315 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
+| 1,316 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
 | 1,290 | 7 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
 | 1,272 | 4 | - | [Country Ball Elimination — Who Wins? 🏆 #shorts](https://youtu.be/ASwL97Bgx5Q) |
 | 1,253 | 11 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/1rC3YhM4gws) |
