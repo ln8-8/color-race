@@ -48883,5 +48883,1339 @@
    "likes": 1,
    "comments": 0
   }
+ },
+ {
+  "video_id": "RkACyXFx2eQ",
+  "kind": "long",
+  "title": "The Country Olympics: Football, Sumo, Bowling, Ski Jump & More 🏅 Who Wins?",
+  "published": "2026-12-17T15:00:00Z",
+  "format": "factory",
+  "style": "games-long",
+  "world": "olympics",
+  "winner": "ROMANIA",
+  "eliminated": [],
+  "runners": [
+   "ARGENTINA",
+   "AUSTRALIA",
+   "BANGLADESH",
+   "BRAZIL",
+   "CANADA",
+   "COSTA RICA",
+   "GERMANY",
+   "EGYPT",
+   "FRANCE",
+   "UK",
+   "GUATEMALA",
+   "ITALY",
+   "JAPAN",
+   "KENYA",
+   "KIRIBATI",
+   "SOUTH KOREA",
+   "MOROCCO",
+   "MEXICO",
+   "MALAYSIA",
+   "NIGERIA",
+   "NETHERLANDS",
+   "NAURU",
+   "PHILIPPINES",
+   "PAKISTAN",
+   "POLAND",
+   "ROMANIA",
+   "RUSSIA",
+   "SAUDI ARABIA",
+   "TURKEY",
+   "UKRAINE",
+   "VENEZUELA",
+   "VIETNAM"
+  ],
+  "playlist": true
+ },
+ {
+  "video_id": "LWfqkuqvwIs",
+  "kind": "long",
+  "title": "197 Countries vs the Black Hole… Who Wins? 🏆",
+  "published": "2026-12-17T19:00:00Z",
+  "format": "factory",
+  "style": "marble-long",
+  "world": "space",
+  "winner": "ARMENIA",
+  "eliminated": [
+   [
+    "URUGUAY",
+    "LEVEL 1"
+   ],
+   [
+    "PORTUGAL",
+    "LEVEL 1"
+   ],
+   [
+    "ERITREA",
+    "LEVEL 1"
+   ],
+   [
+    "PAKISTAN",
+    "LEVEL 1"
+   ],
+   [
+    "SOUTH SUDAN",
+    "LEVEL 1"
+   ],
+   [
+    "MOROCCO",
+    "LEVEL 1"
+   ],
+   [
+    "ETHIOPIA",
+    "LEVEL 1"
+   ],
+   [
+    "NIGER",
+    "LEVEL 1"
+   ],
+   [
+    "CHINA",
+    "LEVEL 1"
+   ],
+   [
+    "SAN MARINO",
+    "LEVEL 1"
+   ],
+   [
+    "SAINT LUCIA",
+    "LEVEL 1"
+   ],
+   [
+    "SOUTH AFRICA",
+    "LEVEL 1"
+   ],
+   [
+    "SWEDEN",
+    "LEVEL 1"
+   ],
+   [
+    "SAINT KITTS & NEVIS",
+    "LEVEL 1"
+   ],
+   [
+    "TURKEY",
+    "LEVEL 1"
+   ],
+   [
+    "ESWATINI",
+    "LEVEL 1"
+   ],
+   [
+    "MADAGASCAR",
+    "LEVEL 1"
+   ],
+   [
+    "CAMBODIA",
+    "LEVEL 1"
+   ],
+   [
+    "SIERRA LEONE",
+    "LEVEL 1"
+   ],
+   [
+    "CUBA",
+    "LEVEL 1"
+   ],
+   [
+    "PARAGUAY",
+    "LEVEL 1"
+   ],
+   [
+    "FIJI",
+    "LEVEL 1"
+   ],
+   [
+    "GEORGIA",
+    "LEVEL 1"
+   ],
+   [
+    "IRAN",
+    "LEVEL 1"
+   ],
+   [
+    "MONGOLIA",
+    "LEVEL 1"
+   ],
+   [
+    "SAMOA",
+    "LEVEL 1"
+   ],
+   [
+    "ITALY",
+    "LEVEL 1"
+   ],
+   [
+    "SINGAPORE",
+    "LEVEL 1"
+   ],
+   [
+    "SEYCHELLES",
+    "LEVEL 1"
+   ],
+   [
+    "NEW ZEALAND",
+    "LEVEL 1"
+   ],
+   [
+    "ESTONIA",
+    "LEVEL 1"
+   ],
+   [
+    "IVORY COAST",
+    "LEVEL 1"
+   ],
+   [
+    "BOTSWANA",
+    "LEVEL 1"
+   ],
+   [
+    "LESOTHO",
+    "LEVEL 1"
+   ],
+   [
+    "SWITZERLAND",
+    "LEVEL 1"
+   ],
+   [
+    "GABON",
+    "LEVEL 1"
+   ],
+   [
+    "BOLIVIA",
+    "LEVEL 1"
+   ],
+   [
+    "SENEGAL",
+    "LEVEL 1"
+   ],
+   [
+    "DJIBOUTI",
+    "LEVEL 1"
+   ],
+   [
+    "HONDURAS",
+    "LEVEL 1"
+   ],
+   [
+    "LATVIA",
+    "LEVEL 1"
+   ],
+   [
+    "CAMEROON",
+    "LEVEL 1"
+   ],
+   [
+    "LUXEMBOURG",
+    "LEVEL 1"
+   ],
+   [
+    "BARBADOS",
+    "LEVEL 1"
+   ],
+   [
+    "CZECHIA",
+    "LEVEL 1"
+   ],
+   [
+    "PAPUA NEW GUINEA",
+    "LEVEL 1"
+   ],
+   [
+    "QATAR",
+    "LEVEL 1"
+   ],
+   [
+    "CENTRAL AFRICAN REP.",
+    "LEVEL 1"
+   ],
+   [
+    "GUYANA",
+    "LEVEL 1"
+   ],
+   [
+    "FINLAND",
+    "LEVEL 1"
+   ],
+   [
+    "DR CONGO",
+    "LEVEL 1"
+   ],
+   [
+    "TRINIDAD & TOBAGO",
+    "LEVEL 1"
+   ],
+   [
+    "VENEZUELA",
+    "LEVEL 1"
+   ],
+   [
+    "ALBANIA",
+    "LEVEL 1"
+   ],
+   [
+    "KOSOVO",
+    "LEVEL 1"
+   ],
+   [
+    "SOMALIA",
+    "LEVEL 1"
+   ],
+   [
+    "TIMOR-LESTE",
+    "LEVEL 1"
+   ],
+   [
+    "SURINAME",
+    "LEVEL 1"
+   ],
+   [
+    "TOGO",
+    "LEVEL 1"
+   ],
+   [
+    "BURUNDI",
+    "LEVEL 1"
+   ],
+   [
+    "ZAMBIA",
+    "LEVEL 1"
+   ],
+   [
+    "BULGARIA",
+    "LEVEL 1"
+   ],
+   [
+    "MALAYSIA",
+    "LEVEL 1"
+   ],
+   [
+    "MOZAMBIQUE",
+    "LEVEL 1"
+   ],
+   [
+    "TURKMENISTAN",
+    "LEVEL 1"
+   ],
+   [
+    "INDONESIA",
+    "LEVEL 1"
+   ],
+   [
+    "INDIA",
+    "LEVEL 2"
+   ],
+   [
+    "TUVALU",
+    "LEVEL 2"
+   ],
+   [
+    "ANDORRA",
+    "LEVEL 2"
+   ],
+   [
+    "CROATIA",
+    "LEVEL 2"
+   ],
+   [
+    "MYANMAR",
+    "LEVEL 2"
+   ],
+   [
+    "BAHAMAS",
+    "LEVEL 2"
+   ],
+   [
+    "GAMBIA",
+    "LEVEL 2"
+   ],
+   [
+    "BELARUS",
+    "LEVEL 2"
+   ],
+   [
+    "FRANCE",
+    "LEVEL 2"
+   ],
+   [
+    "ANGOLA",
+    "LEVEL 2"
+   ],
+   [
+    "NIGERIA",
+    "LEVEL 2"
+   ],
+   [
+    "SOUTH KOREA",
+    "LEVEL 2"
+   ],
+   [
+    "SAO TOME",
+    "LEVEL 2"
+   ],
+   [
+    "POLAND",
+    "LEVEL 2"
+   ],
+   [
+    "CONGO",
+    "LEVEL 2"
+   ],
+   [
+    "CABO VERDE",
+    "LEVEL 2"
+   ],
+   [
+    "VIETNAM",
+    "LEVEL 2"
+   ],
+   [
+    "MARSHALL ISLANDS",
+    "LEVEL 2"
+   ],
+   [
+    "LEBANON",
+    "LEVEL 2"
+   ],
+   [
+    "SAUDI ARABIA",
+    "LEVEL 2"
+   ],
+   [
+    "ZIMBABWE",
+    "LEVEL 2"
+   ],
+   [
+    "ISRAEL",
+    "LEVEL 2"
+   ],
+   [
+    "AZERBAIJAN",
+    "LEVEL 2"
+   ],
+   [
+    "JORDAN",
+    "LEVEL 2"
+   ],
+   [
+    "NAURU",
+    "LEVEL 2"
+   ],
+   [
+    "NORTH MACEDONIA",
+    "LEVEL 2"
+   ],
+   [
+    "SRI LANKA",
+    "LEVEL 2"
+   ],
+   [
+    "SLOVENIA",
+    "LEVEL 2"
+   ],
+   [
+    "JAMAICA",
+    "LEVEL 2"
+   ],
+   [
+    "ECUADOR",
+    "LEVEL 2"
+   ],
+   [
+    "RUSSIA",
+    "LEVEL 2"
+   ],
+   [
+    "ROMANIA",
+    "LEVEL 2"
+   ],
+   [
+    "EQUATORIAL GUINEA",
+    "LEVEL 2"
+   ],
+   [
+    "UGANDA",
+    "LEVEL 2"
+   ],
+   [
+    "BRAZIL",
+    "LEVEL 2"
+   ],
+   [
+    "MONTENEGRO",
+    "LEVEL 2"
+   ],
+   [
+    "USA",
+    "LEVEL 2"
+   ],
+   [
+    "GREECE",
+    "LEVEL 2"
+   ],
+   [
+    "HUNGARY",
+    "LEVEL 2"
+   ],
+   [
+    "NAMIBIA",
+    "LEVEL 2"
+   ],
+   [
+    "NETHERLANDS",
+    "LEVEL 2"
+   ],
+   [
+    "RWANDA",
+    "LEVEL 2"
+   ],
+   [
+    "DOMINICAN REP.",
+    "LEVEL 2"
+   ],
+   [
+    "PANAMA",
+    "LEVEL 2"
+   ],
+   [
+    "UAE",
+    "LEVEL 3"
+   ],
+   [
+    "NORWAY",
+    "LEVEL 3"
+   ],
+   [
+    "PERU",
+    "LEVEL 3"
+   ],
+   [
+    "EGYPT",
+    "LEVEL 3"
+   ],
+   [
+    "UK",
+    "LEVEL 3"
+   ],
+   [
+    "LAOS",
+    "LEVEL 3"
+   ],
+   [
+    "KAZAKHSTAN",
+    "LEVEL 3"
+   ],
+   [
+    "SPAIN",
+    "LEVEL 3"
+   ],
+   [
+    "YEMEN",
+    "LEVEL 3"
+   ],
+   [
+    "DENMARK",
+    "LEVEL 3"
+   ],
+   [
+    "MALAWI",
+    "LEVEL 3"
+   ],
+   [
+    "GUINEA-BISSAU",
+    "LEVEL 3"
+   ],
+   [
+    "UZBEKISTAN",
+    "LEVEL 3"
+   ],
+   [
+    "LITHUANIA",
+    "LEVEL 3"
+   ],
+   [
+    "GUATEMALA",
+    "LEVEL 3"
+   ],
+   [
+    "PHILIPPINES",
+    "LEVEL 3"
+   ],
+   [
+    "GUINEA",
+    "LEVEL 3"
+   ],
+   [
+    "BAHRAIN",
+    "LEVEL 3"
+   ],
+   [
+    "COLOMBIA",
+    "LEVEL 3"
+   ],
+   [
+    "GHANA",
+    "LEVEL 3"
+   ],
+   [
+    "DOMINICA",
+    "LEVEL 3"
+   ],
+   [
+    "CHAD",
+    "LEVEL 3"
+   ],
+   [
+    "SAINT VINCENT",
+    "LEVEL 3"
+   ],
+   [
+    "KIRIBATI",
+    "LEVEL 3"
+   ],
+   [
+    "KUWAIT",
+    "LEVEL 3"
+   ],
+   [
+    "NICARAGUA",
+    "LEVEL 3"
+   ],
+   [
+    "MAURITIUS",
+    "LEVEL 3"
+   ],
+   [
+    "IRELAND",
+    "LEVEL 3"
+   ],
+   [
+    "KENYA",
+    "LEVEL 3"
+   ],
+   [
+    "JAPAN",
+    "LEVEL 4"
+   ],
+   [
+    "SOLOMON ISLANDS",
+    "LEVEL 4"
+   ],
+   [
+    "PALESTINE",
+    "LEVEL 4"
+   ],
+   [
+    "SUDAN",
+    "LEVEL 4"
+   ],
+   [
+    "AUSTRIA",
+    "LEVEL 4"
+   ],
+   [
+    "MONACO",
+    "LEVEL 4"
+   ],
+   [
+    "TONGA",
+    "LEVEL 4"
+   ],
+   [
+    "MALI",
+    "LEVEL 4"
+   ],
+   [
+    "GERMANY",
+    "LEVEL 4"
+   ],
+   [
+    "LIBYA",
+    "LEVEL 4"
+   ],
+   [
+    "IRAQ",
+    "LEVEL 4"
+   ],
+   [
+    "AFGHANISTAN",
+    "LEVEL 4"
+   ],
+   [
+    "CYPRUS",
+    "LEVEL 4"
+   ],
+   [
+    "COMOROS",
+    "LEVEL 4"
+   ],
+   [
+    "MEXICO",
+    "LEVEL 4"
+   ],
+   [
+    "SLOVAKIA",
+    "LEVEL 4"
+   ],
+   [
+    "ICELAND",
+    "LEVEL 4"
+   ],
+   [
+    "VATICAN",
+    "LEVEL 4"
+   ],
+   [
+    "VANUATU",
+    "LEVEL 4"
+   ],
+   [
+    "MALDIVES",
+    "LEVEL 5"
+   ],
+   [
+    "LIBERIA",
+    "LEVEL 5"
+   ],
+   [
+    "BURKINA FASO",
+    "LEVEL 5"
+   ],
+   [
+    "MICRONESIA",
+    "LEVEL 5"
+   ],
+   [
+    "PALAU",
+    "LEVEL 5"
+   ],
+   [
+    "MOLDOVA",
+    "LEVEL 5"
+   ],
+   [
+    "MAURITANIA",
+    "LEVEL 5"
+   ],
+   [
+    "COSTA RICA",
+    "LEVEL 5"
+   ],
+   [
+    "BELGIUM",
+    "LEVEL 5"
+   ],
+   [
+    "LIECHTENSTEIN",
+    "LEVEL 5"
+   ],
+   [
+    "BRUNEI",
+    "LEVEL 5"
+   ],
+   [
+    "NEPAL",
+    "LEVEL 5"
+   ],
+   [
+    "SERBIA",
+    "LEVEL 5"
+   ],
+   [
+    "CHILE",
+    "LEVEL 6"
+   ],
+   [
+    "BOSNIA",
+    "LEVEL 6"
+   ],
+   [
+    "TANZANIA",
+    "LEVEL 6"
+   ],
+   [
+    "BANGLADESH",
+    "LEVEL 6"
+   ],
+   [
+    "TAJIKISTAN",
+    "LEVEL 6"
+   ],
+   [
+    "CANADA",
+    "LEVEL 6"
+   ],
+   [
+    "ANTIGUA & BARBUDA",
+    "LEVEL 6"
+   ],
+   [
+    "AUSTRALIA",
+    "LEVEL 6"
+   ],
+   [
+    "SYRIA",
+    "LEVEL 6"
+   ],
+   [
+    "THAILAND",
+    "LEVEL 7"
+   ],
+   [
+    "OMAN",
+    "LEVEL 7"
+   ],
+   [
+    "KYRGYZSTAN",
+    "LEVEL 7"
+   ],
+   [
+    "BHUTAN",
+    "LEVEL 7"
+   ],
+   [
+    "UKRAINE",
+    "LEVEL 7"
+   ],
+   [
+    "TUNISIA",
+    "LEVEL 7"
+   ],
+   [
+    "ARGENTINA",
+    "LEVEL 8"
+   ],
+   [
+    "TAIWAN",
+    "LEVEL 8"
+   ],
+   [
+    "EL SALVADOR",
+    "LEVEL 8"
+   ],
+   [
+    "HAITI",
+    "LEVEL 8"
+   ],
+   [
+    "BENIN",
+    "LEVEL 9"
+   ],
+   [
+    "BELIZE",
+    "LEVEL 9"
+   ],
+   [
+    "ALGERIA",
+    "LEVEL 10"
+   ],
+   [
+    "NORTH KOREA",
+    "LEVEL 10"
+   ],
+   [
+    "GRENADA",
+    "LEVEL 11"
+   ],
+   [
+    "MALTA",
+    "LEVEL 11"
+   ]
+  ],
+  "runners": [
+   "SAINT LUCIA",
+   "NIGER",
+   "BOSNIA",
+   "BHUTAN",
+   "MOROCCO",
+   "VIETNAM",
+   "ETHIOPIA",
+   "TUVALU",
+   "SPAIN",
+   "BELARUS",
+   "CHILE",
+   "ECUADOR",
+   "IRAN",
+   "USA",
+   "POLAND",
+   "BOLIVIA",
+   "TURKMENISTAN",
+   "OMAN",
+   "SYRIA",
+   "EL SALVADOR",
+   "COSTA RICA",
+   "BANGLADESH",
+   "LIBERIA",
+   "ERITREA",
+   "IRAQ",
+   "KAZAKHSTAN",
+   "MONACO",
+   "GRENADA",
+   "ZIMBABWE",
+   "ISRAEL",
+   "NETHERLANDS",
+   "BAHRAIN",
+   "JAPAN",
+   "BARBADOS",
+   "DENMARK",
+   "SWEDEN",
+   "LUXEMBOURG",
+   "MALAYSIA",
+   "SURINAME",
+   "DR CONGO",
+   "QATAR",
+   "VENEZUELA",
+   "FIJI",
+   "SLOVAKIA",
+   "MARSHALL ISLANDS",
+   "SIERRA LEONE",
+   "MONTENEGRO",
+   "CAMBODIA",
+   "EQUATORIAL GUINEA",
+   "NAURU",
+   "GUATEMALA",
+   "MALTA",
+   "COLOMBIA",
+   "CUBA",
+   "DOMINICA",
+   "GERMANY",
+   "SOUTH AFRICA",
+   "GABON",
+   "IVORY COAST",
+   "ANGOLA",
+   "DOMINICAN REP.",
+   "SOUTH SUDAN",
+   "TOGO",
+   "ALBANIA",
+   "INDIA",
+   "ARGENTINA",
+   "AFGHANISTAN",
+   "UK",
+   "MAURITIUS",
+   "UAE",
+   "SERBIA",
+   "CROATIA",
+   "ANDORRA",
+   "AUSTRIA",
+   "GREECE",
+   "CONGO",
+   "SINGAPORE",
+   "MEXICO",
+   "PORTUGAL",
+   "NORTH KOREA",
+   "ESWATINI",
+   "COMOROS",
+   "SOUTH KOREA",
+   "BURKINA FASO",
+   "ZAMBIA",
+   "BOTSWANA",
+   "FINLAND",
+   "SOLOMON ISLANDS",
+   "SAMOA",
+   "SWITZERLAND",
+   "GAMBIA",
+   "CYPRUS",
+   "CAMEROON",
+   "LATVIA",
+   "ESTONIA",
+   "SAO TOME",
+   "PALESTINE",
+   "NICARAGUA",
+   "KIRIBATI",
+   "BAHAMAS",
+   "URUGUAY",
+   "JORDAN",
+   "ROMANIA",
+   "VATICAN",
+   "KUWAIT",
+   "JAMAICA",
+   "MADAGASCAR",
+   "KYRGYZSTAN",
+   "SAINT KITTS & NEVIS",
+   "NEW ZEALAND",
+   "MOZAMBIQUE",
+   "TURKEY",
+   "BELGIUM",
+   "TANZANIA",
+   "LIBYA",
+   "MOLDOVA",
+   "NEPAL",
+   "THAILAND",
+   "ALGERIA",
+   "NIGERIA",
+   "TUNISIA",
+   "BRAZIL",
+   "RWANDA",
+   "TONGA",
+   "LITHUANIA",
+   "MALDIVES",
+   "SUDAN",
+   "PAKISTAN",
+   "LIECHTENSTEIN",
+   "GEORGIA",
+   "SENEGAL",
+   "BULGARIA",
+   "TIMOR-LESTE",
+   "GUYANA",
+   "CZECHIA",
+   "ITALY",
+   "BELIZE",
+   "GUINEA-BISSAU",
+   "CHAD",
+   "LAOS",
+   "IRELAND",
+   "AZERBAIJAN",
+   "NORWAY",
+   "SAUDI ARABIA",
+   "YEMEN",
+   "HUNGARY",
+   "ICELAND",
+   "CHINA",
+   "GHANA",
+   "PERU",
+   "GUINEA",
+   "PALAU",
+   "SLOVENIA",
+   "UKRAINE",
+   "BENIN",
+   "ANTIGUA & BARBUDA",
+   "INDONESIA",
+   "SEYCHELLES",
+   "KOSOVO",
+   "EGYPT",
+   "ARMENIA",
+   "TAJIKISTAN",
+   "CANADA",
+   "NORTH MACEDONIA",
+   "TAIWAN",
+   "MICRONESIA",
+   "SRI LANKA",
+   "VANUATU",
+   "FRANCE",
+   "NAMIBIA",
+   "MONGOLIA",
+   "SAN MARINO",
+   "AUSTRALIA",
+   "LESOTHO",
+   "MALI",
+   "HONDURAS",
+   "PARAGUAY",
+   "PAPUA NEW GUINEA",
+   "BURUNDI",
+   "SOMALIA",
+   "TRINIDAD & TOBAGO",
+   "CENTRAL AFRICAN REP.",
+   "DJIBOUTI",
+   "MALAWI",
+   "BRUNEI",
+   "MAURITANIA",
+   "KENYA",
+   "HAITI",
+   "MYANMAR",
+   "PHILIPPINES",
+   "RUSSIA",
+   "UGANDA",
+   "PANAMA",
+   "LEBANON",
+   "CABO VERDE",
+   "SAINT VINCENT",
+   "UZBEKISTAN"
+  ],
+  "playlist": true
+ },
+ {
+  "video_id": "0FFrviOYILA",
+  "kind": "short",
+  "title": "STRIKE! 🎳 8 Countries Bowling Knockout #shorts",
+  "published": "2026-12-17T08:00:00Z",
+  "style": "2d",
+  "world": "factory",
+  "character": "flags",
+  "winner": "RUSSIA",
+  "eliminated": [
+   [
+    "BURKINA FASO",
+    "#2"
+   ],
+   [
+    "THAILAND",
+    "#3"
+   ],
+   [
+    "BRAZIL",
+    "#4"
+   ],
+   [
+    "USA",
+    "#5"
+   ],
+   [
+    "TURKEY",
+    "#6"
+   ],
+   [
+    "FRANCE",
+    "#7"
+   ],
+   [
+    "PHILIPPINES",
+    "#8"
+   ]
+  ],
+  "runners": [
+   "FRANCE",
+   "BURKINA FASO",
+   "THAILAND",
+   "PHILIPPINES",
+   "TURKEY",
+   "BRAZIL",
+   "USA",
+   "RUSSIA"
+  ],
+  "format": "factory",
+  "cup": {
+   "season": 2,
+   "round": 10,
+   "final": false,
+   "mode": "olympics",
+   "sport": "bowling"
+  },
+  "playlist": true
+ },
+ {
+  "video_id": "GF39lITG1dQ",
+  "kind": "short",
+  "title": "⛷️ Country Ski Jump: Who Flies the Furthest? #shorts",
+  "published": "2026-12-17T13:00:00Z",
+  "style": "2d",
+  "world": "jungle",
+  "character": "flags",
+  "winner": "DENMARK",
+  "eliminated": [
+   [
+    "BANGLADESH",
+    "#2"
+   ],
+   [
+    "SPAIN",
+    "#3"
+   ],
+   [
+    "BRAZIL",
+    "#4"
+   ],
+   [
+    "UK",
+    "#5"
+   ],
+   [
+    "AUSTRALIA",
+    "#6"
+   ],
+   [
+    "PHILIPPINES",
+    "#7"
+   ]
+  ],
+  "runners": [
+   "PHILIPPINES",
+   "AUSTRALIA",
+   "UK",
+   "DENMARK",
+   "BANGLADESH",
+   "SPAIN",
+   "BRAZIL"
+  ],
+  "format": "factory",
+  "cup": {
+   "season": 2,
+   "round": 11,
+   "final": false,
+   "mode": "olympics",
+   "sport": "skijump"
+  },
+  "playlist": true
+ },
+ {
+  "video_id": "NzxnEyH3arQ",
+  "kind": "short",
+  "title": "🏁 Country Marble Run — Olympics Event 12 #shorts",
+  "published": "2026-12-17T18:00:00Z",
+  "style": "2d",
+  "world": "sea",
+  "character": "flags",
+  "winner": "BRAZIL",
+  "eliminated": [
+   [
+    "FINLAND",
+    "LEVEL 1"
+   ],
+   [
+    "SAUDI ARABIA",
+    "LEVEL 1"
+   ],
+   [
+    "INDONESIA",
+    "LEVEL 1"
+   ],
+   [
+    "TURKEY",
+    "LEVEL 1"
+   ],
+   [
+    "RUSSIA",
+    "LEVEL 1"
+   ],
+   [
+    "BANGLADESH",
+    "LEVEL 1"
+   ],
+   [
+    "AUSTRALIA",
+    "LEVEL 1"
+   ],
+   [
+    "MOROCCO",
+    "LEVEL 1"
+   ],
+   [
+    "DENMARK",
+    "LEVEL 1"
+   ],
+   [
+    "ALBANIA",
+    "LEVEL 1"
+   ],
+   [
+    "JAPAN",
+    "LEVEL 1"
+   ],
+   [
+    "GERMANY",
+    "LEVEL 1"
+   ],
+   [
+    "MALAYSIA",
+    "LEVEL 1"
+   ],
+   [
+    "PHILIPPINES",
+    "LEVEL 1"
+   ],
+   [
+    "SEYCHELLES",
+    "LEVEL 1"
+   ],
+   [
+    "UK",
+    "LEVEL 1"
+   ],
+   [
+    "NETHERLANDS",
+    "LEVEL 2"
+   ],
+   [
+    "BURKINA FASO",
+    "LEVEL 2"
+   ],
+   [
+    "VIETNAM",
+    "LEVEL 2"
+   ],
+   [
+    "KENYA",
+    "LEVEL 2"
+   ],
+   [
+    "IRAN",
+    "LEVEL 2"
+   ],
+   [
+    "ITALY",
+    "LEVEL 2"
+   ],
+   [
+    "FRANCE",
+    "LEVEL 2"
+   ],
+   [
+    "USA",
+    "LEVEL 2"
+   ],
+   [
+    "PERU",
+    "LEVEL 3"
+   ],
+   [
+    "SPAIN",
+    "LEVEL 3"
+   ],
+   [
+    "COLOMBIA",
+    "LEVEL 3"
+   ],
+   [
+    "THAILAND",
+    "LEVEL 3"
+   ],
+   [
+    "PAKISTAN",
+    "LEVEL 4"
+   ],
+   [
+    "SOUTH KOREA",
+    "LEVEL 4"
+   ],
+   [
+    "INDIA",
+    "LEVEL 5"
+   ]
+  ],
+  "runners": [
+   "SEYCHELLES",
+   "IRAN",
+   "FINLAND",
+   "MOROCCO",
+   "TURKEY",
+   "PHILIPPINES",
+   "UK",
+   "NETHERLANDS",
+   "RUSSIA",
+   "JAPAN",
+   "ALBANIA",
+   "AUSTRALIA",
+   "COLOMBIA",
+   "USA",
+   "PERU",
+   "INDONESIA",
+   "PAKISTAN",
+   "SOUTH KOREA",
+   "INDIA",
+   "SPAIN",
+   "DENMARK",
+   "BURKINA FASO",
+   "BRAZIL",
+   "ITALY",
+   "GERMANY",
+   "VIETNAM",
+   "SAUDI ARABIA",
+   "BANGLADESH",
+   "KENYA",
+   "MALAYSIA",
+   "FRANCE",
+   "THAILAND"
+  ],
+  "format": "factory",
+  "cup": {
+   "season": 2,
+   "round": 12,
+   "final": false,
+   "mode": "olympics",
+   "sport": "marble"
+  },
+  "playlist": true
  }
 ]
