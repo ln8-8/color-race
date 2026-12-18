@@ -1,6 +1,6 @@
-# Channel report — 2026-12-17
+# Channel report — 2026-12-18
 
-**81 Shorts + 44 long videos tracked · 82,222 total views**
+**81 Shorts + 44 long videos tracked · 82,550 total views**
 
 ## Character
 
@@ -9,7 +9,7 @@
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 62 | 992 | 2,579 |
+| flags | 62 | 996 | 2,579 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -18,16 +18,16 @@
 | option | videos | avg views | best |
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
-| ice | 5 | 1,164 | 1,590 |
-| sea | 14 | 1,079 | 2,579 |
+| ice | 5 | 1,165 | 1,590 |
+| sea | 14 | 1,094 | 2,579 |
 | candy | 10 | 1,078 | 1,223 |
 | stadium | 2 | 1,076 | 1,244 |
 | snow | 2 | 1,048 | 1,217 |
-| factory | 12 | 938 | 1,490 |
+| factory | 12 | 939 | 1,490 |
 | neon | 7 | 879 | 1,124 |
 | desert | 2 | 869 | 1,059 |
 | space | 6 | 852 | 1,168 |
-| jungle | 6 | 822 | 1,103 |
+| jungle | 6 | 828 | 1,103 |
 | volcano | 3 | 782 | 1,290 |
 | city | 2 | 618 | 1,212 |
 
@@ -35,7 +35,7 @@
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 61 | 1,012 | 2,579 |
+| 2d | 61 | 1,016 | 2,579 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,096 |
 
