@@ -8156,7 +8156,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1223,
+   "views": 1225,
    "likes": 5,
    "comments": 0
   }
@@ -8332,7 +8332,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 1090,
+   "views": 1091,
    "likes": 7,
    "comments": 0
   }
@@ -20624,7 +20624,7 @@
   ],
   "format": "factory",
   "stats": {
-   "views": 2579,
+   "views": 2581,
    "likes": 14,
    "comments": 0
   }
@@ -22808,7 +22808,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1169,
+   "views": 1171,
    "likes": 7,
    "comments": 0
   }
@@ -32818,7 +32818,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 217,
+   "views": 218,
    "likes": 1,
    "comments": 0
   }
@@ -38096,7 +38096,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1085,
+   "views": 1086,
    "likes": 8,
    "comments": 0
   }
@@ -38278,7 +38278,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1168,
+   "views": 1170,
    "likes": 5,
    "comments": 0
   }
@@ -40644,7 +40644,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1089,
+   "views": 1090,
    "likes": 5,
    "comments": 0
   }
@@ -42009,7 +42009,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 202,
+   "views": 203,
    "likes": 2,
    "comments": 0
   }
@@ -44443,7 +44443,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 98,
+   "views": 104,
    "likes": 0,
    "comments": 0
   }
@@ -45927,7 +45927,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 70,
+   "views": 72,
    "likes": 1,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 70,
+   "views": 75,
    "likes": 0,
    "comments": 0
   }
@@ -46987,7 +46987,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1022,
+   "views": 1023,
    "likes": 6,
    "comments": 0
   }
@@ -48276,7 +48276,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 269,
+   "views": 277,
    "likes": 1,
    "comments": 0
   }
@@ -48327,7 +48327,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 90,
+   "views": 92,
    "likes": 0,
    "comments": 0
   }
@@ -48511,7 +48511,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 934,
+   "views": 1054,
    "likes": 5,
    "comments": 0
   }
@@ -48879,7 +48879,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 783,
+   "views": 787,
    "likes": 1,
    "comments": 0
   }
@@ -48930,7 +48930,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 61,
+   "views": 71,
    "likes": 0,
    "comments": 1
   }
@@ -49931,7 +49931,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 10,
+   "views": 17,
    "likes": 0,
    "comments": 0
   }
@@ -49995,7 +49995,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 739,
+   "views": 765,
    "likes": 4,
    "comments": 0
   }
@@ -50054,7 +50054,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 996,
+   "views": 1007,
    "likes": 4,
    "comments": 0
   }
@@ -50238,7 +50238,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 921,
+   "views": 954,
    "likes": 3,
    "comments": 0
   }
@@ -50247,7 +50247,7 @@
   "video_id": "WvjRPC1psDM",
   "kind": "long",
   "title": "197 Countries vs the Zapper… Who Wins? 🏆",
-  "published": "2026-12-18T15:00:00Z",
+  "published": "2026-12-18T07:08:08Z",
   "format": "factory",
   "style": "marble-long",
   "world": "neon",
@@ -51237,13 +51237,18 @@
    "TONGA",
    "TIMOR-LESTE"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "tqrtOPTVFJM",
   "kind": "long",
   "title": "32 Countries Compete in 7 Sports! 🏅 Country Olympics Full Games",
-  "published": "2026-12-18T19:00:00Z",
+  "published": "2026-12-18T07:08:16Z",
   "format": "factory",
   "style": "games-long",
   "world": "olympics",
@@ -51283,13 +51288,18 @@
    "USA",
    "VIETNAM"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "t2c5gUgMEhA",
   "kind": "short",
   "title": "🏀 Half-Court Shot for Gold? Country Basketball Shootout #shorts",
-  "published": "2026-12-18T08:00:00Z",
+  "published": "2026-12-18T08:00:35Z",
   "style": "2d",
   "world": "candy",
   "character": "flags",
@@ -51382,13 +51392,18 @@
    "mode": "olympics",
    "sport": "basketball"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 653,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "uBSA3MAVlQE",
   "kind": "short",
   "title": "⚽ Score or Go Home! Country Football — Olympics Event 14 #shorts",
-  "published": "2026-12-18T13:00:00Z",
+  "published": "2026-12-18T13:00:16Z",
   "style": "2d",
   "world": "jungle",
   "character": "flags",
@@ -51561,13 +51576,18 @@
    "mode": "olympics",
    "sport": "football"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 14,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "7oKnh_szx20",
   "kind": "short",
   "title": "32 Countries Penalty Shootout — Miss and You're OUT! ⚽ #shorts",
-  "published": "2026-12-18T18:00:00Z",
+  "published": "2026-12-18T07:08:28Z",
   "style": "2d",
   "world": "ice",
   "character": "flags",
@@ -51740,6 +51760,11 @@
    "mode": "olympics",
    "sport": "penalties"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
