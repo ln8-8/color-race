@@ -1,6 +1,6 @@
-# Channel report — 2026-12-18
+# Channel report — 2026-12-19
 
-**84 Shorts + 46 long videos tracked · 83,465 total views**
+**84 Shorts + 46 long videos tracked · 85,687 total views**
 
 ## Character
 
@@ -9,7 +9,7 @@
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 65 | 963 | 2,581 |
+| flags | 65 | 995 | 2,583 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -18,24 +18,24 @@
 | option | videos | avg views | best |
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
-| sea | 14 | 1,096 | 2,581 |
+| ice | 6 | 1,155 | 1,590 |
+| sea | 14 | 1,099 | 2,583 |
 | stadium | 2 | 1,076 | 1,244 |
+| candy | 11 | 1,056 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
-| candy | 11 | 1,040 | 1,225 |
-| ice | 6 | 991 | 1,590 |
-| factory | 12 | 941 | 1,490 |
-| neon | 7 | 879 | 1,124 |
+| factory | 12 | 942 | 1,490 |
+| neon | 7 | 880 | 1,124 |
 | desert | 2 | 869 | 1,059 |
-| space | 6 | 852 | 1,170 |
+| space | 6 | 854 | 1,170 |
+| jungle | 7 | 832 | 1,103 |
 | volcano | 3 | 782 | 1,290 |
-| jungle | 7 | 713 | 1,103 |
 | city | 2 | 618 | 1,212 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 64 | 982 | 2,581 |
+| 2d | 64 | 1,014 | 2,583 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,096 |
 
@@ -50,7 +50,7 @@
 
 | views | likes | avg % viewed | video |
 |---|---|---|---|
-| 2,581 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
+| 2,583 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
 | 1,590 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
 | 1,490 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,316 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
