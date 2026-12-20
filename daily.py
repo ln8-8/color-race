@@ -25,6 +25,7 @@ import cup
 import factory2d
 import datarace
 import entrants
+import thumbs
 import games_long
 import newyear
 import marble2d
@@ -136,6 +137,27 @@ Want YOUR name on a ball? Comment your country under any video 👇 and race in 
 
 #countryballs #marblerace #countries #yourrace #shorts"""
 YOUR_TAGS = ["your names", "viewers race", "countryballs", "marble race", "countries", "comment your country", "shorts"]
+
+
+def long_thumb(fmt, meta, seed, video_path):
+    """A clickable, different-every-time thumbnail for a long video (falls back to the renderer's own one)."""
+    try:
+        code_of = {c[2]: c[0] for c in factory2d.COUNTRIES}
+        codes = [code_of[n] for n in meta.get("countries", []) if n in code_of]
+        rng = random.Random(seed)
+        video_path = video_path or os.path.join("out", f"long_{seed}.mp4")
+        if fmt != "newyear":
+            popular = [c for c in codes if c in factory2d.POPULAR]
+            rng.shuffle(popular)
+            codes = popular + [c for c in codes if c not in popular]
+        kind = {"games": "games", "factory": "classic", "data": "data", "newyear": "newyear"}[fmt]
+        if kind == "data":
+            top = meta.get("top_codes") or []
+            return thumbs.make("data", video_path[:-4] + "_thumb.jpg", seed, top, mystery=top[1:3])
+        return thumbs.make(kind, video_path[:-4] + "_thumb.jpg", seed, codes or sorted(factory2d.POPULAR))
+    except Exception as e:  # noqa: BLE001
+        print("thumbnail designer failed, using the default:", str(e)[:150])
+        return meta.get("thumbnail")
 
 
 def factory2d_code(name):
@@ -450,6 +472,7 @@ def main():
                 desc = NY_DESCRIPTION.format(chapters=meta["chapters"])
                 entry = {"kind": "long", "title": title, "description": desc, "publish_at": at_time(today, lt, now) or "now",
                          **meta}
+                meta["thumbnail"] = long_thumb("newyear", meta, lseed, path)
                 jobs.append((0 + j * 0.1, entry, (path, title, desc, NY_TAGS, at_time(today, lt, now), meta.get("thumbnail")),
                              "long", {"format": "factory", "style": "newyear-long", "world": "newyear", "winner": meta["winner"]}))
                 continue
@@ -501,6 +524,8 @@ def main():
                 tags = LONG_FACTORY_TAGS + [meta["place"].lower()]
                 extra = {"format": "factory", "style": "marble-long" if long_engine is marble2d else "factory-long", "world": place, "winner": meta["winner"],
                          "eliminated": meta["eliminated"], "runners": meta["runners"]}
+            if fmt_j in ("games", "factory", "data"):
+                meta["thumbnail"] = long_thumb(fmt_j, meta, lseed, path)
             entry = {"kind": "long", "title": title, "description": desc, "publish_at": at_time(today, lt, now) or "now", **meta}
             jobs.append((0 + j * 0.1, entry, (path, title, desc, tags, at_time(today, lt, now), meta.get("thumbnail")), "long", extra))
         except Exception as e:
