@@ -33,6 +33,13 @@ Films/country-cup/ is a finished example of the whole flow (index.html, mix.py, 
 - Deliver in films/<name>/: `<name>.mp4`, `poster.jpg`, `subtitles_en.srt`, `TREATMENT.md`, `CREDITS`, `build.sh`,
   the source, and `.gitignore` with `out/` and `voices/*.wav`. Keep the mp4 under 40 MB.
 
+## 2b. Hook and title (youtube-agent-skill tools, tools/ytskill/)
+- Write five on-screen/spoken hooks for the first second, score them with
+  `python3 tools/ytskill/hookscore.py hooks.txt`, use the best (aim for 55+, "WORKABLE"): say "your country", a real
+  number, stakes. Never invent a statistic.
+- Write ten titles, lint them with `python3 tools/ytskill/title.py titles.txt`, use the best (90+): under ~40
+  characters, a country name or a number, no "#shorts", at most two ALL-CAPS words.
+
 ## 3. Post
 - Write `films/<name>/youtube.json` like films/country-cup/youtube.json: a punchy title with the countries and
   `#shorts`, a short description that asks for comments, tags, `publish_at` from BRIEF.json (if that time is less than

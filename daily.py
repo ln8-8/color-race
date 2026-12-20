@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import sys
 import traceback
 
@@ -81,14 +82,7 @@ Today's champion: watch till the end!
 New race every day — subscribe and see if your country survives tomorrow.
 
 #shorts #countryballs #countries #marblerace #flags #whowillwin"""
-LONG_FACTORY_TITLES = [
-    "Every Country in the World vs the {pit} 🌍 Who Survives?",
-    "197 Countries Marble Race in the {place} — Find Yours! {e}",
-    "ALL {n} COUNTRIES in the {place} — Only ONE Survives! 🌍{e}",
-    "{n} Countries vs the {pit}… Who Wins? 🏆",
-    "Every Country in the World Races Through the {place} — Only 1 Champion! 🌍",
-    "{n} Country Balls Elimination: {place} Edition — Find Your Country! 🏁",
-]
+LONG_FACTORY_TITLES = ["197 Countries Race to 1 Winner 🌍", "Your Country vs 196 Others 🌍", "197 Countries vs the {pit} 🌍"]
 LONG_FACTORY_DESCRIPTION = """ALL {n} countries of the world race through the {place}. Every level the slowest third falls into the {pit}.
 Find your country and comment how far it got! 👇
 
@@ -100,12 +94,8 @@ New place every day — subscribe and see if your country becomes champion!
 #countries #countryballs #marblerace #flags #elimination #whowillwin"""
 # ---- DATA RACES (real World Bank data): long videos in the rotation, a Short every 2nd day
 DATA_ORDER = ["population", "gdp", "military", "gdp_pc", "urban", "life", "internet"]
-DATA_LONG_TITLES = ["{t} {y0}–{y1} 📊 Where Is Your Country?",
-                    "Countries by {s}, {y0} to {y1} — Who's #1? 📊",
-                    "{s} Ranking of the World, {y0}–{y1} 🌍📊 Find Your Country"]
-DATA_SHORT_TITLES = ["{t}, {y0}–{y1} 📊 Find Your Country! #shorts",
-                     "Who's #1 in {s}? {y0}–{y1} 🌍 #shorts",
-                     "{s}: Watch the World Change Since {y0} 📊 #shorts"]
+DATA_LONG_TITLES = ["{s} by Country, {y0}-{y1} 📊", "Who Leads {s}? {y0} to {y1} 📊", "{s} Ranking {y0}-{y1} 🌍"]
+DATA_SHORT_TITLES = ["{w} Is #1 in {s} ({y1}) 📊", "{s}: #1 Since {y0}? 📊", "Who Is #1 in {s}? ({y1}) 📊"]
 DATA_DESCRIPTION = """📊 {t}, {y0}–{y1}: watch the countries race up and down the ranking, year by year.
 Data: World Bank Open Data (CC BY 4.0); a missing year keeps the country's last known value.
 
@@ -123,10 +113,7 @@ DATA_TAGS = ["countries ranking", "data visualization", "bar chart race", "world
 
 
 # ---- YOUR RACE: viewers who comment their country race with their name on the ball (last Short of the day)
-YOUR_TITLES = ["I Put YOUR Names in the Race 😳 Did You Win? #shorts",
-               "{n} Viewers Raced Their Countries — Who Won? 🏆 #shorts",
-               "YOUR Race: Your Names, Your Countries, ONE Winner 🌍 #shorts",
-               "You Commented, You Raced! Is Your Name the Winner? 😱 #shorts"]
+YOUR_TITLES = ["I Put YOUR Names in the Race 🏁", "{n} Viewers Raced. Who Won? 🏁", "Your Name, Your Country, 1 Winner 🏁"]
 YOUR_DESCRIPTION = """🏁 YOUR RACE — every ball carries the name of a viewer who commented their country!
 Winner: {winner} 🏆
 
@@ -137,6 +124,26 @@ Want YOUR name on a ball? Comment your country under any video 👇 and race in 
 
 #countryballs #marblerace #countries #yourrace #shorts"""
 YOUR_TAGS = ["your names", "viewers race", "countryballs", "marble race", "countries", "comment your country", "shorts"]
+
+
+def valid_chapters(text):
+    """YouTube's chapter rules (yt-chapters): first at 0:00, at least 3, each at least 10 s. Too-close entries are
+    merged into the one before; if fewer than 3 are left, no chapters are written (YouTube would ignore them)."""
+    rows = []
+    for line in (text or "").splitlines():
+        m = re.match(r"^(\d+):(\d{2}) (.+)$", line.strip())
+        if m:
+            rows.append((int(m.group(1)) * 60 + int(m.group(2)), m.group(3)))
+    if not rows:
+        return ""
+    rows[0] = (0, rows[0][1])
+    keep = [rows[0]]
+    for t, name in rows[1:]:
+        if t - keep[-1][0] >= 10:
+            keep.append((t, name))
+    if len(keep) < 3:
+        return ""
+    return "\n".join(f"{t // 60}:{t % 60:02d} {n}" for t, n in keep)
 
 
 def long_thumb(fmt, meta, seed, video_path):
@@ -169,16 +176,15 @@ NY_SHORTS = {(12, 26): "first", (12, 27): "Europe", (12, 28): "Asia", (12, 29): 
              (12, 31): "all"}
 NY_LONG_DAY = (12, 30)
 NY_TITLES = {
-    "first": ["Which Country Enters 2027 FIRST? 🎆 #shorts", "The First Countries to Celebrate 2027 🎆 #shorts"],
-    "Europe": ["Europe Enters 2027 — Who Celebrates First? 🎆 #shorts", "New Year 2027 Across Europe 🎆 #shorts"],
-    "Asia": ["Asia Enters 2027 — Who's First? 🎆 #shorts", "New Year 2027 in Asia & Oceania 🎆 #shorts"],
-    "Americas": ["The Americas Enter 2027 — Who's Last? 🎆 #shorts", "New Year 2027 in the Americas 🎆 #shorts"],
-    "Africa": ["Africa Enters 2027 — Who Celebrates First? 🎆 #shorts", "New Year 2027 Across Africa 🎆 #shorts"],
-    "all": ["197 Countries Enter 2027 — Find Yours! 🎆 #shorts", "Every Country's Midnight: New Year 2027 🎆 #shorts"],
-    "last": ["Which Country Enters 2027 LAST? 🎆 #shorts"],
+    "first": ["Which Country Hits 2027 First? 🎆", "The First 34 Countries in 2027 🎆"],
+    "Europe": ["Europe's 50 Countries Enter 2027 🎆", "Who in Europe Hits 2027 First? 🎆"],
+    "Asia": ["Asia's First Country in 2027 🎆", "58 Countries in Asia Enter 2027 🎆"],
+    "Americas": ["The Americas Enter 2027 🎆", "Who in the Americas Hits 2027 Last? 🎆"],
+    "Africa": ["Africa's 54 Countries Enter 2027 🎆", "Who in Africa Hits 2027 First? 🎆"],
+    "all": ["197 Countries Enter 2027 🎆", "Your Country's Midnight in 2027 🎆"],
+    "last": ["Which Country Hits 2027 Last? 🎆"],
 }
-NY_LONG_TITLES = ["New Year 2027 Around the World 🎆 Every Country's Midnight, First to Last",
-                  "Which Country Enters 2027 First? 🎆 All 197 Countries by Time Zone"]
+NY_LONG_TITLES = ["2027 Midnight in Every Country 🎆", "Which Country Hits 2027 First? 🎆"]
 NY_DESCRIPTION = """🎆 Midnight sweeps around the planet — which country celebrates the New Year first, and which last?
 Every time zone gets its 00:00, and the countries collect in the "Already in 2027" club.
 Times are for each country's capital city on 31 December (summer time included), so countries with several
@@ -191,13 +197,7 @@ Where do YOU celebrate? Comment your country 👇  Happy New Year! 🥂
 #newyear #newyear2027 #happynewyear #countries #timezones #countryballs"""
 NY_TAGS = ["new year 2027", "happy new year", "new year around the world", "time zones", "countries", "countryballs",
            "which country celebrates new year first", "fireworks"]
-GAMES_TITLES = [
-    "COUNTRY OLYMPIC GAMES 🏅 {n} Countries, {k} Sports — Who Wins the Most Gold?",
-    "{n} Countries Compete in {k} Sports! 🏅 Country Olympics Full Games",
-    "The Country Olympics: Football, Sumo, Bowling, Ski Jump & More 🏅 Who Wins?",
-    "Which Country Wins the Olympics? 🏅 {k} Sports, Only ONE Champion",
-    "Country Balls Olympic Games 🏅 Penalties, Basketball, Ski Jump… Find Your Country!",
-]
+GAMES_TITLES = ["Country Olympics: 7 Sports, 1 Champion", "32 Countries, 7 Sports: Who Wins Gold?", "Country Olympics: {n} Countries, 7 Sports"]
 GAMES_DESCRIPTION = """🏅 The COUNTRY OLYMPIC GAMES: {n} countries compete in {k} sports — penalty shootout, sumo, bowling, ski jump,
 marble run, basketball and football. Gold, silver and bronze in every event, and one Olympic Champion at the end.
 Find your country and comment how many medals it won! 👇
@@ -469,7 +469,7 @@ def main():
                 print("-- long video: New Year around the world", flush=True)
                 path, meta = newyear.render_video(lseed, out_dir, layout="landscape", variant="all", name=f"newyear_long_{lseed}")
                 title = fresh_title(NY_LONG_TITLES, {}, random.Random(lseed))
-                desc = NY_DESCRIPTION.format(chapters=meta["chapters"])
+                desc = NY_DESCRIPTION.format(chapters=valid_chapters(meta["chapters"]))
                 entry = {"kind": "long", "title": title, "description": desc, "publish_at": at_time(today, lt, now) or "now",
                          **meta}
                 meta["thumbnail"] = long_thumb("newyear", meta, lseed, path)
@@ -487,7 +487,7 @@ def main():
                 fmt = dict(t=datarace.INDICATORS[key]["title"].title(), s=datarace.INDICATORS[key]["short"],
                            y0=meta["y0"], y1=meta["y1"], w=meta["winner"])
                 title = fresh_title(DATA_LONG_TITLES, fmt, random.Random(lseed))
-                desc = DATA_DESCRIPTION.format(chapters=meta["chapters"],
+                desc = DATA_DESCRIPTION.format(chapters=valid_chapters(meta["chapters"]),
                                                top="\n".join(f"{k + 1}. {c}" for k, c in enumerate(meta["top"])), **fmt)
                 tags = DATA_TAGS + [fmt["s"].lower()]
                 extra = {"format": "factory", "style": "data-long", "world": "data", "winner": meta["winner"],
@@ -501,7 +501,7 @@ def main():
                 title = fresh_title(GAMES_TITLES, fmt, random.Random(lseed))
                 table = "\n".join(f"{k + 1}. {cup_mod.flag(c)} {cup_mod.nice(c)} — 🥇{m[0]} 🥈{m[1]} 🥉{m[2]}"
                                    for k, (c, m) in enumerate(meta["medals"].items()))
-                desc = GAMES_DESCRIPTION.format(chapters=meta["chapters"], table=table, **fmt)
+                desc = GAMES_DESCRIPTION.format(chapters=valid_chapters(meta["chapters"]), table=table, **fmt)
                 tags = GAMES_TAGS
                 extra = {"format": "factory", "style": "games-long", "world": "olympics", "winner": meta["winner"],
                          "eliminated": [], "runners": meta["runners"]}
@@ -520,7 +520,7 @@ def main():
                 n_c = len(meta["countries"])
                 fmt = dict(n=n_c, place=meta["place"], pit=meta["pit"].title(), e=PLACE_EMOJI.get(place, "🌍"))
                 title = fresh_title(LONG_FACTORY_TITLES, fmt, random.Random(lseed))
-                desc = LONG_FACTORY_DESCRIPTION.format(chapters=meta["chapters"], **fmt)
+                desc = LONG_FACTORY_DESCRIPTION.format(chapters=valid_chapters(meta["chapters"]), **fmt)
                 tags = LONG_FACTORY_TAGS + [meta["place"].lower()]
                 extra = {"format": "factory", "style": "marble-long" if long_engine is marble2d else "factory-long", "world": place, "winner": meta["winner"],
                          "eliminated": meta["eliminated"], "runners": meta["runners"]}

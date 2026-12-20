@@ -602,10 +602,10 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 if li == 0 and phase == "run" and now < 2.6 and not F.CUP.get("final") and not long_form:  # the hook
                     pop = min(1, now / 0.15)
                     wob = 1 + 0.04 * math.sin(now * 14)
-                    F.text_c(d, (W / 2, cy - 90), f"ONLY 1 OF {n}", 120 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
-                    F.text_c(d, (W / 2, cy + 30), "SURVIVES!", 130 * pop * wob, (255, 255, 255), stroke=12, max_w=W - 60)
+                    F.text_c(d, (W / 2, cy - 90), "YOUR COUNTRY COULD", 96 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
+                    F.text_c(d, (W / 2, cy + 30), "LOSE IN 5 SECONDS", 100 * pop * wob, (255, 255, 255), stroke=12, max_w=W - 60)
                     if now > 0.6:
-                        F.text_c(d, (W / 2, cy + 150), "FIND YOUR COUNTRY", 64, (255, 220, 50), stroke=8)
+                        F.text_c(d, (W / 2, cy + 150), "WHICH ONE SURVIVES?", 64, (255, 220, 50), stroke=8, max_w=W - 60)
                 if phase == "card":
                     pop = min(1, now / 0.15)
                     d.rounded_rectangle([60, cy - 95, W - 60, cy + 95], 36, fill=(15, 15, 22), outline=(255, 220, 50), width=7)
