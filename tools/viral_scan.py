@@ -9,7 +9,8 @@ import os
 import subprocess
 import sys
 
-from upload import youtube
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repo root (upload.py)
+from upload import youtube  # noqa: E402
 
 QUERIES = ["country marble race", "countryballs race", "country elimination race", "countries marble run",
            "which country wins race", "country balls olympics"]
