@@ -1,0 +1,66 @@
+[
+ {
+  "id": "l1",
+  "text": "Four countries... One cup!",
+  "voice": "am_puck",
+  "speed": 0.95,
+  "lang": "en-us"
+ },
+ {
+  "id": "l2",
+  "text": "Welcome to the Country Cup!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ },
+ {
+  "id": "l3",
+  "text": "Semi final one: jump rope!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ },
+ {
+  "id": "l4",
+  "text": "Brazil goes through!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ },
+ {
+  "id": "l5",
+  "text": "Semi final two: tug of war!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us",
+  "asr": "Semifinal 2 Tug of War"
+ },
+ {
+  "id": "l6",
+  "text": "Indonesia pulls through!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ },
+ {
+  "id": "l7",
+  "text": "The final: penalties!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ },
+ {
+  "id": "l8",
+  "text": "Indonesia wins the cup!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ },
+ {
+  "id": "l9",
+  "text": "Which country should play next? Comment below!",
+  "voice": "am_puck",
+  "speed": 1.05,
+  "lang": "en-us"
+ }
+]

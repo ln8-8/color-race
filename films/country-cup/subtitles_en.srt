@@ -1,0 +1,35 @@
+1
+00:00:00,234 --> 00:00:02,254
+Four countries... One cup!
+
+2
+00:00:03,984 --> 00:00:05,742
+Welcome to the Country Cup!
+
+3
+00:00:05,742 --> 00:00:07,995
+Semi-final one: jump rope!
+
+4
+00:00:14,531 --> 00:00:15,234
+Brazil goes through!
+
+5
+00:00:15,234 --> 00:00:17,528
+Semi-final two: tug of war!
+
+6
+00:00:23,906 --> 00:00:25,773
+Indonesia pulls through!
+
+7
+00:00:26,367 --> 00:00:28,167
+The final: penalties!
+
+8
+00:00:38,203 --> 00:00:40,093
+Indonesia wins the cup!
+
+9
+00:00:40,312 --> 00:00:43,111
+Which country should play next? Comment below!
