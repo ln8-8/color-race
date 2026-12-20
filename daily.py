@@ -23,6 +23,7 @@ import brain
 import render
 import cup
 import factory2d
+import datarace
 import entrants
 import games_long
 import newyear
@@ -96,6 +97,30 @@ Chapters:
 New place every day — subscribe and see if your country becomes champion!
 
 #countries #countryballs #marblerace #flags #elimination #whowillwin"""
+# ---- DATA RACES (real World Bank data): long videos in the rotation, a Short every 2nd day
+DATA_ORDER = ["population", "gdp", "military", "gdp_pc", "urban", "life", "internet"]
+DATA_LONG_TITLES = ["{t} {y0}–{y1} 📊 Where Is Your Country?",
+                    "Countries by {s}, {y0} to {y1} — Who's #1? 📊",
+                    "{s} Ranking of the World, {y0}–{y1} 🌍📊 Find Your Country"]
+DATA_SHORT_TITLES = ["{t}, {y0}–{y1} 📊 Find Your Country! #shorts",
+                     "Who's #1 in {s}? {y0}–{y1} 🌍 #shorts",
+                     "{s}: Watch the World Change Since {y0} 📊 #shorts"]
+DATA_DESCRIPTION = """📊 {t}, {y0}–{y1}: watch the countries race up and down the ranking, year by year.
+Data: World Bank Open Data (CC BY 4.0); a missing year keeps the country's last known value.
+
+#1 in {y1}: {w}
+Top 10 in {y1}:
+{top}
+
+{chapters}
+
+Where is YOUR country? Comment its rank 👇
+
+#countries #data #ranking #statistics #worldbank"""
+DATA_TAGS = ["countries ranking", "data visualization", "bar chart race", "world bank", "countries comparison",
+             "statistics", "flags"]
+
+
 # ---- YOUR RACE: viewers who comment their country race with their name on the ball (last Short of the day)
 YOUR_TITLES = ["I Put YOUR Names in the Race 😳 Did You Win? #shorts",
                "{n} Viewers Raced Their Countries — Who Won? 🏆 #shorts",
@@ -319,6 +344,20 @@ def main():
                              {"style": "yourrace", "world": place, "winner": meta["winner"], "format": "factory",
                               "eliminated": meta["eliminated"], "runners": meta["runners"]}))
                 continue
+            if i == 0 and day % 2 == 1 and os.environ.get("DATA_SHORTS", "1") != "0":   # data race Short every 2nd day
+                key = DATA_ORDER[(day // 2) % len(DATA_ORDER)]
+                print(f"-- short {i + 1}/{len(times)}: data race ({key})", flush=True)
+                path, meta = datarace.render_video(seed, out_dir, layout="portrait", indicator=key, name=f"data_short_{seed}")
+                fmt = dict(t=datarace.INDICATORS[key]["title"].title(), s=datarace.INDICATORS[key]["short"],
+                           y0=meta["y0"], y1=meta["y1"], w=meta["winner"])
+                title = fresh_title(DATA_SHORT_TITLES, fmt, random.Random(seed))
+                desc = DATA_DESCRIPTION.format(chapters=meta["chapters"],
+                                               top="\n".join(f"{k + 1}. {c}" for k, c in enumerate(meta["top"])), **fmt)
+                entry = {"kind": "short", "title": title, "description": desc,
+                         "publish_at": at_time(today, hhmm, now) or "now", **meta}
+                jobs.append((1 + i, entry, (path, title, desc, DATA_TAGS + ["shorts"], at_time(today, hhmm, now), None),
+                             "short", {"style": "data", "world": "data", "winner": meta["winner"], "format": "factory"}))
+                continue
             ny = NY_SHORTS.get((today.month, today.day))
             if ny and i == min(1, len(times) - 1):            # New Year special replaces this Short
                 print(f"-- short {i + 1}/{len(times)}: New Year special ({ny})", flush=True)
@@ -415,10 +454,22 @@ def main():
                              "long", {"format": "factory", "style": "newyear-long", "world": "newyear", "winner": meta["winner"]}))
                 continue
             fmt_j = long_format
-            if long_format == "mixed":          # one Olympic Games + one classic all-countries marble run every day,
-                fmt_j = ["games", "factory"][(day + j) % 2]          # swapping time slots day by day
+            if long_format == "mixed":          # Olympic Games, classic all-countries marble run and data races in turn
+                fmt_j = ["games", "factory", "data"][(day * 2 + j) % 3]
             print(f"-- long video {j + 1}/{len(long_times)}: {fmt_j}", flush=True)
-            if fmt_j == "games":
+            if fmt_j == "data":
+                key = DATA_ORDER[(day * 2 + j) % len(DATA_ORDER)]
+                print(f"   -> data race: {key}", flush=True)
+                path, meta = datarace.render_video(lseed, out_dir, layout="landscape", indicator=key, name=f"data_long_{lseed}")
+                fmt = dict(t=datarace.INDICATORS[key]["title"].title(), s=datarace.INDICATORS[key]["short"],
+                           y0=meta["y0"], y1=meta["y1"], w=meta["winner"])
+                title = fresh_title(DATA_LONG_TITLES, fmt, random.Random(lseed))
+                desc = DATA_DESCRIPTION.format(chapters=meta["chapters"],
+                                               top="\n".join(f"{k + 1}. {c}" for k, c in enumerate(meta["top"])), **fmt)
+                tags = DATA_TAGS + [fmt["s"].lower()]
+                extra = {"format": "factory", "style": "data-long", "world": "data", "winner": meta["winner"],
+                         "eliminated": [], "runners": []}
+            elif fmt_j == "games":
                 import cup as cup_mod
                 print("   -> Country Olympic Games (all sports)", flush=True)
                 path, meta = games_long.render_video(lseed, out_dir, name=f"games_long_{lseed}")
