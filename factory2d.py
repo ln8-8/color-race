@@ -693,6 +693,79 @@ def level_background(base, lv):
 
 
 # ---------------------------------------------------------------- audio
+# ---------------------------------------------------------------- music
+# Every video gets its own synthesized track (no copyright issues): the seed picks a style, tempo, key, chord
+# progression, melody pattern and drum groove.
+STYLES = {
+    "chiptune": dict(bpm=(132, 150), lead="square", bass="square", four=False, swing=0.0, hats=16, gain=0.85),
+    "edm": dict(bpm=(122, 128), lead="saw", bass="saw", four=True, swing=0.0, hats=8, gain=1.0),
+    "lofi": dict(bpm=(84, 96), lead="sine", bass="sine", four=False, swing=0.18, hats=8, gain=0.8),
+    "funk": dict(bpm=(104, 116), lead="square", bass="saw", four=False, swing=0.08, hats=16, gain=0.9),
+    "epic": dict(bpm=(96, 110), lead="saw", bass="sine", four=True, swing=0.0, hats=0, gain=0.95),
+}
+PROGRESSIONS = {"major": [[0, 7, 9, 5], [9, 5, 0, 7], [0, 5, 7, 5], [0, 9, 5, 7]],
+                "minor": [[0, 8, 3, 10], [0, 5, 7, 0], [0, 10, 8, 7], [0, 3, 10, 8]]}
+
+
+def music(out, seconds, rng, add, tone, noise):
+    style = list(STYLES)[int(rng.integers(len(STYLES)))]
+    st = STYLES[style]
+    bpm = float(rng.uniform(*st["bpm"]))
+    beat = 60 / bpm
+    mode = "minor" if rng.random() < 0.5 else "major"
+    prog = PROGRESSIONS[mode][int(rng.integers(4))]
+    root = 55 * 2 ** (int(rng.integers(0, 7)) / 12)              # A1 .. D#2
+    third = 3 if mode == "minor" else 4
+    pattern = [int(x) for x in rng.permutation([0, 1, 2, 3, 2, 1, 3, 0])]   # which chord tone each 8th plays
+    SRf = SR
+
+    def osc(kind, f, d, dec):
+        n = int(d * SRf)
+        tt = np.arange(n) / SRf
+        ph = (f * tt) % 1.0
+        if kind == "square":
+            w = np.where(ph < 0.5, 0.5, -0.5)
+        elif kind == "saw":
+            w = (2 * ph - 1) * 0.5
+        else:
+            w = np.sin(2 * np.pi * ph)
+        env = np.minimum(1, tt / 0.005) * np.exp(-tt * dec)
+        return w * env
+
+    kick = np.sin(2 * np.pi * np.cumsum(np.geomspace(150, 45, int(0.25 * SRf))) / SRf) * np.exp(-np.arange(int(0.25 * SRf)) / SRf * 12)
+    g = st["gain"]
+    t, k = 0.4, 0
+    while t < seconds - 0.4:
+        bar = (k // 4) % 4
+        deg = prog[bar]
+        chord = [root * 2 ** ((deg + i) / 12) for i in (0, third, 7)]
+        if k % 4 == 0:                                            # chord pad + bass note at the start of a bar
+            for f in chord:
+                add(osc("sine", f * 4, beat * 4, 0.9), t, 0.035 * g)
+            add(osc(st["bass"], chord[0] * 2, beat * 1.8, 2.5), t, 0.10 * g)
+        elif k % 4 == 2:
+            add(osc(st["bass"], chord[0] * (3 if style == "funk" else 2), beat * 0.9, 4), t, 0.08 * g)
+        # drums
+        if st["four"] or k % 2 == 0:
+            add(kick, t, 0.5 * g)
+        if k % 2 == 1:
+            add(noise(0.14, 25), t, 0.22 * g)                     # snare / clap on 2 and 4
+        if st["hats"]:
+            for h in range(st["hats"] // 4):
+                off = h * beat * 4 / st["hats"]
+                if h % 2 == 1:
+                    off += st["swing"] * beat
+                add(noise(0.035, 90), t + off, 0.10 * g)
+        # melody: two 8th notes per beat, arpeggiating the chord (an octave up every other bar)
+        for e in range(2):
+            idx = pattern[(k * 2 + e) % len(pattern)]
+            f = (chord + [chord[0] * 2])[idx] * (8 if bar % 2 else 4)
+            if rng.random() < 0.85:
+                add(osc(st["lead"], f, beat * 0.45, 7), t + e * beat / 2 + (st["swing"] * beat if e else 0), 0.06 * g)
+        t += beat
+        k += 1
+
+
 def build_audio(seconds, events, rng):
     N = int(seconds * SR) + SR
     out = np.zeros(N)
@@ -712,18 +785,7 @@ def build_audio(seconds, events, rng):
         n = int(d * SR)
         return rng.uniform(-1, 1, n) * np.exp(-np.arange(n) / SR * dec)
 
-    beat = 60 / 128
-    kick = np.sin(2 * np.pi * np.cumsum(np.geomspace(150, 45, int(0.25 * SR))) / SR) * np.exp(-np.arange(int(0.25 * SR)) / SR * 12)
-    roots = [55, 55, 73.4, 65.4]
-    k, tt = 0, 0.5
-    while tt < seconds - 0.5:
-        add(kick, tt, 0.55)
-        add(noise(0.05, 70) * 0.5, tt + beat / 2, 0.3)
-        if k % 2:
-            add(noise(0.15, 25), tt, 0.25)
-        add(tone(roots[(k // 8) % 4] * 2, beat * 0.9, 4, True), tt, 0.08)
-        tt += beat
-        k += 1
+    music(out, seconds, rng, add, tone, noise)
     q, last_q = {}, -1
     for at, kind, extra in events:
         if kind == "level":
