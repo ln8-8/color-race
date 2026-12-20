@@ -13,6 +13,8 @@ import random
 import sys
 
 import brain
+import cup
+import entrants
 
 
 def main():
@@ -101,6 +103,14 @@ def main():
                     replied.add(cid)
                     continue
                 text = brain.make_reply(sn.get("textDisplay", ""), v, rng)
+                cc = entrants.add_from_comment(state, sn.get("authorChannelId", {}).get("value"),
+                                               sn.get("authorDisplayName", ""), sn.get("textOriginal") or sn.get("textDisplay", ""),
+                                               v["video_id"])
+                if cc:                                   # the viewer is in tomorrow's "YOUR race"
+                    text = rng.choice([f"You're in! 🎉 {cup.flag(cc)} {cup.nice(cc)} races in tomorrow's YOUR RACE Short with your name on it!",
+                                       f"Done ✅ Your {cup.flag(cc)} ball is in the next YOUR RACE — come back and see if you win!",
+                                       f"Added! {cup.flag(cc)} Look for your name on the {cup.nice(cc)} ball in tomorrow's race 👀"])
+                    print(f"entrant: {cc} from {v['video_id']}")
                 replied.add(cid)
                 if not text:
                     continue

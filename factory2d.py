@@ -1332,7 +1332,7 @@ def draw_recap(eliminated, li, base_bg, balls, info, emit, W, H, seconds):
 
 
 def outro_seconds(long_form):
-    if CUP and not long_form:
+    if CUP and not CUP.get("no_table") and not long_form:
         return 4.2                          # champion, then the World Cup standings
     return 5.0 if long_form else 2.2      # short end: Shorts loop, and a replay counts as another view
 
@@ -1344,7 +1344,7 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
     name = champ[2]
     for f in range(int(outro_seconds(long_form) * FPS)):
         tt = f / FPS
-        if CUP and not long_form and tt >= 1.5:
+        if CUP and not CUP.get("no_table") and not long_form and tt >= 1.5:
             emit(draw_standings(champ, base_bg, balls, W, H, tt - 1.5))
             continue
         img = base_bg.copy()
@@ -1372,14 +1372,16 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
             text_c(d, (W / 2, 220), "WORLD CUP CHAMPION" if CUP.get("final") else "CHAMPION", 80, (255, 220, 50), stroke=8,
                    max_w=W - 60)
             text_c(d, (W / 2, 380), name, (150 if len(name) < 9 else 100) * pop, (255, 255, 255), stroke=14, max_w=W - 60)
-            sub = "WINS GOLD!" if CUP.get("medals") is not None and not CUP.get("final") else \
+            sub = "WINS YOUR RACE!" if CUP.get("no_table") else \
+                  "WINS GOLD!" if CUP.get("medals") is not None and not CUP.get("final") else \
                   ("+%d POINTS!" % CUP["race_points"][champ[0]]) if CUP and not CUP.get("final") else \
                   "WINS THE WORLD CUP!" if CUP else "WINS THE " + T["title"].upper() + "!"
             text_c(d, (W / 2, 520), sub, 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
             if tt > 0.3:
                 text_c(d, (W / 2, 1440), "Did your country win?", 66, (255, 255, 255), stroke=7)
             if tt > 0.6:
-                text_c(d, (W / 2, 1530), "Comment it & Subscribe!", 56, (255, 220, 50), stroke=6)
+                text_c(d, (W / 2, 1530), "Comment your country to join the next race!", 50, (255, 220, 50), stroke=6,
+                       max_w=W - 60)
         emit(img)
 
 
