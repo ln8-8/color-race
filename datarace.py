@@ -30,11 +30,11 @@ CACHE = os.path.join(HERE, "data", "wb")
 INDICATORS = {
     "population": dict(code="SP.POP.TOTL", title="MOST POPULATED COUNTRIES", unit="people", short="Population"),
     "gdp": dict(code="NY.GDP.MKTP.CD", title="BIGGEST ECONOMIES (GDP)", unit="usd", short="GDP"),
-    "gdp_pc": dict(code="NY.GDP.PCAP.CD", title="RICHEST COUNTRIES PER PERSON", unit="usd", short="GDP per person"),
-    "life": dict(code="SP.DYN.LE00.IN", title="LONGEST LIFE EXPECTANCY", unit="years", short="Life expectancy"),
-    "military": dict(code="MS.MIL.XPND.CD", title="BIGGEST MILITARY BUDGETS", unit="usd", short="Military spending"),
-    "internet": dict(code="IT.NET.USER.ZS", title="MOST PEOPLE ONLINE (%)", unit="pct", short="Internet users %"),
-    "urban": dict(code="SP.URB.TOTL", title="MOST PEOPLE IN CITIES", unit="people", short="Urban population"),
+    "gdp_pc": dict(code="NY.GDP.PCAP.CD", title="RICHEST COUNTRIES PER PERSON", unit="usd", short="GDP per Person"),
+    "life": dict(code="SP.DYN.LE00.IN", title="LONGEST LIFE EXPECTANCY", unit="years", short="Life Expectancy"),
+    "military": dict(code="MS.MIL.XPND.CD", title="BIGGEST MILITARY BUDGETS", unit="usd", short="Military Spending"),
+    "internet": dict(code="IT.NET.USER.ZS", title="MOST PEOPLE ONLINE (%)", unit="pct", short="Internet Use"),
+    "urban": dict(code="SP.URB.TOTL", title="MOST PEOPLE IN CITIES", unit="people", short="City Population"),
 }
 CODES = {c[0] for c in COUNTRIES}
 

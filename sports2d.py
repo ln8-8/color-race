@@ -207,7 +207,7 @@ class Show:
         F.text_c(d, (W / 2, cy - 90), l1, 110 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
         F.text_c(d, (W / 2, cy + 25), l2, 96 * pop * wob, (255, 255, 255), stroke=12, max_w=W - 60)
         if now > 0.6 and l3:
-            F.text_c(d, (W / 2, cy + 135), l3, 60, (255, 220, 50), stroke=8, max_w=W - 60)
+            F.text_c(d, (W / 2, cy + 160), l3, 60, (255, 220, 50), stroke=8, max_w=W - 60)
 
     def finish(self, rng):
         total = self.t()
@@ -343,7 +343,7 @@ def sumo(show, field, pyr, fx):
                 lab = info[cc][1] if len(bodies) <= 12 else None
                 ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
             show.hud(d, img, f"SUMO RING  ·  {len(bodies)} LEFT", "Pushed out of the ring = OUT", "sumo")
-            show.hook(d, t, "LAST ONE IN", "THE RING WINS!")
+            show.hook(d, t, "YOUR COUNTRY COULD", "LOSE IN 5 SECONDS", "WHICH ONE SURVIVES?")
             if LAND:
                 show.draw_pops(d, cy=H * 0.5, cx=W * 0.17, maxw=W * 0.3)
             else:
@@ -525,7 +525,7 @@ def penalties(show, field, pyr, fx):
                     line2 = (f"ROUND {rnd}: {sc} GOALS" if group else
                              f"{info[batch[0]][2]} SHOOTS")
                     show.hud(d, img, f"PENALTY SHOOTOUT  ·  {len(alive)} LEFT", line2, "penalties")
-                    show.hook(d, t_total, "ONLY 1 OF 32", "SCORES LAST!", "FIND YOUR COUNTRY")
+                    show.hook(d, t_total, "31 OF 32 COUNTRIES", "WILL MISS.", "WHICH ONE ARE YOU?")
                     show.draw_pops(d, cy=H * (0.5 if LAND else 0.58))
                     show.emit(img)
                 else:
@@ -1010,7 +1010,7 @@ def skijump(show, field, pyr, fx):
                 F.text_c(d, (W - 272, yy), info[c2][1], 30, (255, 255, 255), stroke=0, anchor="lm")
                 F.text_c(d, (W - 44, yy), f"{sum(js):.1f}", 30, (255, 255, 255), stroke=0, anchor="rm")
             show.hud(d, img, f"SKI JUMP  ·  K{SJ_K}  ·  HS{SJ_HS}", "", "skijump")
-            show.hook(d, show.t(), "WHO FLIES", "THE FURTHEST?", "FIND YOUR COUNTRY", cy=H * 0.27)
+            show.hook(d, show.t(), "YOUR COUNTRY COULD", "CRASH ON THIS HILL", "WHICH ONE FLIES?", cy=H * 0.27)
             show.draw_pops(d)
             show.emit(img)
 
@@ -1176,7 +1176,7 @@ def football(show, field, pyr, fx):
                     stage.ball(show, img, cc, b.position.x, b.position.y, r, -math.degrees(b.angle), label=lab)
                 show.hud(d, img, f"FOOTBALL RACE  ·  {'THE FINAL' if quota == 1 else f'LEVEL {li + 1}'}",
                          f"IN THE NET: {len(scored)}/{quota}", "football")
-                show.hook(d, show.t(), "ONLY 1 OF 32", "SCORES THE LAST GOAL!")
+                show.hook(d, show.t(), "YOUR COUNTRY COULD", "LOSE IN 5 SECONDS", "WHICH ONE SCORES?")
                 show.draw_pops(d, cy=H * (0.5 if LAND else 0.62))
                 show.emit(img)
             else:
@@ -1318,7 +1318,7 @@ def basketball(show, field, pyr, fx):
                     d.line([(xa, HOOP[1] + 4), (xb, HOOP[1] + 80)], fill=(245, 245, 245), width=3)
                 d.line([(HOOP[0] - RIM_HALF * 0.85, HOOP[1] + 40), (HOOP[0] + RIM_HALF * 0.85, HOOP[1] + 40)], fill=(245, 245, 245), width=3)
                 show.hud(d, img, f"BASKETBALL  ·  {spot_name}  ·  {len(alive)} LEFT", f"SCORED: {len(made)}", "basketball")
-                show.hook(d, show.t(), "MISS AND", "YOU'RE OUT!", "FIND YOUR COUNTRY")
+                show.hook(d, show.t(), "15 OF 16 COUNTRIES", "WILL MISS.", "WHICH ONE ARE YOU?")
                 if LAND:
                     show.draw_pops(d, cy=H * 0.5, cx=W * 0.3, maxw=W * 0.5)
                 else:

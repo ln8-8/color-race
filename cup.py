@@ -133,32 +133,15 @@ FINAL_TITLES = [
 ]
 
 
-OLY_TITLES = {
-    "penalties": ["⚽ Penalty Shootout: Can {l1} Beat the Keeper? Country Olympics #shorts",
-                  "Only 3% Predict This Penalty Winner 🤔⚽ #shorts",
-                  "32 Countries Penalty Shootout — Miss and You're OUT! ⚽ #shorts",
-                  "⚽ Country Penalty Battle: Who Scores Last? Event {r} #shorts"],
-    "sumo": ["🥋 32 Countries Sumo Battle — Last One in the Ring Wins! #shorts",
-             "Pick Your Sumo Winner Before It Ends 🤔🥋 #shorts",
-             "Country Sumo Royale: Can {l1} Survive the Ring? 🥋 #shorts",
-             "🥋 Push Them OUT! Country Sumo — Olympics Event {r} #shorts"],
-    "bowling": ["🎳 Country Bowling Duels: Who Gets the Strike? #shorts",
-                "🎳 {l1} vs {l2} — Bowling Duel! Country Olympics #shorts",
-                "STRIKE! 🎳 8 Countries Bowling Knockout #shorts"],
-    "skijump": ["⛷️ Country Ski Jump: Who Flies the Furthest? #shorts",
-                "Can {l1} Win the Ski Jump? ⛷️ Country Olympics #shorts",
-                "⛷️ 10 Countries, 1 Giant Ski Jump — Who Wins Gold? #shorts"],
-    "football": ["⚽ 32 Countries Football Race — Only ONE Scores Last! #shorts",
-                 "Country Football Race: Can {l1} Get Past the Defenders? ⚽ #shorts",
-                 "⚽ Score or Go Home! Country Football — Olympics Event {r} #shorts"],
-    "basketball": ["🏀 Country Basketball: Miss and You're OUT! #shorts",
-                   "🏀 Half-Court Shot for Gold? Country Basketball Shootout #shorts",
-                   "Can {l1} Make the Three? 🏀 Country Olympics #shorts"],
-    "marble": ["🏁 Country Marble Run — Olympics Event {r} #shorts",
-               "Can You Predict the Marble Run Winner? 🤔🏁 #shorts",
-               "Can {l1} Win the Marble Run? 🏁 Country Olympics #shorts"],
-    "final": ["🏆 OLYMPICS GRAND FINAL: {l1} vs {l2} vs {l3}… Who Wins Gold? #shorts",
-              "The Country Olympics Final! Top 8, Only ONE Champion 🏆 #shorts"],
+OLY_TITLES = {   # linted with yt-package/title.py: short enough for the mobile feed, a name or a number in each
+    "penalties": ["Can {l1} Beat the Keeper? ⚽", "32 Countries, 1 Penalty Winner ⚽", "{l1} vs {l2} Penalty Duel ⚽"],
+    "sumo": ["32 Countries Sumo: Can {l1} Win? 🥋", "Can {l1} Survive 31 Countries? 🥋", "Last of 32 in the Ring Wins 🥋"],
+    "bowling": ["{l1} vs {l2}: Bowling Duel 🎳", "8 Countries, 1 Bowling Champion 🎳", "Can {l1} Bowl a Strike? 🎳"],
+    "skijump": ["Can {l1} Win the Ski Jump? ⛷️", "7 Countries, 1 Giant Ski Jump ⛷️", "{l1} vs {l2} Ski Jump Final ⛷️"],
+    "football": ["Can {l1} Beat 31 Countries? ⚽", "32 Countries, 1 Goal Wins ⚽", "{l1} vs 31 Countries: Who Scores? ⚽"],
+    "basketball": ["Can {l1} Make the Half-Court Shot? 🏀", "16 Countries, 1 Basketball Champ 🏀", "{l1} vs {l2} Basketball Duel 🏀"],
+    "marble": ["Can {l1} Win the Marble Run? 🏁", "32 Countries, 1 Marble Winner 🏁", "{l1} vs 31 Countries: Marble Run 🏁"],
+    "final": ["{l1} vs {l2} vs {l3}: Final 🏆", "Top 8 Countries, 1 Champion 🏆"],
 }
 
 
