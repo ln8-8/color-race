@@ -23,6 +23,7 @@ import brain
 import render
 import cup
 import factory2d
+import entrants
 import games_long
 import newyear
 import marble2d
@@ -95,6 +96,27 @@ Chapters:
 New place every day — subscribe and see if your country becomes champion!
 
 #countries #countryballs #marblerace #flags #elimination #whowillwin"""
+# ---- YOUR RACE: viewers who comment their country race with their name on the ball (last Short of the day)
+YOUR_TITLES = ["I Put YOUR Names in the Race 😳 Did You Win? #shorts",
+               "{n} Viewers Raced Their Countries — Who Won? 🏆 #shorts",
+               "YOUR Race: Your Names, Your Countries, ONE Winner 🌍 #shorts",
+               "You Commented, You Raced! Is Your Name the Winner? 😱 #shorts"]
+YOUR_DESCRIPTION = """🏁 YOUR RACE — every ball carries the name of a viewer who commented their country!
+Winner: {winner} 🏆
+
+Today's racers:
+{names}
+
+Want YOUR name on a ball? Comment your country under any video 👇 and race in the next one!
+
+#countryballs #marblerace #countries #yourrace #shorts"""
+YOUR_TAGS = ["your names", "viewers race", "countryballs", "marble race", "countries", "comment your country", "shorts"]
+
+
+def factory2d_code(name):
+    return next((c[0] for c in factory2d.COUNTRIES if c[2] == name), None)
+
+
 # ---- New Year specials (Dec 26-31): one Short a day from a different angle, the long video on Dec 30
 NY_SHORTS = {(12, 26): "first", (12, 27): "Europe", (12, 28): "Asia", (12, 29): "Americas", (12, 30): "Africa",
              (12, 31): "all"}
@@ -269,6 +291,34 @@ def main():
             seed = int(today.strftime("%Y%m%d")) * 10 + i
             cp = season = None
             race_no = day * len(times) + i + 1
+            picked = entrants.take(state) if i == len(times) - 1 else []
+            if len(picked) >= 3:                              # YOUR RACE: viewers who commented their country
+                labels = {e["cc"]: e["name"] for e in picked}
+                fill = [c for c in sorted(factory2d.POPULAR) if c not in labels]
+                random.Random(seed).shuffle(fill)
+                size = 16 if len(labels) <= 10 else 32                 # few viewers: a smaller field, better odds
+                roster = list(labels) + fill[:max(0, size - len(labels))]
+                yr = {"roster": roster, "banner": "YOUR RACE · YOUR NAMES", "no_table": True, "final": False}
+                print(f"-- short {i + 1}/{len(times)}: YOUR RACE with {len(labels)} viewers", flush=True)
+                marble2d.LABELS.clear()
+                marble2d.LABELS.update(labels)
+                place = next_place(i, rng := random.Random(seed))
+                fseed = fresh_seed(seed, len(roster), "portrait", 20, 42, 10, yr, marble2d)
+                path, meta = marble2d.render_video(fseed, out_dir, len(roster), "portrait", name=f"yourrace_{seed}", theme=place,
+                                                   cup=yr)
+                marble2d.LABELS.clear()
+                win_cc = factory2d_code(meta["winner"])
+                who = f"@{labels[win_cc]}" if win_cc in labels else meta["winner"].title()
+                title = fresh_title(YOUR_TITLES, {"n": len(labels)}, random.Random(seed))
+                desc = YOUR_DESCRIPTION.format(
+                    names="\n".join(f"{cup.flag(e['cc'])} @{e['name']} — {cup.nice(e['cc'])}" for e in picked), winner=who)
+                entrants.mark_raced(state, picked)
+                entry = {"kind": "short", "title": title, "description": desc,
+                         "publish_at": at_time(today, hhmm, now) or "now", **meta}
+                jobs.append((1 + i, entry, (path, title, desc, YOUR_TAGS, at_time(today, hhmm, now), None), "short",
+                             {"style": "yourrace", "world": place, "winner": meta["winner"], "format": "factory",
+                              "eliminated": meta["eliminated"], "runners": meta["runners"]}))
+                continue
             ny = NY_SHORTS.get((today.month, today.day))
             if ny and i == min(1, len(times) - 1):            # New Year special replaces this Short
                 print(f"-- short {i + 1}/{len(times)}: New Year special ({ny})", flush=True)

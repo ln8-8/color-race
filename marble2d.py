@@ -27,6 +27,7 @@ X0, X1 = 40, 1040
 WIDTH = X1 - X0
 HUD_H = 250
 LONG = False
+LABELS = {}          # "YOUR race": country code -> viewer's name shown on that ball
 BIG = False          # a long video with (almost) every country: small marbles, a third out per level
 
 
@@ -397,7 +398,7 @@ def draw_hud(d, img, balls, info, n, quota, qualified, li, final, order, alive_c
         F.text_c(d, (46, y + 27), f"{k + 1}", 30, (255, 220, 50), stroke=0)
         spr = balls.sprite(cc, 20)
         img.paste(spr, (int(88 - spr.width / 2), int(y + 27 - spr.height / 2)), spr)
-        F.text_c(d, (162, y + 27), info[cc][1], 30, (255, 255, 255), stroke=0)
+        F.text_c(d, (162, y + 27), LABELS.get(cc, info[cc][1])[:8], 30, (255, 255, 255), stroke=0)
 
 
 # ---------------------------------------------------------------- the race
@@ -569,7 +570,9 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                         if cc == leader and phase == "run":
                             d.polygon([(x - 22, y - r - 34), (x - 14, y - r - 12), (x + 14, y - r - 12), (x + 22, y - r - 34),
                                        (x + 9, y - r - 22), (x, y - r - 40), (x - 9, y - r - 22)], fill=(255, 210, 40), outline=OL)
-                        if n <= (40 if long_form else 16) or cc == leader:
+                        if cc in LABELS:                       # a viewer's ball: always named
+                            F.text_c(d, (x, y + r + 18), LABELS[cc], 24, (255, 230, 120), stroke=4)
+                        elif n <= (40 if long_form else 16) or cc == leader:
                             F.text_c(d, (x, y + r + 18), info[cc][1], 26, (255, 255, 255), stroke=4)
                 for fl in flying:                         # qualified marbles fly up into their HUD slot
                     cc, fx_, fy_, t0, slot = fl
@@ -634,7 +637,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         dd = ImageDraw.Draw(base)
         for y in range(0, H, 4):
             dd.rectangle([0, y, W, y + 4], fill=_mix(LOOK["bg"][0], LOOK["bg"][1], y / H))
-        F.draw_outro(champ, base, balls, emit, W, H, LONG, pyr)
+        shown = (champ[0], champ[1], "@" + LABELS[champ[0]].upper()) if champ[0] in LABELS else champ
+        F.draw_outro(shown, base, balls, emit, W, H, LONG, pyr)
         ff.stdin.close()
         ff.wait()
     else:
