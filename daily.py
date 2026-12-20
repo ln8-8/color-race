@@ -24,6 +24,7 @@ import render
 import cup
 import factory2d
 import games_long
+import newyear
 import marble2d
 import sports2d
 import render2d
@@ -94,6 +95,33 @@ Chapters:
 New place every day — subscribe and see if your country becomes champion!
 
 #countries #countryballs #marblerace #flags #elimination #whowillwin"""
+# ---- New Year specials (Dec 26-31): one Short a day from a different angle, the long video on Dec 30
+NY_SHORTS = {(12, 26): "first", (12, 27): "Europe", (12, 28): "Asia", (12, 29): "Americas", (12, 30): "Africa",
+             (12, 31): "all"}
+NY_LONG_DAY = (12, 30)
+NY_TITLES = {
+    "first": ["Which Country Enters 2027 FIRST? 🎆 #shorts", "The First Countries to Celebrate 2027 🎆 #shorts"],
+    "Europe": ["Europe Enters 2027 — Who Celebrates First? 🎆 #shorts", "New Year 2027 Across Europe 🎆 #shorts"],
+    "Asia": ["Asia Enters 2027 — Who's First? 🎆 #shorts", "New Year 2027 in Asia & Oceania 🎆 #shorts"],
+    "Americas": ["The Americas Enter 2027 — Who's Last? 🎆 #shorts", "New Year 2027 in the Americas 🎆 #shorts"],
+    "Africa": ["Africa Enters 2027 — Who Celebrates First? 🎆 #shorts", "New Year 2027 Across Africa 🎆 #shorts"],
+    "all": ["197 Countries Enter 2027 — Find Yours! 🎆 #shorts", "Every Country's Midnight: New Year 2027 🎆 #shorts"],
+    "last": ["Which Country Enters 2027 LAST? 🎆 #shorts"],
+}
+NY_LONG_TITLES = ["New Year 2027 Around the World 🎆 Every Country's Midnight, First to Last",
+                  "Which Country Enters 2027 First? 🎆 All 197 Countries by Time Zone"]
+NY_DESCRIPTION = """🎆 Midnight sweeps around the planet — which country celebrates the New Year first, and which last?
+Every time zone gets its 00:00, and the countries collect in the "Already in 2027" club.
+Times are for each country's capital city on 31 December (summer time included), so countries with several
+time zones are shown with their capital's time.
+
+{chapters}
+
+Where do YOU celebrate? Comment your country 👇  Happy New Year! 🥂
+
+#newyear #newyear2027 #happynewyear #countries #timezones #countryballs"""
+NY_TAGS = ["new year 2027", "happy new year", "new year around the world", "time zones", "countries", "countryballs",
+           "which country celebrates new year first", "fireworks"]
 GAMES_TITLES = [
     "COUNTRY OLYMPIC GAMES 🏅 {n} Countries, {k} Sports — Who Wins the Most Gold?",
     "{n} Countries Compete in {k} Sports! 🏅 Country Olympics Full Games",
@@ -241,6 +269,17 @@ def main():
             seed = int(today.strftime("%Y%m%d")) * 10 + i
             cp = season = None
             race_no = day * len(times) + i + 1
+            ny = NY_SHORTS.get((today.month, today.day))
+            if ny and i == min(1, len(times) - 1):            # New Year special replaces this Short
+                print(f"-- short {i + 1}/{len(times)}: New Year special ({ny})", flush=True)
+                path, meta = newyear.render_video(seed, out_dir, layout="portrait", variant=ny, name=f"newyear_{seed}")
+                title = fresh_title(NY_TITLES[ny], {}, random.Random(seed))
+                desc = NY_DESCRIPTION.format(chapters=meta["chapters"])
+                entry = {"kind": "short", "title": title, "description": desc,
+                         "publish_at": at_time(today, hhmm, now) or "now", **meta}
+                jobs.append((1 + i, entry, (path, title, desc, NY_TAGS, at_time(today, hhmm, now), None), "short",
+                             {"style": "newyear", "world": "newyear", "winner": meta["winner"], "format": "factory"}))
+                continue
             rng = random.Random(seed)
             slot = day * len(times) + i
             # default = rotation (exploring); brain.choose = learned from analytics (exploiting what gets views)
@@ -315,6 +354,16 @@ def main():
     for j, lt in enumerate(long_times):
         try:
             lseed = int(today.strftime("%Y%m%d")) * 10 + 5 + j
+            if (today.month, today.day) == NY_LONG_DAY and j == 0:  # New Year around the world (all countries)
+                print("-- long video: New Year around the world", flush=True)
+                path, meta = newyear.render_video(lseed, out_dir, layout="landscape", variant="all", name=f"newyear_long_{lseed}")
+                title = fresh_title(NY_LONG_TITLES, {}, random.Random(lseed))
+                desc = NY_DESCRIPTION.format(chapters=meta["chapters"])
+                entry = {"kind": "long", "title": title, "description": desc, "publish_at": at_time(today, lt, now) or "now",
+                         **meta}
+                jobs.append((0 + j * 0.1, entry, (path, title, desc, NY_TAGS, at_time(today, lt, now), meta.get("thumbnail")),
+                             "long", {"format": "factory", "style": "newyear-long", "world": "newyear", "winner": meta["winner"]}))
+                continue
             fmt_j = long_format
             if long_format == "mixed":          # one Olympic Games + one classic all-countries marble run every day,
                 fmt_j = ["games", "factory"][(day + j) % 2]          # swapping time slots day by day
