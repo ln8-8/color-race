@@ -113,7 +113,8 @@ def render_video(seed, out_dir, n_start=0, layout="landscape", preview=False, re
     chapters.append((intro + run, f"Final ranking {y1}"))
     meta = {"seed": seed, "style": "datarace", "indicator": indicator, "world": "data", "place": ind["short"], "pit": "",
             "paths": [["data", indicator]], "character": "flags", "layout": layout, "countries": [], "runners": [],
-            "winner": nice(final[0]), "top": [nice(c) for c in final[:10]], "first_leader": nice(first_rank[0]),
+            "winner": nice(final[0]), "top": [nice(c) for c in final[:10]], "top_codes": final[:10],
+            "first_leader": nice(first_rank[0]),
             "y0": y0, "y1": y1, "eliminated": [], "levels": 1, "level_run_seconds": [], "duration_s": round(total, 1),
             "chapters": "\n".join(f"{int(t_ // 60)}:{int(t_ % 60):02d} {n_}" for t_, n_ in chapters)}
     if not render:
