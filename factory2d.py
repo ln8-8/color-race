@@ -1337,6 +1337,40 @@ def outro_seconds(long_form):
     return 5.0 if long_form else 2.2      # short end: Shorts loop, and a replay counts as another view
 
 
+def favourites(codes):
+    """Up to 3 favourites among `codes` from the season table (medals, then points); [] when there is no table yet."""
+    p = CUP.get("points") or {}
+    if CUP.get("medals"):
+        m = CUP["medals"]
+        ranked = sorted([c for c in codes if c in m], key=lambda c: (-m[c][0], -m[c][1], -m[c][2], -p.get(c, 0), c))
+        if ranked and sum(m[ranked[0]]):
+            return ranked[:3]
+    elif p:
+        ranked = sorted([c for c in codes if c in p], key=lambda c: (-p[c], c))
+        if ranked and p[ranked[0]] > 0:
+            return ranked[:3]
+    return []
+
+
+def draw_favourites(d, img, balls, W, y, favs, t):
+    """'FAVOURITES' panel shown right after the hook: pick your winner before the race is decided."""
+    names = {c[0]: c for c in COUNTRIES}
+    pop = min(1, t / 0.2)
+    d.rounded_rectangle([40, y, W - 40, y + 190], 30, fill=(16, 18, 28), outline=(255, 220, 50), width=4)
+    text_c(d, (W / 2, y + 34), "FAVOURITES", 44 * pop, (255, 220, 50), stroke=4)
+    for k, c in enumerate(favs):
+        x = W / 2 + (k - (len(favs) - 1) / 2) * min(300, (W - 120) / 3)
+        spr = balls.sprite(c, 34)
+        img.paste(spr, (int(x - 80 - spr.width / 2), int(y + 100 - spr.height / 2)), spr)
+        text_c(d, (x + 10, y + 100), names[c][1], 40, (255, 255, 255), stroke=0)
+    text_c(d, (W / 2, y + 160), "Who is YOUR pick? Comment it!", 34, (255, 255, 255), stroke=0, max_w=W - 120)
+
+
+def loop_frames(last, first, n=14):
+    """Fades the last frame into the first one, so a Short replays seamlessly."""
+    return [Image.blend(last, first, k / n) for k in range(1, n + 1)]
+
+
 def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
     conf = [(pyr.uniform(0, W), pyr.uniform(-H, 0), pyr.uniform(250, 600), pyr.uniform(-80, 80),
              pyr.choice([(235, 59, 59), (52, 120, 246), (46, 204, 113), (250, 204, 21), (255, 255, 255)]), pyr.uniform(0, 6))
@@ -1377,6 +1411,12 @@ def draw_outro(champ, base_bg, balls, emit, W, H, long_form, pyr):
                   ("+%d POINTS!" % CUP["race_points"][champ[0]]) if CUP and not CUP.get("final") else \
                   "WINS THE WORLD CUP!" if CUP else "WINS THE " + T["title"].upper() + "!"
             text_c(d, (W / 2, 520), sub, 70 * pop, (255, 220, 50), stroke=8, max_w=W - 60)
+            favs = CUP.get("favs") or []
+            if favs and tt > 0.15:
+                upset = champ[0] not in favs
+                text_c(d, (W / 2, 1290), "UPSET!" if upset else "THE FAVOURITE WINS!" if champ[0] == favs[0] else
+                       "A FAVOURITE WINS!", (110 if upset else 64) * min(1, (tt - 0.15) / 0.2),
+                       (255, 90, 80) if upset else (90, 230, 120), stroke=8, max_w=W - 60)
             if tt > 0.3:
                 text_c(d, (W / 2, 1440), "Did your country win?", 66, (255, 255, 255), stroke=7)
             if tt > 0.6:

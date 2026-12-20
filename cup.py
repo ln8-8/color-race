@@ -135,9 +135,11 @@ FINAL_TITLES = [
 
 OLY_TITLES = {
     "penalties": ["⚽ Penalty Shootout: Can {l1} Beat the Keeper? Country Olympics #shorts",
+                  "Only 3% Predict This Penalty Winner 🤔⚽ #shorts",
                   "32 Countries Penalty Shootout — Miss and You're OUT! ⚽ #shorts",
                   "⚽ Country Penalty Battle: Who Scores Last? Event {r} #shorts"],
     "sumo": ["🥋 32 Countries Sumo Battle — Last One in the Ring Wins! #shorts",
+             "Pick Your Sumo Winner Before It Ends 🤔🥋 #shorts",
              "Country Sumo Royale: Can {l1} Survive the Ring? 🥋 #shorts",
              "🥋 Push Them OUT! Country Sumo — Olympics Event {r} #shorts"],
     "bowling": ["🎳 Country Bowling Duels: Who Gets the Strike? #shorts",
@@ -153,6 +155,7 @@ OLY_TITLES = {
                    "🏀 Half-Court Shot for Gold? Country Basketball Shootout #shorts",
                    "Can {l1} Make the Three? 🏀 Country Olympics #shorts"],
     "marble": ["🏁 Country Marble Run — Olympics Event {r} #shorts",
+               "Can You Predict the Marble Run Winner? 🤔🏁 #shorts",
                "Can {l1} Win the Marble Run? 🏁 Country Olympics #shorts"],
     "final": ["🏆 OLYMPICS GRAND FINAL: {l1} vs {l2} vs {l3}… Who Wins Gold? #shorts",
               "The Country Olympics Final! Top 8, Only ONE Champion 🏆 #shorts"],

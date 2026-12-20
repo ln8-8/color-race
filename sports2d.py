@@ -153,6 +153,10 @@ class Show:
     def emit(self, img):
         if self.render and (not self.preview or self.frame_no % 10 == 0):
             self.ff.stdin.write(img.tobytes())
+        if self.render:
+            if getattr(self, "first", None) is None:
+                self.first = img.copy()
+            self.last = img
         self.frame_no += 1
 
     def skip(self, seconds):
@@ -192,6 +196,9 @@ class Show:
             F.text_c(d, (W / 2, HUD_H - 22), line2, 46, (255, 255, 255), stroke=6, max_w=W - 60)
 
     def hook(self, d, now, l1, l2, l3="FIND YOUR COUNTRY", cy=None):
+        favs = F.CUP.get("favs")
+        if favs and 2.6 <= self.t() < 6.5 and not LAND and self.render:
+            F.draw_favourites(d, d._image, self.balls, W, H - 330, favs, self.t() - 2.6)
         if now > 2.6:
             return
         cy = H * 0.5 if cy is None else cy
@@ -1348,6 +1355,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     pyr = random.Random(seed)
     fx = random.Random(seed + 1)
     field = pick_field(pyr, INFO[sport]["n"])
+    if F.CUP:
+        F.CUP["favs"] = F.favourites([c[0] for c in field])
     show = Show(render, out_dir, name or f"{sport}_{seed}", preview)
     show.chapters.append((0.0, INFO[sport]["title"]))
     order = {"sumo": sumo, "penalties": penalties, "bowling": bowling, "skijump": skijump, "football": football,
@@ -1364,8 +1373,11 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     if render:
         base = Image.new("RGB", (W, H), (18, 20, 30))
         F.draw_outro(champ, base, show.balls, show.emit, W, H, LAND, pyr)
+        if not LAND:                                           # seamless loop back to the start
+            for fr in F.loop_frames(show.last, show.first):
+                show.emit(fr)
     else:
-        show.skip(F.outro_seconds(LAND))
+        show.skip(F.outro_seconds(LAND) + (14 / FPS if not LAND else 0))
     total, mp4 = show.finish(rng)
     meta = {"seed": seed, "style": "sport", "sport": sport, "world": sport, "place": INFO[sport]["venue"], "pit": "",
             "paths": [[sport]], "character": "flags", "layout": layout, "countries": [c[2] for c in field],

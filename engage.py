@@ -66,7 +66,7 @@ def main():
             continue
         if not v.get("starter"):
             try:
-                yt.post_comment(v["video_id"], "Which country are you supporting? 👇 Medal table after every event!"
+                yt.post_comment(v["video_id"], "Who's your pick? 👇 Comment BEFORE the end — and comment your country to race with your name in YOUR RACE!"
                                 if (v.get("cup") or {}).get("mode") == "olympics" else
                                 "Which country are you supporting in the World Cup? 👇 Standings after every round!"
                                 if v.get("cup") else "Which country did you pick? 👇 Comment it before level 1 ends!")
