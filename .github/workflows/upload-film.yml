@@ -1,0 +1,45 @@
+name: upload-film
+
+# Uploads a finished film from films/<name>/ (video + youtube.json with title, description, tags, publish time).
+# Actions -> upload-film -> Run workflow -> film name (e.g. country-cup).
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "folder name under films/"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-memory
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Upload the film
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python upload_film.py "${{ inputs.film }}"
+      - name: Save agent memory
+        if: always()
+        run: |
+          git config user.name "color-race-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add data || true
+          git commit -m "agent memory: film upload ${{ inputs.film }}" || echo "nothing to save"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"

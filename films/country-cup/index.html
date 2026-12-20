@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Country Cup</title>
+<style>
+  @font-face { font-family: 'Fredoka'; src: url('fonts/Fredoka.ttf') format('truetype'); font-weight: 300 700; font-display: block; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1D2340; }
+  svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="frame"><rect width="1080" height="1920"/></clipPath>
+        <clipPath id="topHalf"><rect width="1080" height="960"/></clipPath>
+        <clipPath id="botHalf"><rect y="960" width="1080" height="960"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <g id="cam"><g id="world"></g></g>
+    <g id="hud"></g>
+    <rect id="flash" width="1080" height="1920" fill="#FFFFFF" opacity="0"/>
+    <rect id="fade" width="1080" height="1920" fill="#1D2340" opacity="0"/>
+  </g>
+</svg>
+<script>
+// ---------------------------------------------------------------- basics
+const NS = 'http://www.w3.org/2000/svg', W = 1080, H = 1920, FONT = "'Fredoka'";
+const INK = '#1B1B24';
+const K = { yellow: '#FFC628', orange: '#F58A34', red: '#E8384F', pink: '#FF5A87', green: '#2FB36A', lime: '#9BD43C',
+  sky: '#4FB8F0', blue: '#2E55D6', navy: '#1D2340', gold: '#F2B634', cream: '#FFF4E2', white: '#FFFFFF', teal: '#1FA89A' };
+function el(tag, a = {}, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(p, s, a) { const e = el('text', a, p); e.textContent = s; return e; }
+function tf(e, x = 0, y = 0, s = 1, r = 0, sy) { e.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(4)} ${(sy ?? s).toFixed(4)})`); }
+function op(e, o) { e.setAttribute('opacity', Math.max(0, Math.min(1, o)).toFixed(3)); }
+function show(e, v) { e.style.display = v ? '' : 'none'; }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = { out: p => 1 - Math.pow(1 - p, 3), in: p => p * p * p, io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); } };
+const popS = (t, t0, d = 0.3) => t < t0 ? 0 : E.back(seg(t, t0, t0 + d));
+
+// ---------------------------------------------------------------- the grid: 128 BPM, 4/4, everything on it
+const BPM = 128, B = 60 / BPM, BAR = 4 * B;
+const at = (bar, beat = 0) => (bar - 1) * BAR + beat * B;       // bar 1 starts at 0
+const END_BAR = 24, DUR = at(END_BAR + 1) + 0.9;
+window.DUR = DUR;
+const EV = []; window.EV = EV;
+const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(4), type, ...o });
+const PUNCH = []; const punch = (t, a) => PUNCH.push([t, a]);
+const CUTS = [];                                                   // bar-line flashes
+const hopY = (t, h, off = 0) => { const p = ((t / B + off) % 1 + 1) % 1; return -4 * h * p * (1 - p); };
+const hitSq = (t, t0, a = 0.18) => t < t0 ? 0 : a * Math.exp(-(t - t0) * 9) * Math.cos((t - t0) * 30);
+const nearest = (ts, t) => { let r = -9; for (const x of ts) if (x <= t) r = x; return r; };
+
+// ---------------------------------------------------------------- drawing kit
+function gtext(p, s, x, y, size, o = {}) {
+  const { fill = K.white, stroke = INK, anchor = 'middle', weight = 700 } = o;
+  return txt(p, s, { x, y, 'font-size': size, 'font-family': FONT, 'font-weight': weight, fill, stroke,
+    'stroke-width': size * 0.14, 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'text-anchor': anchor });
+}
+function setBg(g, col) { return el('rect', { width: W, height: H, fill: col }, g); }
+function stripes(g, col, w = 60, ang = -20) {
+  const s = el('g', {}, g); for (let i = -40; i < 40; i++) el('rect', { x: i * w * 2, y: -1600, width: w, height: 5200, fill: col }, s);
+  return s;
+}
+function dots(g, col, step = 90, r = 16) {
+  const s = el('g', {}, g);
+  for (let j = -2; j < H / step + 3; j++) for (let i = -2; i < W / step + 3; i++)
+    el('circle', { cx: i * step + (j % 2 ? step / 2 : 0), cy: j * step, r, fill: col }, s);
+  return s;
+}
+function rays(g, col, n = 18, R = 2200) {
+  const s = el('g', {}, g);
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * Math.PI * 2, a1 = a0 + Math.PI / n;
+    el('path', { d: `M0 0L${R * Math.cos(a0)} ${R * Math.sin(a0)}L${R * Math.cos(a1)} ${R * Math.sin(a1)}Z`, fill: col }, s);
+  }
+  return s;
+}
+function floor(g, col, y = 1380) { el('rect', { x: 0, y, width: W, height: H - y, fill: col }, g); el('rect', { x: 0, y: y - 5, width: W, height: 10, fill: INK }, g); }
+function hardShadow(p, shape, attrs, dx = 12, dy = 12) { el(shape, { ...attrs, fill: INK, transform: `translate(${dx} ${dy})` }, p); return el(shape, attrs, p); }
+
+// flags (simple flat shapes inside a circle of radius r)
+function flag(p, code, r) {
+  const g = el('g', {}, p);
+  const cid = 'fc' + Math.random().toString(36).slice(2);
+  const cp = el('clipPath', { id: cid }, g); el('circle', { r }, cp);
+  const f = el('g', { 'clip-path': `url(#${cid})` }, g);
+  if (code === 'BR') { el('rect', { x: -r, y: -r, width: 2 * r, height: 2 * r, fill: '#1B9E4B' }, f);
+    el('path', { d: `M${-r * 0.85} 0L0 ${-r * 0.62}L${r * 0.85} 0L0 ${r * 0.62}Z`, fill: '#FFD23F' }, f);
+    el('circle', { r: r * 0.36, fill: '#21409A' }, f); }
+  if (code === 'IN') { [['#FF9933', -r], ['#FFFFFF', -r / 3], ['#138808', r / 3]].forEach(([c, y]) => el('rect', { x: -r, y, width: 2 * r, height: 2 * r / 3 + 1, fill: c }, f));
+    el('circle', { r: r * 0.22, fill: 'none', stroke: '#000080', 'stroke-width': r * 0.06 }, f); }
+  if (code === 'ID') { el('rect', { x: -r, y: -r, width: 2 * r, height: r, fill: '#E11D2E' }, f); el('rect', { x: -r, y: 0, width: 2 * r, height: r, fill: '#FFFFFF' }, f); }
+  if (code === 'MX') { [['#006847', -r], ['#FFFFFF', -r / 3], ['#CE1126', r / 3]].forEach(([c, x]) => el('rect', { x, y: -r, width: 2 * r / 3 + 1, height: 2 * r, fill: c }, f));
+    el('circle', { r: r * 0.2, fill: '#8B5A2B' }, f); }
+  el('circle', { r, fill: 'none', stroke: INK, 'stroke-width': Math.max(4, r * 0.12) }, g);
+  return g;
+}
+
+// ---------------------------------------------------------------- the cast: one bean construction
+const CAST = {
+  BR: { name: 'BRAZIL', body: '#2FB36A', acc: 'cap', accCol: '#FFD23F' },
+  IN: { name: 'INDIA', body: '#FF9A3C', acc: 'band', accCol: '#138808' },
+  ID: { name: 'INDONESIA', body: '#E8384F', acc: 'bandana', accCol: '#FFFFFF' },
+  MX: { name: 'MEXICO', body: '#1FA89A', acc: 'brim', accCol: '#CE1126' },
+};
+function bean(p, code, o = {}) {
+  const c = CAST[code], g = el('g', {}, p), body = el('g', {}, g);
+  const armL = el('path', { fill: 'none', stroke: INK, 'stroke-width': 26, 'stroke-linecap': 'round' }, body);
+  const armR = el('path', { fill: 'none', stroke: INK, 'stroke-width': 26, 'stroke-linecap': 'round' }, body);
+  const armLi = el('path', { fill: 'none', stroke: c.body, 'stroke-width': 12, 'stroke-linecap': 'round' }, body);
+  const armRi = el('path', { fill: 'none', stroke: c.body, 'stroke-width': 12, 'stroke-linecap': 'round' }, body);
+  const handL = el('circle', { r: 19, fill: K.white, stroke: INK, 'stroke-width': 8 }, body);
+  const handR = el('circle', { r: 19, fill: K.white, stroke: INK, 'stroke-width': 8 }, body);
+  el('path', { d: 'M-92 -20C-92 -150 -50 -205 0 -205C50 -205 92 -150 92 -20C92 30 60 40 0 40C-60 40 -92 30 -92 -20Z', fill: INK, transform: 'translate(10 10)' }, body);
+  el('path', { d: 'M-92 -20C-92 -150 -50 -205 0 -205C50 -205 92 -150 92 -20C92 30 60 40 0 40C-60 40 -92 30 -92 -20Z', fill: c.body, stroke: INK, 'stroke-width': 8 }, body);
+  const fl = flag(body, code, 34); tf(fl, 0, -28);
+  const face = el('g', {}, body);
+  const eyes = [-30, 30].map(x => { const e = el('g', {}, face); el('ellipse', { cx: x, cy: -120, rx: 13, ry: 19, fill: INK }, e); el('circle', { cx: x + 4, cy: -127, r: 5, fill: K.white }, e); return e; });
+  const xeyes = el('g', {}, face);
+  [-30, 30].forEach(x => el('path', { d: `M${x - 12} -132L${x + 12} -108M${x + 12} -132L${x - 12} -108`, stroke: INK, 'stroke-width': 8, 'stroke-linecap': 'round' }, xeyes));
+  const mouthC = el('path', { d: 'M-22 -82Q0 -64 22 -82', fill: 'none', stroke: INK, 'stroke-width': 7, 'stroke-linecap': 'round' }, face);
+  const mouthO = el('path', { d: 'M-24 -86Q0 -40 24 -86Z', fill: '#7A1E2E', stroke: INK, 'stroke-width': 7, 'stroke-linejoin': 'round' }, face);
+  // head accessory
+  const acc = el('g', {}, body);
+  if (c.acc === 'cap') { el('path', { d: 'M-70 -175C-60 -225 60 -225 70 -175Z', fill: c.accCol, stroke: INK, 'stroke-width': 8 }, acc); el('path', { d: 'M40 -178L120 -170L60 -160Z', fill: c.accCol, stroke: INK, 'stroke-width': 8, 'stroke-linejoin': 'round' }, acc); }
+  if (c.acc === 'band') el('rect', { x: -86, y: -175, width: 172, height: 24, rx: 10, fill: c.accCol, stroke: INK, 'stroke-width': 7 }, acc);
+  if (c.acc === 'bandana') { el('path', { d: 'M-84 -170Q0 -200 84 -170L80 -150Q0 -176 -80 -150Z', fill: c.accCol, stroke: INK, 'stroke-width': 7 }, acc); el('path', { d: 'M82 -165L120 -150L96 -135Z', fill: c.accCol, stroke: INK, 'stroke-width': 7 }, acc); }
+  if (c.acc === 'brim') { el('ellipse', { cx: 0, cy: -196, rx: 120, ry: 22, fill: c.accCol, stroke: INK, 'stroke-width': 8 }, acc); el('path', { d: 'M-50 -200Q0 -270 50 -200Z', fill: c.accCol, stroke: INK, 'stroke-width': 8 }, acc); }
+  // name tag
+  const tag = el('g', {}, g);
+  const tw = 30 * c.name.length * 0.62 + 40;
+  el('rect', { x: -tw / 2 + 6, y: 58 + 6, width: tw, height: 50, rx: 14, fill: INK }, tag);
+  el('rect', { x: -tw / 2, y: 58, width: tw, height: 50, rx: 14, fill: K.cream, stroke: INK, 'stroke-width': 6 }, tag);
+  txt(tag, c.name, { x: 0, y: 94, 'font-size': 32, 'font-family': FONT, 'font-weight': 700, fill: INK, 'text-anchor': 'middle' });
+  const b = { g, body, code, armL, armR, armLi, armRi, handL, handR, eyes, xeyes, mouthC, mouthO, tag };
+  pose(b, {});
+  return b;
+}
+// pose: arms as angles from the shoulder (deg, 0 = down), open mouth, x-eyes, squash, lean
+function pose(b, o) {
+  const { up = 0, armL = null, armR = null, open = 0, x = false, sq = 0, lean = 0 } = o;
+  const aL = armL ?? lerp(25, 150, up), aR = armR ?? lerp(25, 150, up);
+  const arm = (side, ang) => { const sx = side * 82, sy = -60, a = ang * Math.PI / 180, L = 78;
+    const hx = sx + side * Math.sin(a) * L, hy = sy + Math.cos(a) * L; return [sx, sy, hx, hy]; };
+  const [lx, ly, lhx, lhy] = arm(-1, aL), [rx, ry, rhx, rhy] = arm(1, aR);
+  for (const [e, d] of [[b.armL, `M${lx} ${ly}L${lhx} ${lhy}`], [b.armLi, `M${lx} ${ly}L${lhx} ${lhy}`], [b.armR, `M${rx} ${ry}L${rhx} ${rhy}`], [b.armRi, `M${rx} ${ry}L${rhx} ${rhy}`]]) e.setAttribute('d', d);
+  b.handL.setAttribute('cx', lhx); b.handL.setAttribute('cy', lhy); b.handR.setAttribute('cx', rhx); b.handR.setAttribute('cy', rhy);
+  show(b.mouthO, open > 0.5); show(b.mouthC, open <= 0.5);
+  b.eyes.forEach(e => show(e, !x)); show(b.xeyes, x);
+  b.body.setAttribute('transform', `rotate(${lean.toFixed(2)}) scale(${(1 + sq).toFixed(3)} ${(1 - sq).toFixed(3)})`);
+}
+const dropY = (t, t0, d = 0.32) => t >= t0 ? 0 : -1400 * Math.pow(seg(t, t0 - d, t0) - 1, 2);
+
+// telop + judgement + card + burst
+function judge(p, word, x, y, t0, col, rot = -6, size = 170, dur = 1.6) {
+  const g = el('g', {}, p); gtext(g, word, 0, size * 0.35, size, { fill: col });
+  return t => { if (t < t0 || t > t0 + dur) { show(g, false); return; } show(g, true); const s = popS(t, t0, 0.32); tf(g, x, y, s, rot + 2 * Math.sin((t - t0) * 6)); };
+}
+function burst(p, x, y, t0, col, size = 1) {
+  const g = el('g', {}, p);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; el('path', { d: `M${Math.cos(a) * 70} ${Math.sin(a) * 70}L${Math.cos(a) * 150} ${Math.sin(a) * 150}`, stroke: col, 'stroke-width': 14, 'stroke-linecap': 'round' }, g); }
+  el('circle', { r: 60, fill: 'none', stroke: INK, 'stroke-width': 8 }, g);
+  return t => { const u = seg(t, t0, t0 + 0.4); if (t < t0 || u >= 1) { show(g, false); return; } show(g, true); tf(g, x, y, size * (0.5 + u), 0); op(g, 1 - u); };
+}
+function card(bar, label, name, col, col2) {   // 1-bar round card that flies in on a jingle
+  CUTS.push(at(bar)); ev(at(bar), 'jingle'); punch(at(bar), 0.03);
+  scene(at(bar), at(bar + 1), (g, s) => {
+    setBg(g, col); const st = stripes(g, col2, 70);
+    const c = el('g', {}, g);
+    el('rect', { x: -400 + 16, y: -260 + 16, width: 800, height: 520, rx: 60, fill: INK }, c);
+    el('rect', { x: -400, y: -260, width: 800, height: 520, rx: 60, fill: K.cream, stroke: INK, 'stroke-width': 10 }, c);
+    gtext(c, label, 0, -120, 80, { fill: col });
+    gtext(c, name, 0, 60, name.length > 10 ? 104 : 130, { fill: K.white });
+    const tag = el('g', {}, c); el('rect', { x: -170, y: 120, width: 340, height: 80, rx: 40, fill: INK }, tag);
+    txt(tag, 'GET READY!', { x: 0, y: 174, 'font-size': 46, 'font-family': FONT, 'font-weight': 700, fill: K.yellow, 'text-anchor': 'middle' });
+    return t => { tf(st, (t * 60) % 140, 0, 1, -20); const p = seg(t, at(bar), at(bar) + 0.35);
+      tf(c, W / 2, lerp(-500, 900, E.back(p)), 1, lerp(-12, -3, p)); };
+  });
+}
+
+// ---------------------------------------------------------------- scenes
+const SCENES = [];
+function scene(t0, t1, build) { const g = el('g', {}, document.getElementById('world')); const s = { fx: [] }; const u = build(g, s); SCENES.push({ t0, t1, g, u, s }); show(g, false); }
+
+// subtitles / telop plates (also the speech timings)
+const LINES = [
+  { id: 'l1', t: at(1, 0.5), text: 'Four countries... One cup!' },
+  { id: 'l2', t: at(3, 0.5), text: 'Welcome to the Country Cup!' },
+  { id: 'l3', t: at(4, 0.25), text: 'Semi-final one: jump rope!' },
+  { id: 'l4', t: at(8, 3), text: 'Brazil goes through!' },
+  { id: 'l5', t: at(9, 0.5), text: 'Semi-final two: tug of war!' },
+  { id: 'l6', t: at(13, 3), text: 'Indonesia pulls through!' },
+  { id: 'l7', t: at(15, 0.25), text: 'The final: penalties!' },
+  { id: 'l8', t: at(21, 1.5), text: 'Indonesia wins the cup!' },
+  { id: 'l9', t: at(22, 2), text: 'Which country should play next? Comment below!' },
+];
+window.LINES = LINES;
+let DURS = {};   // spoken length per line, filled from voices/durations.json when present
+const subOf = (l) => [l.t, Math.max(l.t + 1.8, l.t + (DURS[l.id] || 1.6) + 0.6)];
+
+function buildAll() {
+  // ---- bar 1: judgement first, on an empty stage
+  scene(at(1), at(2), (g, s) => {
+    setBg(g, K.navy); const r = rays(g, '#26305A');
+    floor(g, '#151A33');
+    const q = el('g', {}, g);
+    el('ellipse', { cx: 0, cy: 0, rx: 260, ry: 50, fill: '#2C3870' }, q);
+    gtext(q, '?', 0, -60, 300, { fill: K.yellow });
+    s.fx.push(judge(g, 'CHAMPION!', W / 2, 640, at(1, 0), K.yellow, -6, 170, 9));
+    ev(at(1, 0), 'stamp'); punch(at(1, 0), 0.05);
+    const sub = gtext(g, '4 COUNTRIES · 1 CUP', W / 2, 860, 72, { fill: K.white });
+    ev(at(1, 2), 'pop', { f: 880 });
+    return t => { tf(r, W / 2, 900, 1, t * 12); tf(q, W / 2, 1380, 1 + 0.03 * Math.sin(t * 8)); op(sub, t >= at(1, 2) ? 1 : 0); s.fx.forEach(f => f(t)); };
+  });
+  // ---- bar 2: the crowd drops in, one per beat
+  CUTS.push(at(2));
+  const ORDER = ['BR', 'IN', 'ID', 'MX'];
+  scene(at(2), at(3), (g, s) => {
+    setBg(g, K.sky); const d = dots(g, '#6EC6F5', 100, 18); floor(g, '#2E8FCF', 1320);
+    const xs = [170, 400, 680, 910];   // scale 1.25
+    const beans = ORDER.map((c, i) => { const b = bean(g, c); ev(at(2, i), 'drop', { f: [523, 659, 784, 1047][i] }); return b; });
+    return t => { tf(d, -((t * 40) % 100), 0);
+      beans.forEach((b, i) => { const t0 = at(2, i); const land = t >= t0;
+        tf(b.g, xs[i], 1320 + dropY(t, t0) + (land ? hopY(t, 22, i * 0.5) : 0), 1.2);
+        pose(b, { up: land && t - t0 < 0.25 ? 1 : 0.2, open: land && t - t0 < 0.3 ? 1 : 0, sq: hitSq(t, t0, 0.22) }); }); };
+  });
+  // ---- bar 3: the bracket, the title, scroll floor -> sky
+  CUTS.push(at(3)); ev(at(3), 'whoosh');
+  function bracket(g, lit) {
+    const b = el('g', {}, g);
+    const slots = [[200, 360], [200, 620], [200, 980], [200, 1240]], semis = [[540, 490], [540, 1110]], fin = [880, 800];
+    const ln = (x1, y1, x2, y2, on) => el('path', { d: `M${x1} ${y1}H${(x1 + x2) / 2}V${y2}H${x2}`, fill: 'none', stroke: on ? K.yellow : INK, 'stroke-width': on ? 16 : 10 }, b);
+    const L = [ln(...slots[0], ...semis[0], lit.BR), ln(...slots[1], ...semis[0], lit.IN), ln(...slots[2], ...semis[1], lit.ID), ln(...slots[3], ...semis[1], lit.MX),
+               ln(...semis[0], ...fin, lit.f1), ln(...semis[1], ...fin, lit.f2)];
+    const flags = ORDER.map((c, i) => { const f = flag(b, c, 78); tf(f, ...slots[i]); return f; });
+    const sl = [semis[0], semis[1]].map(([x, y]) => { const c = el('g', {}, b); el('circle', { r: 70, fill: K.cream, stroke: INK, 'stroke-width': 8 }, c); tf(c, x, y); return c; });
+    const fz = el('g', {}, b); el('circle', { r: 100, fill: K.yellow, stroke: INK, 'stroke-width': 10 }, fz); gtext(fz, '?', 0, 50, 140, { fill: K.white }); tf(fz, ...fin);
+    return { b, flags, sl, fz, semis, fin };
+  }
+  scene(at(3), at(4), (g, s) => {
+    setBg(g, K.pink); const d = dots(g, '#FF7BA5', 110, 20);
+    const br = bracket(g, {});
+    const tl = el('g', {}, g); const title = gtext(tl, 'COUNTRY CUP', 0, 0, 120, { fill: K.yellow });
+    ev(at(3, 0), 'pop', { f: 660 }); ev(at(3, 2), 'pop', { f: 990 });
+    return t => { const p = E.io(seg(t, at(3), at(3, 3)));
+      tf(br.b, 0, lerp(360, 120, p)); tf(d, 0, lerp(360, 120, p) % 110);
+      tf(tl, W / 2, 220 + lerp(200, 0, p), popS(t, at(3, 0)), -3); };
+  });
+  // ---- bar 4: round card
+  card(4, 'SEMI-FINAL 1', 'JUMP ROPE', K.orange, '#FFA85A');
+  // ---- bars 5-8: jump rope, Brazil vs India; quarters, then eighths; India trips
+  scene(at(5), at(9), (g, s) => {
+    setBg(g, '#FFB870'); const st = stripes(g, '#FFA85A', 60); floor(g, '#E08A4A', 1320);
+    const posts = [[70, 960], [1010, 960]];
+    posts.forEach(([x]) => { el('rect', { x: x - 18, y: 900, width: 36, height: 430, fill: K.cream, stroke: INK, 'stroke-width': 7 }, g); });
+    const rope = el('path', { fill: 'none', stroke: INK, 'stroke-width': 16, 'stroke-linecap': 'round' }, g);
+    const ropeI = el('path', { fill: 'none', stroke: K.red, 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+    const br = bean(g, 'BR'), ind = bean(g, 'IN');
+    const ropeBack = el('path', { fill: 'none', stroke: INK, 'stroke-width': 16, 'stroke-linecap': 'round' }, g);
+    // jumps: one per beat in bars 5-6, two per beat in bars 7-8 (until India trips at bar 8 beat 2)
+    const jumps = []; for (let bar = 5; bar <= 6; bar++) for (let b = 0; b < 4; b++) jumps.push(at(bar, b));
+    for (let bar = 7; bar <= 8; bar++) for (let h = 0; h < 8; h++) jumps.push(at(bar, h / 2));
+    const trip = at(8, 2), win = at(8, 3);
+    const jt = jumps.filter(x => x <= trip);
+    jt.forEach((x, i) => { ev(x, 'rope'); if (x < trip) ev(x, 'boing', { f: 500 + (i % 4) * 60 }); });
+    ev(trip, 'thud'); ev(trip + 0.06, 'buzzer'); punch(trip, 0.06); ev(win, 'stamp'); punch(win, 0.04);
+    s.fx.push(judge(g, 'OUT!', 760, 860, trip, K.pink, 8, 170, 1.4));
+    s.fx.push(judge(g, 'PERFECT!', 330, 640, win, K.yellow, -8, 140, 0.95));
+    s.fx.push(burst(g, 780, 1240, trip, K.pink));
+    const counter = el('g', {}, g); el('rect', { x: -170 + 10, y: -60 + 10, width: 340, height: 120, rx: 30, fill: INK }, counter);
+    el('rect', { x: -170, y: -60, width: 340, height: 120, rx: 30, fill: K.cream, stroke: INK, 'stroke-width': 8 }, counter);
+    const ctext = txt(counter, '0', { x: 0, y: 28, 'font-size': 84, 'font-family': FONT, 'font-weight': 700, fill: INK, 'text-anchor': 'middle' });
+    gtext(counter, 'JUMPS', 0, -80, 50, { fill: K.white });
+    return t => {
+      tf(st, (t * 50) % 120, 0, 1, -20);
+      const prev = nearest(jt, t), idx = jt.filter(x => x <= t).length;
+      const nxt = jumps.find(x => x > t) ?? prev + B;
+      const period = nxt - prev, u = clamp((t - prev) / Math.max(0.01, period));
+      // the rope passes under the feet on each jump time, over the heads half way
+      const ry = lerp(1335, 560, Math.sin(u * Math.PI));
+      const front = u < 0.5;
+      const d = `M70 960Q540 ${ry * 2 - 960} 1010 960`;
+      [rope, ropeI].forEach(e => { e.setAttribute('d', d); show(e, front || t >= trip); });
+      ropeBack.setAttribute('d', d); show(ropeBack, !front && t < trip);
+      const jumpH = (who) => { if (t >= trip && who === 'IN') return 0; const k = clamp((t - prev) / Math.min(period, B)); return t < at(5) ? 0 : -210 * 4 * k * (1 - k) * (period < B * 0.75 ? 0.7 : 1); };
+      tf(br.g, 330, 1320 + jumpH('BR'), 1.45);
+      const fallen = t >= trip;
+      tf(ind.g, 750 + (fallen ? 40 * E.out(seg(t, trip, trip + 0.3)) : 0), 1320 + jumpH('IN'), 1.45, fallen ? 80 * E.out(seg(t, trip, trip + 0.3)) : 0);
+      pose(br, { up: t >= win ? 1 : 0.35, open: t >= win ? 1 : 0, sq: hitSq(t, prev, 0.12) });
+      pose(ind, { up: fallen ? 1 : 0.35, open: fallen ? 1 : 0, x: fallen, sq: hitSq(t, prev, 0.12) });
+      ctext.textContent = String(Math.min(idx, jt.length - 1));
+      tf(counter, W / 2, 380, 1 + hitSq(t, prev, 0.08));
+      // snap zoom onto India's feet at the trip (hard cut to 2x, back on the next bar)
+      s.zoom = (t >= trip && t < at(9)) ? [1.5, 700, 1200] : null;
+      s.fx.forEach(f => f(t));
+    };
+  });
+  // ---- bar 9: round card
+  card(9, 'SEMI-FINAL 2', 'TUG OF WAR', K.teal, '#3CC3B3');
+  // ---- bars 10-13: tug of war, Indonesia vs Mexico
+  scene(at(10), at(14), (g, s) => {
+    setBg(g, '#2BB3A3'); const d = dots(g, '#4CCDBE', 95, 17); floor(g, '#178C80', 1320);
+    el('rect', { x: W / 2 - 6, y: 1325, width: 12, height: 70, fill: K.white }, g);
+    const rope = el('path', { fill: 'none', stroke: '#C9874A', 'stroke-width': 22, 'stroke-linecap': 'round' }, g);
+    const marker = el('g', {}, g); el('path', { d: 'M0 0V-110', stroke: INK, 'stroke-width': 8 }, marker);
+    el('path', { d: 'M0 -110L70 -88L0 -66Z', fill: K.yellow, stroke: INK, 'stroke-width': 6, 'stroke-linejoin': 'round' }, marker);
+    const idn = bean(g, 'ID'), mex = bean(g, 'MX');
+    // the rope position (marker x) per beat: back and forth, then Indonesia wins with three big pulls
+    const steps = [0, -30, 10, -10, 30, 0, -40, 20, -20, 40, 10, -30, -60, -140, -260, -420];
+    const beats = steps.map((_, i) => at(10 + Math.floor(i / 4), i % 4));
+    beats.forEach((x, i) => { ev(x, 'creak', { f: 200 + (i % 4) * 30 }); if (i >= 12) punch(x, 0.025); });
+    const splat = at(13, 3);
+    ev(splat, 'splat'); ev(splat + 0.05, 'stamp');
+    s.fx.push(judge(g, 'STRONG!', 330, 700, splat, K.yellow, -7, 160, 0.95));
+    s.fx.push(burst(g, 640, 1200, splat, K.pink));
+    return t => {
+      tf(d, 0, -((t * 30) % 95));
+      let i = beats.filter(x => x <= t).length - 1; i = Math.max(0, i);
+      const from = i > 0 ? steps[i - 1] : 0, to = steps[i], p = E.back(seg(t, beats[i], beats[i] + 0.18));
+      const mx = W / 2 + lerp(from, to, p);
+      tf(marker, mx, 1180);
+      rope.setAttribute('d', `M180 1150Q${mx} ${1175 + 6 * Math.sin(t * 20)} 900 1150`);
+      const won = t >= splat - 0.2;
+      tf(idn.g, 190 + Math.min(0, mx - W / 2) * 0.25, 1320, 1.4, -12 - 6 * hitSq(t, beats[i], 1));
+      const mexX = won ? lerp(890, 560, E.in(seg(t, splat - 0.3, splat))) : 890 + Math.min(0, mx - W / 2) * 0.25;
+      tf(mex.g, mexX, 1320 + (t >= splat ? 70 * E.out(seg(t, splat, splat + 0.2)) : 0), 1.4, won ? lerp(12, 85, seg(t, splat - 0.3, splat)) : 12);
+      pose(idn, { armL: 95, armR: 95, open: t >= splat ? 1 : 0, up: t >= splat ? 1 : 0, sq: hitSq(t, beats[i], 0.12) });
+      pose(mex, { armL: 95, armR: 95, x: t >= splat, open: t >= splat ? 1 : 0, sq: hitSq(t, beats[i], 0.12) });
+      s.fx.forEach(f => f(t));
+    };
+  });
+  // ---- bar 14: back to the bracket; the semis shrink into their slots, winners light up
+  CUTS.push(at(14)); ev(at(14), 'whoosh'); ev(at(14, 1), 'ding', { f: 1046 }); ev(at(14, 2), 'ding', { f: 1318 });
+  scene(at(14), at(15), (g, s) => {
+    setBg(g, K.pink); dots(g, '#FF7BA5', 110, 20);
+    const br = bracket(g, { BR: 1, ID: 1, f1: 1, f2: 1 });
+    tf(br.b, 0, 120);
+    const winners = [['BR', br.semis[0]], ['ID', br.semis[1]]].map(([c, [x, y]], i) => { const f = flag(br.b, c, 62); return { f, x, y, t0: at(14, 1 + i) }; });
+    const dim = ['IN', 'MX'].map(c => ORDER.indexOf(c));
+    return t => { winners.forEach(w => { const p = popS(t, w.t0); tf(w.f, w.x, w.y, p); });
+      dim.forEach(i => op(br.flags[i], t >= at(14, 1) ? 0.35 : 1)); tf(br.fz, br.fin[0], br.fin[1], 1 + 0.08 * Math.sin(t * 12)); };
+  });
+  // ---- bar 15: final card
+  card(15, 'THE FINAL', 'PENALTIES', K.navy, '#2A3568');
+  // ---- bars 16-21: split stage penalties; bar 20 silence + the post; bar 21 the winning kick
+  scene(at(16), at(21), (g, s) => {
+    const halves = [['BR', 0, '#FFC628', '#FFD65A'], ['ID', 960, '#4FB8F0', '#6EC6F5']].map(([code, y0, c1, c2]) => {
+      const h = el('g', { 'clip-path': `url(#${y0 ? 'botHalf' : 'topHalf'})` }, g);
+      el('rect', { x: 0, y: y0, width: W, height: 960, fill: c1 }, h);
+      const r = rays(h, c2, 16); tf(r, 540, y0 + 480);
+      el('rect', { x: 0, y: y0 + 760, width: W, height: 200, fill: '#47A54C' }, h);
+      el('rect', { x: 0, y: y0 + 755, width: W, height: 10, fill: INK }, h);
+      // goal on the right
+      const gl = el('g', {}, h);
+      el('rect', { x: 760, y: y0 + 430, width: 260, height: 330, fill: 'none', stroke: K.white, 'stroke-width': 18 }, gl);
+      for (let k = 0; k < 7; k++) el('path', { d: `M${780 + k * 36} ${y0 + 440}V${y0 + 755}`, stroke: '#FFFFFF88', 'stroke-width': 4 }, gl);
+      for (let k = 0; k < 9; k++) el('path', { d: `M770 ${y0 + 450 + k * 36}H1012`, stroke: '#FFFFFF88', 'stroke-width': 4 }, gl);
+      const glove = el('g', {}, h);                                  // keeper's orange mitts
+      [-34, 34].forEach(dx => { el('rect', { x: dx - 30, y: -44, width: 60, height: 88, rx: 26, fill: '#FF8A2B', stroke: INK, 'stroke-width': 8 }, glove);
+        el('path', { d: `M${dx - 14} -40V-10M${dx} -44V-10M${dx + 14} -40V-10`, stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round' }, glove); });
+      const kicker = bean(h, code);
+      const ball = el('g', {}, h); el('circle', { r: 30, fill: K.white, stroke: INK, 'stroke-width': 7 }, ball);
+      el('path', { d: 'M-12 -10L12 -10L16 10L0 20L-16 10Z', fill: INK }, ball);
+      const score = el('g', {}, h); el('rect', { x: -150 + 10, y: -60 + 10, width: 300, height: 110, rx: 28, fill: INK }, score);
+      el('rect', { x: -150, y: -60, width: 300, height: 110, rx: 28, fill: K.cream, stroke: INK, 'stroke-width': 8 }, score);
+      const sf = flag(score, code, 34); tf(sf, -90, -5);
+      const st = txt(score, '0', { x: 40, y: 22, 'font-size': 76, 'font-family': FONT, 'font-weight': 700, fill: INK, 'text-anchor': 'middle' });
+      tf(score, 220, y0 + 160);
+      return { h, r, kicker, ball, glove, st, y0, code };
+    });
+    el('rect', { x: 0, y: 952, width: W, height: 16, fill: INK }, g);
+    // kicks: bars 16-17 one each per bar (BR beat 0, ID beat 2); bars 18-19 two each per bar; bar 20 BR hits the post; bar 21 ID wins
+    const kicks = [];
+    for (let bar = 16; bar <= 17; bar++) { kicks.push(['BR', at(bar, 0), 'goal']); kicks.push(['ID', at(bar, 2), 'goal']); }
+    for (let bar = 18; bar <= 19; bar++) for (let k = 0; k < 2; k++) { kicks.push(['BR', at(bar, k * 2), 'goal']); kicks.push(['ID', at(bar, k * 2 + 1), 'goal']); }
+    kicks.push(['BR', at(20, 2), 'post']); kicks.push(['ID', at(21, 0), 'win']);
+    kicks.forEach(([c, t0, res]) => { ev(t0, 'kick'); const fly = res === 'post' ? B : B * 0.5;
+      if (res === 'goal') { ev(t0 + fly, 'swish'); ev(t0 + fly + 0.03, 'ding', { f: c === 'BR' ? 880 : 988 }); }
+      if (res === 'post') { ev(t0 + fly, 'clang'); punch(t0 + fly, 0.06); }
+      if (res === 'win') { ev(t0 + fly, 'swish'); ev(t0 + fly, 'crash'); punch(t0 + fly, 0.07); } });
+    const post = at(20, 3), winT = at(21, 0) + B * 0.5;
+    s.fx.push(judge(g, 'POST!', 540, 380, post, K.pink, 7, 150, 1.0));
+
+    return t => {
+      // in bar 21 the bottom half grows to the full frame
+      halves.forEach(hh => {
+        const mine = kicks.filter(k => k[0] === hh.code);
+        const done = mine.filter(k => t >= k[1] + (k[2] === 'post' ? B : B * 0.5) && k[2] !== 'post').length;
+        hh.st.textContent = String(done);
+        const cur = mine.filter(k => k[1] <= t).pop();
+        const y0 = hh.y0;
+        let bx = 300, by = y0 + 730, gx = 890, gy = y0 + 600;
+        if (cur) { const fly = cur[2] === 'post' ? B : B * 0.5; const u = seg(t, cur[1], cur[1] + fly);
+          const tx = cur[2] === 'post' ? 770 : 900, ty = cur[2] === 'post' ? y0 + 440 : y0 + 520 + ((cur[1] * 7) % 3) * 70;
+          if (t < cur[1] + fly) { bx = lerp(300, tx, u); by = lerp(y0 + 730, ty, u) - 180 * Math.sin(u * Math.PI); }
+          else if (cur[2] === 'post') { const v = seg(t, cur[1] + fly, cur[1] + fly + 0.6); bx = lerp(770, 560, v); by = lerp(y0 + 440, y0 + 730, E.out(v)); }
+          else { bx = tx; by = ty; op(hh.ball, 1 - seg(t, cur[1] + fly + 0.15, cur[1] + fly + 0.3)); }
+          if (t < cur[1] + fly + 0.15 || cur[2] === 'post') op(hh.ball, 1);
+          gx = 890 + (cur[2] === 'goal' ? -80 : 0) * Math.sin(u * Math.PI); gy = y0 + 600 + (cur[2] === 'goal' ? 120 : -100) * E.out(u); }
+        tf(hh.ball, bx, by, 1, t * 400);
+        tf(hh.glove, gx, gy);
+        const kickPose = cur && t - cur[1] < 0.25;
+        tf(hh.kicker.g, 190, y0 + 760, 1.05, kickPose ? 8 : 0);
+        const happy = cur && cur[2] !== 'post' && t > cur[1] + B * 0.5 && t - cur[1] < B * 1.2;
+        pose(hh.kicker, { up: happy ? 1 : 0.25, open: happy ? 1 : 0, x: cur && cur[2] === 'post' && t > post, sq: hitSq(t, cur ? cur[1] : -9, 0.15) });
+        tf(hh.r, 540, y0 + 480, 1, t * (t >= at(20) && t < at(21) ? 2 : 14));
+      });
+      s.fx.forEach(f => f(t));
+    };
+  });
+  // ---- bar 21: the winning kick, full frame (hard cut on the bar line)
+  CUTS.push(at(21));
+  scene(at(21), at(22), (g, s) => {
+    setBg(g, '#4FB8F0'); const r = rays(g, '#6EC6F5', 18);
+    el('rect', { x: 0, y: 1320, width: W, height: H - 1320, fill: '#47A54C' }, g); el('rect', { x: 0, y: 1315, width: W, height: 10, fill: INK }, g);
+    const gl = el('g', {}, g);
+    el('rect', { x: 640, y: 760, width: 420, height: 560, fill: 'none', stroke: K.white, 'stroke-width': 24 }, gl);
+    for (let k = 0; k < 10; k++) el('path', { d: `M${670 + k * 40} 775V1315`, stroke: '#FFFFFF88', 'stroke-width': 5 }, gl);
+    for (let k = 0; k < 13; k++) el('path', { d: `M650 ${790 + k * 40}H1050`, stroke: '#FFFFFF88', 'stroke-width': 5 }, gl);
+    const kicker = bean(g, 'ID');
+    const ball = el('g', {}, g); el('circle', { r: 42, fill: K.white, stroke: INK, 'stroke-width': 8 }, ball);
+    el('path', { d: 'M-16 -14L16 -14L22 14L0 28L-22 14Z', fill: INK }, ball);
+    const t0 = at(21, 0), hit = t0 + B * 0.5;
+    s.fx.push(judge(g, 'CHAMPION!', 540, 520, at(21, 2), K.yellow, -6, 170, 3));
+    s.fx.push(burst(g, 860, 980, hit, K.yellow, 1.6));
+    return t => { tf(r, 540, 900, 1, t * 16);
+      const u = seg(t, t0, hit); const bx = lerp(420, 880, u), by = lerp(1280, 960, u) - 220 * Math.sin(u * Math.PI);
+      tf(ball, bx, by, 1, t * 500);
+      tf(kicker.g, 260, 1320 + (t >= hit ? hopY(t, 40) : 0), 1.6, t - t0 < 0.25 ? 10 : 0);
+      pose(kicker, { up: t >= hit ? 1 : 0.3, open: t >= hit ? 1 : 0, sq: hitSq(t, hit, 0.2) });
+      s.fx.forEach(f => f(t)); };
+  });
+  // ---- bars 22-24: group photo -> polaroid, call to action
+  CUTS.push(at(22)); ev(at(22), 'shutter'); ev(at(22) + 0.02, 'crash');
+  scene(at(22), DUR + 1, (g, s) => {
+    setBg(g, K.sky); const r = rays(g, '#6EC6F5', 20);
+    const photo = el('g', {}, g);
+    el('rect', { x: -440 + 18, y: -520 + 18, width: 880, height: 1000, fill: INK }, photo);
+    el('rect', { x: -440, y: -520, width: 880, height: 1000, fill: K.white, stroke: INK, 'stroke-width': 8 }, photo);
+    const pic = el('g', {}, photo);
+    el('rect', { x: -400, y: -480, width: 800, height: 780, fill: '#FFB870' }, pic);
+    el('rect', { x: -400, y: 160, width: 800, height: 140, fill: '#E08A4A' }, pic);
+    const order = ['IN', 'BR', 'ID', 'MX'], xs = [-300, -110, 110, 300];
+    const bs = order.map((c, i) => { const b = bean(pic, c); tf(b.g, xs[i], 170 - (c === 'ID' ? 60 : 0), c === 'ID' ? 0.95 : 0.75);
+      pose(b, { up: 1, open: 1 }); return b; });
+    const cup = el('g', {}, pic);
+    el('path', { d: 'M-60 -60H60Q60 30 0 40Q-60 30 -60 -60Z', fill: K.gold, stroke: INK, 'stroke-width': 8 }, cup);
+    el('rect', { x: -14, y: 38, width: 28, height: 40, fill: K.gold, stroke: INK, 'stroke-width': 7 }, cup);
+    el('rect', { x: -50, y: 76, width: 100, height: 24, rx: 6, fill: K.gold, stroke: INK, 'stroke-width': 7 }, cup);
+    tf(cup, 110, -260);
+    gtext(photo, 'INDONESIA WINS!', 0, 410, 76, { fill: K.yellow });
+    const cta = el('g', {}, g);
+    gtext(cta, 'WHICH COUNTRY', 0, 0, 84, { fill: K.white }); gtext(cta, 'PLAYS NEXT?', 0, 100, 84, { fill: K.yellow });
+    ev(at(22, 2), 'pop', { f: 880 }); ev(at(23, 0), 'pop', { f: 1175 });
+    return t => { tf(r, W / 2, 800, 1, t * 10);
+      const p = E.back(seg(t, at(22, 1), at(22, 1) + 0.45));
+      tf(photo, W / 2, lerp(860, 700, p), lerp(1.08, 0.86, p), lerp(0, -4, p));
+      tf(cta, W / 2, 1280, popS(t, at(23, 0)), -3); };
+  });
+  // camera punches on chosen beats of the music: downbeats of the play bars get a small one
+  for (let bar = 5; bar <= 19; bar++) if (bar !== 9 && bar !== 14 && bar !== 15) punch(at(bar), 0.012);
+}
+
+// ---------------------------------------------------------------- subtitles (telop plates at the bottom)
+let SUBS = [];
+function buildSubs() {
+  const hud = document.getElementById('hud');
+  SUBS = LINES.map(l => { const g = el('g', {}, hud);
+    const words = l.text.toUpperCase(), two = words.length > 26, size = two ? 54 : 60;
+    const parts = two ? splitLine(words) : [words];
+    const w = Math.min(1020, Math.max(...parts.map(x => x.length)) * size * 0.6 + 80), h = two ? 180 : 116;
+    el('rect', { x: -w / 2 + 10, y: -h / 2 + 10, width: w, height: h, rx: 30, fill: INK }, g);
+    el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 30, fill: K.navy, stroke: INK, 'stroke-width': 6 }, g);
+    parts.forEach((x, i) => txt(g, x, tAttr(size, two ? -14 + i * 66 : 22)));
+    return { g, l, two: words.length > 30 }; });
+}
+function splitLine(s) { const w = s.split(' '); const h = Math.ceil(w.length / 2); return [w.slice(0, h).join(' '), w.slice(h).join(' ')]; }
+function tAttr(size, y) { return { x: 0, y, 'font-size': size, 'font-family': FONT, 'font-weight': 700, fill: K.white, stroke: INK, 'stroke-width': size * 0.14, 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'text-anchor': 'middle' }; }
+
+// ---------------------------------------------------------------- render(t)
+function render(t) {
+  for (const s of SCENES) { const on = t >= s.t0 && t < s.t1; show(s.g, on); if (on && s.u) s.u(t); }
+  // camera: punches (decay ~0.16 s), and a scene's snap zoom
+  let z = 0; for (const [t0, a] of PUNCH) if (t >= t0 && t < t0 + 0.3) z += a * Math.exp(-(t - t0) / 0.06);
+  z = Math.min(z, 0.06);
+  const cur = SCENES.find(s => t >= s.t0 && t < s.t1); const sz = cur && cur.s.zoom;
+  const cam = document.getElementById('cam');
+  if (sz) { const [k, fx_, fy] = sz; cam.setAttribute('transform', `translate(${W / 2} ${H * 0.45}) scale(${(k * (1 + z)).toFixed(4)}) translate(${-fx_} ${-fy})`); }
+  else cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${(1 + z).toFixed(4)}) translate(${-W / 2} ${-H / 2})`);
+  // cut flash
+  let f = 0; for (const c of CUTS) if (t >= c && t < c + 0.12) f = Math.max(f, 0.8 * (1 - (t - c) / 0.12));
+  op(document.getElementById('flash'), f);
+  // the end: fade on the last half bar
+  op(document.getElementById('fade'), seg(t, DUR - 0.9, DUR));
+  // subtitles
+  for (const s of SUBS) { const [a, b] = subOf(s.l); const on = t >= a && t < b; show(s.g, on);
+    if (on) tf(s.g, W / 2, 1600 + 40 * (1 - E.out(seg(t, a, a + 0.25))), lerp(0.85, 1, E.back(seg(t, a, a + 0.3)))); }
+}
+window.render = render;
+window.TEXTS = (t) => SUBS.filter(s => { const [a, b] = subOf(s.l); return t >= a && t < b; })
+  .map(s => ({ id: s.l.id, text: s.l.text, x0: 60, y0: 1540, x1: 1020, y1: 1660 }));
+
+(async () => {
+  try { const r = await fetch('voices/dur.json'); if (r.ok) DURS = await r.json(); } catch (e) {}
+  await document.fonts.load("700 60px 'Fredoka'"); await document.fonts.ready;
+  buildAll();
+  buildSubs();
+  LINES.forEach(l => ev(l.t, 'voice', { id: l.id }));
+  EV.sort((a, b) => a.t - b.t);
+  render(0);
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

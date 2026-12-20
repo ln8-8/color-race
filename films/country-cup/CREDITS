@@ -1,0 +1,9 @@
+COUNTRY CUP — credits for third-party material
+
+Font: Fredoka (variable), Copyright 2016 The Fredoka Project Authors, SIL Open Font License 1.1
+      https://github.com/google/fonts/tree/main/ofl/fredoka  (licence text: fonts/OFL.txt)
+Voice: Kokoro-82M text-to-speech (voice am_puck), Apache License 2.0, https://github.com/thewh1teagle/kokoro-onnx
+       Speech check: faster-whisper small.en (MIT).
+Music and sound effects: synthesized for this film in mix.py (no samples).
+Pictures: drawn in code (index.html). Flags are simplified flat drawings.
+Characters, story and design: original. Made with the Lemo-Opuscar film library's tools (MIT code).
