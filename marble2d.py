@@ -433,6 +433,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         rng.shuffle(start)
     alive = list(start)
     info = {c[0]: c for c in alive}
+    if F.CUP:
+        F.CUP["favs"] = F.favourites([c[0] for c in start])
     balls = F.Balls() if render else None
     os.makedirs(out_dir, exist_ok=True)
     stem = os.path.join(out_dir, name or f"marble_{seed}")
@@ -444,9 +446,15 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     vt = lambda: frame_no[0] / FPS                     # noqa: E731
     last_img = [None]
 
+    loop = {"first": None, "last": None}
+
     def emit(img):
         if render and (not preview or frame_no[0] % 10 == 0):
             ff.stdin.write(img.tobytes())
+        if render and not long_form:
+            if loop["first"] is None:
+                loop["first"] = img.copy()
+            loop["last"] = img
         frame_no[0] += 1
 
     if long_form:                                       # intro: every country, appearing fast
@@ -589,6 +597,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 draw_hud(d, frame, balls, info, n, quota, shown_q, li, final, order, bodies)
                 now = phase_t
                 cy = H * 0.5
+                if li == 0 and phase == "run" and 2.6 <= now < 6.5 and F.CUP.get("favs") and not long_form:
+                    F.draw_favourites(d, frame, balls, W, H - 360, F.CUP["favs"], now - 2.6)
                 if li == 0 and phase == "run" and now < 2.6 and not F.CUP.get("final") and not long_form:  # the hook
                     pop = min(1, now / 0.15)
                     wob = 1 + 0.04 * math.sin(now * 14)
@@ -639,10 +649,13 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
             dd.rectangle([0, y, W, y + 4], fill=_mix(LOOK["bg"][0], LOOK["bg"][1], y / H))
         shown = (champ[0], champ[1], "@" + LABELS[champ[0]].upper()) if champ[0] in LABELS else champ
         F.draw_outro(shown, base, balls, emit, W, H, LONG, pyr)
+        if not long_form and loop["first"] is not None:                # seamless loop back to the start
+            for fr in F.loop_frames(loop["last"], loop["first"]):
+                emit(fr)
         ff.stdin.close()
         ff.wait()
     else:
-        frame_no[0] += int(F.outro_seconds(LONG) * FPS)
+        frame_no[0] += int(F.outro_seconds(LONG) * FPS) + (14 if not long_form else 0)
     total = frame_no[0] / FPS
     meta = {"seed": seed, "style": "marble", "world": theme, "place": F.T["title"], "pit": F.T["pit"], "paths": paths,
             "character": "flags", "layout": layout, "countries": [c[2] for c in start], "runners": [c[2] for c in start],
