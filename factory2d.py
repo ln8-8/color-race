@@ -77,8 +77,11 @@ THEMES = {
     "neon": dict(title="Neon City", pit="ZAPPER", bg=((16, 8, 36), (50, 10, 60)), rail=(255, 60, 200),
                  stripe=((60, 255, 220), (30, 10, 50)), bump=(255, 230, 50), pit_bg=(10, 4, 24), pit_fx="zap",
                  pit_col=(60, 255, 220), deco="skyline", spark=(255, 255, 120)),
+    "xmas": dict(title="Christmas Village", pit="COAL SACK", bg=((34, 56, 104), (14, 22, 52)), rail=(214, 40, 52),
+                 stripe=((214, 40, 52), (250, 250, 250)), bump=(40, 160, 80), pit_bg=(20, 18, 22), pit_fx="spikes",
+                 pit_col=(250, 206, 70), deco="snow", spark=(255, 230, 120)),
 }
-THEME_NAMES = list(THEMES)
+THEME_NAMES = [k for k in THEMES if k != "xmas"]      # xmas only in Christmas Cup week
 T = dict(THEMES["factory"])
 
 
@@ -1624,7 +1627,7 @@ if __name__ == "__main__":
     ap.add_argument("--long", action="store_true", help="landscape 2-3 min video with all countries")
     ap.add_argument("--countries", type=int, default=None)
     ap.add_argument("--preview", action="store_true")
-    ap.add_argument("--theme", default="factory", choices=THEME_NAMES)
+    ap.add_argument("--theme", default="factory", choices=list(THEMES))
     a = ap.parse_args()
     n = a.countries or (len(COUNTRIES) if a.long else 32)
     m = render_video(a.seed, a.out, n, "landscape" if a.long else "portrait", a.preview, theme=a.theme)[1]

@@ -52,6 +52,7 @@ LOOKS = {
     "candy":   dict(bg=((255, 232, 244), (244, 182, 214)), grid=(250, 210, 230), main=(255, 110, 170), acc=(110, 220, 190), peg=(250, 250, 250)),
     "sea":     dict(bg=((168, 222, 246), (34, 98, 160)), grid=(150, 204, 236), main=(255, 140, 90), acc=(255, 220, 80), peg=(240, 240, 250)),
     "neon":    dict(bg=((40, 26, 64), (12, 8, 26)), grid=(60, 42, 92), main=(255, 60, 200), acc=(60, 240, 255), peg=(240, 240, 255)),
+    "xmas":    dict(bg=((34, 56, 104), (14, 22, 52)), grid=(46, 70, 120), main=(214, 40, 52), acc=(40, 160, 80), peg=(250, 206, 70)),
 }
 LOOK = {}
 
@@ -285,6 +286,69 @@ def plank(d, a, b, rad, col, shadow=True):
     d.line([(a[0], a[1] - w * 0.22), (b[0], b[1] - w * 0.22)], fill=hi, width=max(2, int(w * 0.22)))
 
 
+def _tree(d, x, y, h, rng):
+    """A Christmas tree standing on (x, y), h pixels tall, with baubles and a star."""
+    d.rectangle([x - h * 0.06, y - h * 0.14, x + h * 0.06, y], fill=(110, 70, 40), outline=OL, width=3)
+    for k, (w, top, bot) in enumerate([(0.42, 0.40, 0.14), (0.34, 0.64, 0.36), (0.25, 0.90, 0.58)]):
+        pts = [(x - h * w, y - h * bot), (x, y - h * top - h * 0.12), (x + h * w, y - h * bot)]
+        d.polygon(pts, fill=(30, 130, 66), outline=OL, width=4)
+        for j in range(4):
+            bx = x + rng.uniform(-w * 0.7, w * 0.7) * h
+            by = y - h * (bot + rng.uniform(0.04, 0.16))
+            col = rng.choice([(230, 40, 50), (250, 206, 70), (80, 170, 255), (255, 255, 255)])
+            d.ellipse([bx - 9, by - 9, bx + 9, by + 9], fill=col, outline=OL, width=2)
+    sx, sy, rr = x, y - h * 1.04, h * 0.09
+    star = [(sx + (rr if i % 2 == 0 else rr * 0.45) * math.sin(i * math.pi / 5),
+             sy - (rr if i % 2 == 0 else rr * 0.45) * math.cos(i * math.pi / 5)) for i in range(10)]
+    d.polygon(star, fill=(255, 220, 60), outline=OL)
+
+
+def _present(d, x, y, s, col, rib):
+    d.rectangle([x - s / 2, y - s, x + s / 2, y], fill=col, outline=OL, width=3)
+    d.rectangle([x - s * 0.08, y - s, x + s * 0.08, y], fill=rib)
+    d.rectangle([x - s / 2, y - s * 0.58, x + s / 2, y - s * 0.44], fill=rib)
+    d.ellipse([x - s * 0.3, y - s - s * 0.22, x, y - s + 2], outline=rib, width=5)
+    d.ellipse([x, y - s - s * 0.22, x + s * 0.3, y - s + 2], outline=rib, width=5)
+
+
+def xmas_decor(d, Hc, cs, rng):
+    """Christmas Cup: snow banks, trees and presents along the walls, fairy lights on top, presents at the finish."""
+    rng = random.Random(rng.random())
+    for x in range(0, W, 46):                                    # fairy lights across the top
+        y = 26 + 14 * math.sin(x / 70)
+        d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=[(230, 40, 50), (250, 206, 70), (60, 200, 90), (80, 170, 255)][(x // 46) % 4])
+    y, side = 420.0, 1
+    while y < cs.finish_y - 300:                                 # trees along alternating walls, behind the parts
+        x = (X0 + 60) if side < 0 else (X1 - 60)
+        _tree(d, x, y, rng.uniform(190, 250), rng)
+        if rng.random() < 0.6:
+            _present(d, x + (70 if side < 0 else -70), y, 46, rng.choice([(214, 40, 52), (60, 120, 220), (250, 206, 70)]),
+                     (255, 255, 255))
+        y += rng.uniform(380, 520)
+        side = -side
+    gy = cs.bottom - 22                                          # finish area: snow on the floor, two trees, presents
+    d.rectangle([0, gy - 20, W, Hc], fill=(236, 244, 252))
+    _tree(d, X0 + 110, gy - 14, 230, rng)
+    _tree(d, X1 - 110, gy - 14, 230, rng)
+    for k in range(5):
+        px = W / 2 + (k - 2) * 120 + rng.uniform(-14, 14)
+        _present(d, px, gy - 14, rng.uniform(48, 66), [(214, 40, 52), (40, 160, 80), (60, 120, 220), (250, 206, 70)][k % 4],
+                 [(255, 255, 255), (250, 206, 70)][k % 2])
+
+
+class Snow:
+    """Snowflakes falling over the whole frame (screen space), seeded so the loop stays stable."""
+    def __init__(self, seed, n=110):
+        r = random.Random(seed)
+        self.f = [(r.uniform(0, W), r.uniform(0, H), r.uniform(2.5, 7), r.uniform(60, 160), r.uniform(0, 6.3)) for _ in range(n)]
+
+    def draw(self, d, t, cam=0.0):
+        for x, y, s, v, ph in self.f:
+            yy = (y + v * t - cam * 0.25) % H
+            xx = (x + 18 * math.sin(t * 1.3 + ph)) % W
+            d.ellipse([xx - s, yy - s, xx + s, yy + s], fill=(255, 255, 255))
+
+
 def course_image(cs, fx):
     """The whole course pre-drawn (static parts), cropped by the camera every frame."""
     Hc = int(cs.bottom + H)
@@ -297,6 +361,8 @@ def course_image(cs, fx):
         d.line([(x, 0), (x, Hc)], fill=LOOK["grid"], width=2)
     for y in range(0, Hc, 60):
         d.line([(0, y), (W, y)], fill=LOOK["grid"], width=2)
+    if LOOK == LOOKS["xmas"]:
+        xmas_decor(d, Hc, cs, fx)
     # finish line: checkered strip + sign
     fy = cs.finish_y
     sq = 30
@@ -416,6 +482,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     LOOK.update(LOOKS[theme])
     rng = np.random.default_rng(seed)
     pyr = random.Random(seed)
+    snow = Snow(seed) if theme == "xmas" and render else None
     n_start = min(n_start, len(COUNTRIES))
     idx = rng.permutation(len(COUNTRIES))[:n_start]
     start = [COUNTRIES[i] for i in idx]
@@ -566,6 +633,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 frame = bg.crop((0, int(cam), W, int(cam) + H))
                 d = ImageDraw.Draw(frame)
                 draw_kin(d, cs, cam, t)
+                if snow:
+                    snow.draw(d, vt(), cam)
                 order = qualified + sorted(bodies, key=lambda c: -bodies[c][0].position.y)
                 leader = order[len(qualified)] if len(order) > len(qualified) else None
                 for cc, (b, s) in bodies.items():

@@ -56,7 +56,7 @@ Today's track: {place}. {n_runners} {who}. Meteors, lightning, landmines, trapdo
 New races every day — subscribe so you don't miss your color's revenge.
 
 #shorts #pickacolor #colorrace #race #whowillwin #satisfying"""
-PLACE_EMOJI = {"factory": "🏭", "space": "🚀", "ice": "🧊", "jungle": "🌴", "volcano": "🌋", "candy": "🍭", "sea": "🦈", "neon": "🌃"}
+PLACE_EMOJI = {"factory": "🏭", "space": "🚀", "ice": "🧊", "jungle": "🌴", "volcano": "🌋", "candy": "🍭", "sea": "🦈", "neon": "🌃", "xmas": "🎄"}
 FACTORY_TITLES = [
     "Which Country Survives the {place}? {e} #shorts",
     "32 Countries Enter the {place}, Only ONE Survives! 🌍 #shorts",
@@ -407,7 +407,7 @@ def main():
             if style == "2d":                                       # 2D = the country race (Flag Factory)
                 world = next_place(i, rng)
                 if (today.month, today.day) in [(12, d) for d in range(21, 26)]:
-                    world = "ice"                                   # Christmas Cup week: the snowy Ice Cave
+                    world = "xmas"                                  # Christmas Cup week: the Christmas Village
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
                 season = cup.season(state, today) if world_cup else None
