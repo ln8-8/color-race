@@ -135,26 +135,38 @@ FINAL_TITLES = [
 
 OLY_TITLES = {   # linted with yt-package/title.py: short enough for the mobile feed, a name or a number in each
     "penalties": ["Can {l1} Beat the Keeper? ⚽", "32 Countries, 1 Penalty Winner ⚽", "{l1} vs {l2} Penalty Duel ⚽"],
-    "sumo": ["32 Countries Sumo: Can {l1} Win? 🥋", "Can {l1} Survive 31 Countries? 🥋", "Last of 32 in the Ring Wins 🥋"],
+    "sumo": ["Can Anyone Stop {l1}? 🥋", "32 Countries Sumo: Can {l1} Win? 🥋", "Can {l1} Survive 31 Countries? 🥋", "Last of 32 in the Ring Wins 🥋"],
     "bowling": ["{l1} vs {l2}: Bowling Duel 🎳", "8 Countries, 1 Bowling Champion 🎳", "Can {l1} Bowl a Strike? 🎳"],
     "skijump": ["Can {l1} Win the Ski Jump? ⛷️", "7 Countries, 1 Giant Ski Jump ⛷️", "{l1} vs {l2} Ski Jump Final ⛷️"],
-    "football": ["Can {l1} Beat 31 Countries? ⚽", "32 Countries, 1 Goal Wins ⚽", "{l1} vs 31 Countries: Who Scores? ⚽"],
+    "football": ["Can Anyone Stop {l1}? ⚽", "Can {l1} Beat 31 Countries? ⚽", "32 Countries, 1 Goal Wins ⚽", "{l1} vs 31 Countries: Who Scores? ⚽"],
     "basketball": ["Can {l1} Make the Half-Court Shot? 🏀", "16 Countries, 1 Basketball Champ 🏀", "{l1} vs {l2} Basketball Duel 🏀"],
-    "marble": ["Can {l1} Win the Marble Run? 🏁", "32 Countries, 1 Marble Winner 🏁", "{l1} vs 31 Countries: Marble Run 🏁"],
+    "marble": ["Can Anyone Stop {l1}? 🏁", "32 Countries Escape the {place} 🏁", "32 Countries vs the {pit} 🏁"],
     "final": ["{l1} vs {l2} vs {l3}: Final 🏆", "Top 8 Countries, 1 Champion 🏆"],
 }
+
+
+CHRISTMAS = ["Which Country Wins the Christmas Cup? 🎄", "32 Countries, 1 Christmas Cup 🎄",
+             "Can Anyone Stop {l1} at Christmas? 🎄"]
 
 
 def title_fmt(cup, p, place, emoji, today):
     order = [c for c, _ in standings(cup)] if not p["final"] else p["roster"]
     days = (dt.date.fromisoformat(cup["final"]) - today).days
     return dict(l1=nice(order[0]), l2=nice(order[1]), l3=nice(order[2]), f1=flag(order[0]), r=p.get("round", 0),
-                place=place, e=emoji, days=max(1, days))
+                place=place, e=emoji, days=max(1, days), pit=PITS.get(place, "Lava").title())
+
+
+PITS = {"Factory": "SHREDDER", "Space Station": "BLACK HOLE", "Ice Cave": "FREEZER", "Jungle Temple": "PIRANHA RIVER",
+        "Volcano": "LAVA", "Candy Factory": "CHOCOLATE", "Deep Sea": "SHARK TANK", "Neon City": "ZAPPER"}
 
 
 def templates(cup, p, today):
+    leader_gold = olympics(cup) and cup["medals"].get(standings(cup)[0][0], [0])[0] > 0
+    keep = (lambda ts: [x for x in ts if "Stop" not in x] or ts) if not leader_gold else (lambda ts: ts)
+    if (today.month, today.day) in [(12, d) for d in range(21, 26)] and not p["final"]:   # the Christmas Cup
+        return keep(CHRISTMAS)
     if olympics(cup):
-        return OLY_TITLES["final" if p["final"] else p.get("sport", "marble")]
+        return keep(OLY_TITLES["final" if p["final"] else p.get("sport", "marble")])
     if p["final"]:
         return FINAL_TITLES
     if p["round"] == 1:

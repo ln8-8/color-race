@@ -28,6 +28,8 @@ FORMATS = [
     ("talent", 5, "a talent show: each country performs one act, judges score, a surprise winner"),
     ("cookoff", 3, "a cook-off: three countries cook a national dish, the judges taste and score"),
     ("olympic", 6, "one olympic event (pick a sport) with heats and a final"),
+    ("villain", 8, "countries vs a villain or a trap (a monster, a storm, a maze to escape): one by one they are caught, one escapes"),
+    ("escape", 6, "an escape: countries must get out of a dangerous place (cave, volcano, ice, labyrinth) before it closes"),
 ]
 # countries with big audiences + a few surprises (never Taiwan, Hong Kong or Macao as countries: AUTOFILM.md)
 POPULAR = ["Brazil", "India", "Indonesia", "Mexico", "Philippines", "Pakistan", "Bangladesh", "Nigeria", "Egypt", "Turkey",

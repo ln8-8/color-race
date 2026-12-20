@@ -406,6 +406,8 @@ def main():
                 print(f"-- short {i + 1}/{len(times)}: country race", flush=True)
             if style == "2d":                                       # 2D = the country race (Flag Factory)
                 world = next_place(i, rng)
+                if (today.month, today.day) in [(12, d) for d in range(21, 26)]:
+                    world = "ice"                                   # Christmas Cup week: the snowy Ice Cave
                 character, who = "flags", "Countries"
                 print(f"   -> country race in: {world}", flush=True)
                 season = cup.season(state, today) if world_cup else None
