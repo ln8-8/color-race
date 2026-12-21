@@ -48,6 +48,22 @@ Films/country-cup/ is a finished example of the whole flow (index.html, mix.py, 
   `gh api -X POST repos/ln8-8/color-race/actions/workflows/upload-film.yml/dispatches -f ref=main -f "inputs[film]=<name>"`
   and check that the run ends with "uploaded ... (scheduled ...)".
 
+## Widescreen long film (every 2 days)
+When the task says "widescreen", run `python tools/pick_film.py --wide` instead and follow everything above with
+these changes:
+- Landscape 1920x1080 (`--size 1920x1080` for every render tool), 2-4 minutes (BRIEF.json `length_s`).
+- Structure for watch time: a 5-second cold open that shows the stakes and the countries, then 3-5 rounds/acts with a
+  scoreboard or bracket between them, at least one comeback or upset, a big final, the champion, and an end screen
+  (last 15 s) that asks viewers to comment the next countries and to subscribe. Change scene or angle at least every
+  6-8 seconds; keep the narrator's lines short.
+- Subtitles anywhere above the bottom 10% of the frame (no Shorts UI here).
+- Chapters: write 4-6 chapters (first at 0:00, each at least 10 s) into the description.
+- Thumbnail: `thumb.jpg`, 1280x720, under 2 MB: the winner and two rivals big, 2-4 huge words (e.g. "WHO ESCAPES?"),
+  high contrast, readable on a phone. Put `"thumbnail": "thumb.jpg"` and `"kind": "long"` in youtube.json.
+- Title: no `#shorts`; lint it with tools/ytskill/title.py (90+), under ~60 characters.
+- Keep the mp4 under 90 MB (GitHub refuses files over 100 MB; git-lfs is not used): crf 23-26, raise it if needed.
+- `publish_at` from BRIEF.json (21:00 UTC; the channel's other long videos go out at 15:00 and 19:00).
+
 ## 4. If something fails
 Fix and retry inside the time you have. If the film cannot be finished (a style that won't render here, a tool that
 keeps failing), pick the next style with `python tools/pick_film.py` again (it records the failed one too) and make
