@@ -1,0 +1,16 @@
+THE PAPER RIVER CUP — credits
+
+Made with the Lemo-Opuscar film library (style: Flow-field Wind Lines), all picture and sound generated in code.
+
+Fonts (SIL Open Font License 1.1, files in fonts/, licence texts fonts/OFL.txt and fonts/OFL-plex.txt):
+- Newsreader (roman and italic) — Production Type, https://github.com/google/fonts/tree/main/ofl/newsreader
+- IBM Plex Mono Medium — IBM, https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+
+Voice: Kokoro-82M via kokoro-onnx (Apache-2.0), voice bf_emma; checked with faster-whisper (MIT), Whisper small.en (MIT).
+
+Music, foley and river sound: synthesized in mix.py (numpy/scipy), no samples.
+
+Map: a fictional river drawn for this film (tools/world.py); no real place, no borders.
+The current: a potential-flow stream function solved on that river (Laplace + a Poisson whirlpool), bank friction
+1 - 0.7 exp(-d/30); speeds are model values in knots, not real measurements.
+Flags: simple patches of the national flags of Iceland, Germany, Colombia and Poland.

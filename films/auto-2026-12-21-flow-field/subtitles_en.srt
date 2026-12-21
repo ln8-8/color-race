@@ -1,0 +1,47 @@
+1
+00:00:00,150 --> 00:00:04,120
+Your country is a paper boat. Which of 4 boats makes it out?
+
+2
+00:00:04,550 --> 00:00:08,010
+This river is the bracket. Every line is the current.
+
+3
+00:00:08,600 --> 00:00:12,700
+Semi-final 1: Iceland against Germany, and one big rock.
+
+4
+00:00:12,750 --> 00:00:16,150
+Germany takes the middle line, straight into slack water.
+
+5
+00:00:16,200 --> 00:00:20,200
+Iceland rides the fast lines round it. Iceland is through!
+
+6
+00:00:20,300 --> 00:00:24,700
+Semi-final 2: Colombia against Poland. The water starts to turn.
+
+7
+00:00:24,750 --> 00:00:27,050
+Poland is pulled into the spiral.
+
+8
+00:00:27,100 --> 00:00:30,130
+Colombia rides the edge and slingshots out!
+
+9
+00:00:31,000 --> 00:00:33,450
+The final. The fastest line is red.
+
+10
+00:00:33,500 --> 00:00:37,170
+Iceland leads by the bank. Colombia goes for the red.
+
+11
+00:00:40,450 --> 00:00:42,510
+Colombia wins the river!
+
+12
+00:00:43,900 --> 00:00:47,330
+Which country should race next? Tell us in the comments.
