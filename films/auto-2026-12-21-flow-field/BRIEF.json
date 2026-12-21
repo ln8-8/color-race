@@ -1,0 +1,19 @@
+{
+ "name": "auto-2026-12-21-flow-field",
+ "date": "2026-12-21",
+ "style": "flow-field",
+ "format": "bracket",
+ "format_hint": "a knockout bracket: two semi-finals with different challenges, then a final",
+ "countries": [
+  "Iceland",
+  "Germany",
+  "Colombia",
+  "Poland"
+ ],
+ "winner": "Colombia",
+ "length_s": "40-55",
+ "size": "1080x1920",
+ "language": "English",
+ "voice": "English AI narrator (Kokoro), every line speech-checked",
+ "publish_at": "2026-12-21T16:00:00Z"
+}

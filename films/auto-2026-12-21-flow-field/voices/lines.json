@@ -1,0 +1,89 @@
+[
+ {
+  "id": "l01",
+  "text": "Your country is a paper boat. Which of four boats makes it out?",
+  "sub": "Your country is a paper boat. Which of 4 boats makes it out?",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l02",
+  "text": "This river is the bracket. Every line is the current.",
+  "sub": "This river is the bracket. Every line is the current.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l03",
+  "text": "Semi-final one: Iceland against Germany, and one big rock.",
+  "sub": "Semi-final 1: Iceland against Germany, and one big rock.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l04",
+  "text": "Germany takes the middle line, straight into slack water.",
+  "sub": "Germany takes the middle line, straight into slack water.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l05",
+  "text": "Iceland rides the fast lines round it. Iceland is through!",
+  "sub": "Iceland rides the fast lines round it. Iceland is through!",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l06",
+  "text": "Semi-final two: Colombia against Poland. The water starts to turn.",
+  "sub": "Semi-final 2: Colombia against Poland. The water starts to turn.",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "asr": "Semifinal two: Colombia against Poland. The water starts to turn."
+ },
+ {
+  "id": "l07",
+  "text": "Poland is pulled into the spiral.",
+  "sub": "Poland is pulled into the spiral.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l08",
+  "text": "Colombia rides the edge and slingshots out!",
+  "sub": "Colombia rides the edge and slingshots out!",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "asr": "Columbia rides the edge and slingshots out!"
+ },
+ {
+  "id": "l09",
+  "text": "The final. The fastest line is red.",
+  "sub": "The final. The fastest line is red.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l10",
+  "text": "Iceland leads by the bank. Colombia goes for the red.",
+  "sub": "Iceland leads by the bank. Colombia goes for the red.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ },
+ {
+  "id": "l11",
+  "text": "Colombia wins the river!",
+  "sub": "Colombia wins the river!",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "asr": "Columbia wins the river!"
+ },
+ {
+  "id": "l12",
+  "text": "Which country should race next? Tell us in the comments.",
+  "sub": "Which country should race next? Tell us in the comments.",
+  "voice": "bf_emma",
+  "speed": 1.05
+ }
+]
