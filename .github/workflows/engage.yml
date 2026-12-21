@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install google-api-python-client google-auth
+      - run: pip install google-api-python-client google-auth numpy pymunk pillow
       - name: Stats, analytics and comment replies
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
