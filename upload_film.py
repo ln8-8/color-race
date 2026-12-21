@@ -6,7 +6,7 @@ import os
 import sys
 
 import brain
-from upload import upload
+from upload import set_thumbnail, upload
 
 
 def main(name):
@@ -21,6 +21,11 @@ def main(name):
     if at and dt.datetime.fromisoformat(at.replace("Z", "+00:00")) <= now + dt.timedelta(minutes=20):
         at = None                                          # time already passed: publish now
     vid = upload(os.path.join(folder, meta["file"]), meta["title"], meta["description"], meta.get("tags", []), at)
+    if meta.get("thumbnail"):                              # long films: a custom 1280x720 thumbnail
+        try:
+            set_thumbnail(vid, os.path.join(folder, meta["thumbnail"]))
+        except Exception as e:                             # noqa: BLE001 - the video is up; a thumbnail is a bonus
+            print(f"thumbnail not set: {e}")
     videos.append({"video_id": vid, "kind": meta.get("kind", "short"), "title": meta["title"], "format": "film",
                    "style": "film", "published": at or now.isoformat(), "source_file": f"films/{name}"})
     brain.save_videos(videos)
