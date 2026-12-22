@@ -1,0 +1,78 @@
+name: social
+
+# Posts the day's Short to Instagram Reels after it is public on YouTube (see social.py). Does nothing without the secret IG_TOKEN.
+# Actions -> social -> Run workflow with "check" only tests the connection.
+on:
+  schedule:
+    - cron: "23 11,13,16 * * *"        # tried three times a day; every Short is posted only once
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "only test the connection"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: agent-memory
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: go
+        run: |
+          if [ -z "$IG_TOKEN" ]; then echo "IG_TOKEN is not set yet - nothing to do"; else echo "on=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.go.outputs.on
+        with:
+          python-version: "3.12"
+      - if: steps.go.outputs.on
+        run: |
+          pip install -r requirements.txt
+          python social.py check
+      - name: Get the newest daily videos
+        id: run
+        if: steps.go.outputs.on && !inputs.check
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=completed&per_page=20" --jq '.workflow_runs[].id'); do
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[]|select(.expired|not)]|length')" != "0" ]; then
+              gh run download "$id" -D social && echo "ok=1" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+      - name: Make the Reels and give them a public link
+        if: steps.run.outputs.ok
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          python social.py prepare social reels
+          if ls reels/*.mp4 >/dev/null 2>&1; then
+            cp -r reels /tmp/pub && cd /tmp/pub && rm items.json && git init -q -b reels && git add . 
+            git -c user.name=color-race-agent -c user.email=agent@users.noreply.github.com commit -q -m "temporary: Reels for Instagram"
+            git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" reels
+            echo "REELS_URL=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          fi
+      - name: Post
+        if: steps.run.outputs.ok && env.REELS_URL
+        run: python social.py post reels
+      - name: Save agent memory, remove the temporary link
+        if: always() && steps.run.outputs.ok
+        run: |
+          git config user.name "color-race-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add data || true
+          git commit -m "agent memory: Instagram" || echo "nothing to save"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"
+          git push origin --delete reels || true

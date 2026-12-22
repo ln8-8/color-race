@@ -234,16 +234,13 @@ def at_time(today, hhmm, now):
 
 
 def one_a_day(today, videos):
-    """ONE good video a day (the owner's choice, Dec 22 2026): what this run makes as (short times, long times, reason).
-    Escape days (every 2nd day) belong to the long escape video, which is made separately (escape-film workflow); the
-    days between get one Short. A day that already has a video (published or scheduled) gets nothing more."""
-    if any(str(v.get("published", "")).startswith(today.isoformat()) and v.get("video_id") for v in videos):
-        return [], [], "a video is already planned for today"
-    if (today.month, today.day) == NY_LONG_DAY:
-        return [], ["14:00"], "New Year long video"
-    if (today - EPOCH).days % 2 == 1:
-        return [], [], "escape video day"
-    return ["13:00"], [], "Short day"
+    """A calm schedule (the owner's choice, Dec 22 2026): ONE Short every day, and a long video every 2nd day.
+    The long one is the escape video, made separately (escape-film workflow); only the New Year one is made here.
+    Returns (short times, long times, reason). A kind that is already published or planned today is not made again."""
+    have = {v.get("kind") for v in videos if str(v.get("published", "")).startswith(today.isoformat()) and v.get("video_id")}
+    shorts = [] if "short" in have else ["11:00"]
+    longs = ["15:00"] if (today.month, today.day) == NY_LONG_DAY and "long" not in have else []
+    return shorts, longs, f"{len(shorts)} Short" + (" + the New Year long video" if longs else "")
 
 
 def main():
@@ -276,7 +273,7 @@ def main():
     if one:
         times, long_times, why = one_a_day(today, videos)
         world_cup = False                                   # the cup needs several rounds a day
-        print(f"== one video a day: {why}")
+        print(f"== calm schedule: {why}")
         if not times and not long_times:
             state["last_daily"] = today.isoformat()
             brain.save_state(state)
