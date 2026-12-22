@@ -34,7 +34,8 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1
           pip install -r requirements.txt skia-python==144.1
-      - run: python escape_make.py out --race "films/$FILM/race.pkl.xz" --only video --shard ${{ matrix.shard }}/8
+      - run: |
+          python escape_make.py out --world "$(python -c "import json,os; print(json.load(open('films/'+os.environ['FILM']+'/youtube.json'))['world'])")" --race "films/$FILM/race.pkl.xz" --only video --shard ${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.shard }}
@@ -66,7 +67,7 @@ jobs:
           merge-multiple: true
       - name: Join and check
         run: |
-          python escape_make.py out --race "films/$FILM/race.pkl.xz" --only video --join "films/$FILM/sound.m4a"
+          python escape_make.py out --world "$(python -c "import json,os; print(json.load(open('films/'+os.environ['FILM']+'/youtube.json'))['world'])")" --race "films/$FILM/race.pkl.xz" --only video --join "films/$FILM/sound.m4a"
           mv out/escape.mp4 "films/$FILM/escape.mp4"
       - name: Upload the film
         if: ${{ inputs.upload }}

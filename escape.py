@@ -276,6 +276,79 @@ def far_layer(cols, seed):
     return s.makeImageSnapshot()
 
 
+def lamp(c, cols, idx, x, t, k):
+    """A torch on the far wall."""
+    fl = 1 + .12 * math.sin(t * 13 + k * 3) + .08 * math.sin(t * 29 + k)
+    g = bake(("torch", idx), 256, 256, lambda q: q.drawCircle(128, 128, 128, P(cols[6], shader=rad(
+        (128, 128), 128, [skia.ColorSetA(cols[6], 125), skia.ColorSetA(cols[6], 0)]))))
+    c.drawImageRect(g, skia.Rect.MakeXYWH(x - 200 * fl, 520 - 200 * fl, 400 * fl, 400 * fl), LINEAR, P(0xFFFFFFFF, add=1))
+    c.drawRect(skia.Rect.MakeXYWH(x - 9, 540, 18, 84), P(cols[3]))
+    for w_, h_, col in ((26, 74, cols[6]), (15, 46, 0xFFFFFFE0)):
+        pa = skia.Path()
+        pa.moveTo(x - w_, 540)
+        pa.quadTo(x - w_, 540 - h_ * .5, x + 8 * math.sin(t * 15 + k), 540 - h_ * fl)
+        pa.quadTo(x + w_, 540 - h_ * .5, x + w_, 540)
+        pa.close()
+        c.drawPath(pa, P(col, alpha=.92))
+
+
+def part(c, kind, d, a, cols):
+    """One moving obstacle, drawn around its own middle."""
+    if kind == "wheel":
+        c.rotate(math.degrees(a))
+        L = d["L"]
+        for q in range(4):
+            c.rotate(90)
+            for w, col in ((38, OL), (26, 0xFFB07838)):
+                c.drawLine(0, 0, L, 0, P(col, stroke=w))
+            c.drawLine(20, -6, L - 8, -6, P(0xFFE8B878, stroke=5))
+        c.drawCircle(0, 0, 40, P(OL))
+        c.drawCircle(0, 0, 30, P(0xFFE8B02E))
+        c.drawCircle(0, 0, 11, P(OL))
+    elif kind == "hammer":
+        c.rotate(math.degrees(a))
+        L, R = d["L"], d["R"]
+        c.drawLine(0, -400, 0, L, P(OL, stroke=26))
+        c.drawLine(0, -400, 0, L, P(0xFF8A5A34, stroke=14))
+        c.drawCircle(0, L, R + 9, P(OL))
+        for q in range(10):
+            aa = q * math.pi / 5
+            c.drawPath(path([(math.cos(aa - .16) * R, L + math.sin(aa - .16) * R), (math.cos(aa) * (R + 24), L + math.sin(aa) * (R + 24)),
+                             (math.cos(aa + .16) * R, L + math.sin(aa + .16) * R)]), P(OL))
+        c.drawCircle(0, L, R, P(0xFF777C90, shader=rad((-20, L - 24), R * 1.5, [0xFFDCE2F4, 0xFF7C8298, 0xFF343746], [0, .5, 1])))
+    else:
+        rr = skia.Rect.MakeLTRB(-32, -640, 32, -14)
+        c.drawRect(rr, P(cols[4]))
+        for yy in range(-640, -40, 90):
+            glyph(c, abs(yy) // 90 % 6, 0, yy + 46, 50, cols[3])
+        c.drawRect(rr, P(OL, stroke=11))
+        c.drawRect(skia.Rect.MakeLTRB(-32, -40, 32, -14), P(0xFFE8B02E))
+        c.drawRect(skia.Rect.MakeLTRB(-32, -40, 32, -14), P(OL, stroke=8))
+
+
+def free(c, t):
+    """The world outside, behind the champion."""
+    c.drawRect(skia.Rect.MakeWH(W, H), P(0xFF000000, shader=lin((0, 0), (0, H), [0xFF3A6FC4, 0xFFFFB56A, 0xFFFFE3A0], [0, .62, 1])))
+    c.drawCircle(1330, 640, 150, P(0xFFFFF6D0))
+    c.drawCircle(1330, 640, 420, P(0xFFFFF0B0, add=1, shader=rad((1330, 640), 420, [0x90FFE9A0, 0x00FFE9A0])))
+    for x, w, col in ((330, 760, 0xFFC98F4E), (1620, 460, 0xFFB67F48)):
+        c.drawPath(path([(x - w, 900), (x, 900 - w * .8), (x + w, 900)]), P(col))
+        c.drawPath(path([(x, 900 - w * .8), (x + w, 900), (x + w * .25, 900)]), P(0xFF000000, alpha=.22))
+    c.drawRect(skia.Rect.MakeXYWH(0, 860, W, 300), P(0xFFE8B45E, shader=lin((0, 860), (0, H), [0xFFF2C878, 0xFFC98F4E])))
+
+
+BOSS = "mummy"
+PLACE = "ZONE"
+LINES = [("{n} COUNTRIES", "TRAPPED IN A CURSED PYRAMID"), ("{z} DEADLY ZONES", "SOMETHING IS CHASING THEM"), ("ONLY 1 ESCAPES", "FIND YOUR COUNTRY!")]
+
+
+def use_world(mod):
+    """Another world (its own module) replaces the pyramid's colours, walls, dangers, obstacles and texts."""
+    for name in ("LOOK", "stone_tile", "far_layer", "glyph", "lamp", "part", "free", "danger", "BOSS", "PLACE", "LINES"):
+        if hasattr(mod, name):
+            globals()[name] = getattr(mod, name)
+
+
 class Zone:
     def __init__(self, z, idx):
         self.z, self.idx = z, idx
@@ -614,18 +687,7 @@ class Show:
         for k in range(-1, 5):                                    # torches on the far wall
             x = px - W + (k + 1) * 480 + 300
             if -200 < x < W + 200:
-                fl = 1 + .12 * math.sin(t * 13 + k * 3) + .08 * math.sin(t * 29 + k)
-                g = bake(("torch", zn.idx), 256, 256, lambda q: q.drawCircle(128, 128, 128, P(cols[6], shader=rad(
-                    (128, 128), 128, [skia.ColorSetA(cols[6], 125), skia.ColorSetA(cols[6], 0)]))))
-                c.drawImageRect(g, skia.Rect.MakeXYWH(x - 200 * fl, 520 - 200 * fl, 400 * fl, 400 * fl), LINEAR, P(0xFFFFFFFF, add=1))
-                c.drawRect(skia.Rect.MakeXYWH(x - 9, 540, 18, 84), P(cols[3]))
-                for w_, h_, col in ((26, 74, cols[6]), (15, 46, 0xFFFFFFE0)):
-                    pa = skia.Path()
-                    pa.moveTo(x - w_, 540)
-                    pa.quadTo(x - w_, 540 - h_ * .5, x + 8 * math.sin(t * 15 + k), 540 - h_ * fl)
-                    pa.quadTo(x + w_, 540 - h_ * .5, x + w_, 540)
-                    pa.close()
-                    c.drawPath(pa, P(col, alpha=.92))
+                lamp(c, zn.cols, zn.idx, x, t, k)
         for q in range(int((cx - W / 2) // TILE), int((cx + W / 2) // TILE) + 1):
             im, top, h = zn.tile(q)
             put(c, im, q * TILE + ox, top + oy, TILE + 2, h)
@@ -648,36 +710,7 @@ class Show:
                 continue
             c.save()
             c.translate(x + ox, y + oy)
-            if kind == "wheel":
-                c.rotate(math.degrees(a))
-                L = d["L"]
-                for q in range(4):
-                    c.rotate(90)
-                    for w, col in ((38, OL), (26, 0xFFB07838)):
-                        c.drawLine(0, 0, L, 0, P(col, stroke=w))
-                    c.drawLine(20, -6, L - 8, -6, P(0xFFE8B878, stroke=5))
-                c.drawCircle(0, 0, 40, P(OL))
-                c.drawCircle(0, 0, 30, P(0xFFE8B02E))
-                c.drawCircle(0, 0, 11, P(OL))
-            elif kind == "hammer":
-                c.rotate(math.degrees(a))
-                L, R = d["L"], d["R"]
-                c.drawLine(0, -400, 0, L, P(OL, stroke=26))
-                c.drawLine(0, -400, 0, L, P(0xFF8A5A34, stroke=14))
-                c.drawCircle(0, L, R + 9, P(OL))
-                for q in range(10):
-                    aa = q * math.pi / 5
-                    c.drawPath(path([(math.cos(aa - .16) * R, L + math.sin(aa - .16) * R), (math.cos(aa) * (R + 24), L + math.sin(aa) * (R + 24)),
-                                     (math.cos(aa + .16) * R, L + math.sin(aa + .16) * R)]), P(OL))
-                c.drawCircle(0, L, R, P(0xFF777C90, shader=rad((-20, L - 24), R * 1.5, [0xFFDCE2F4, 0xFF7C8298, 0xFF343746], [0, .5, 1])))
-            else:
-                rr = skia.Rect.MakeLTRB(-32, -640, 32, -14)
-                c.drawRect(rr, P(cols[4]))
-                for yy in range(-640, -40, 90):
-                    glyph(c, abs(yy) // 90 % 6, 0, yy + 46, 50, cols[3])
-                c.drawRect(rr, P(OL, stroke=11))
-                c.drawRect(skia.Rect.MakeLTRB(-32, -40, 32, -14), P(0xFFE8B02E))
-                c.drawRect(skia.Rect.MakeLTRB(-32, -40, 32, -14), P(OL, stroke=8))
+            part(c, kind, d, a, cols)
             c.restore()
 
     def exit_door(self, c, zn, ox, oy, t, door):
@@ -720,7 +753,7 @@ class Show:
         near = 0.0
         if A["b"]:
             near = max(0, 1 - (min(b[0] for b in A["b"].values()) - A["d"]) / 420)
-        shake = 5 * near if z["key"] in ("boulder", "mummy", "spikes") else 2 * near
+        shake = 5 * near if z["key"] in ("boulder", BOSS, "spikes") else 2 * near
         c.save()
         c.translate(shake * math.sin(t * 47), shake * math.cos(t * 41))
         ox, oy = self.scene(c, zn, cam, t)
@@ -805,7 +838,7 @@ class Show:
     def hud(self, c, zi, ff, _n):
         z = self.z[zi].z
         c.drawRect(skia.Rect.MakeWH(W, 170), P(0xFF000000, shader=lin((0, 0), (0, 170), [0xD8000000, 0x00000000])))
-        w = text(c, 40, 48, f"ZONE {zi + 1}/{len(self.z)}", 40, self.z[zi].cols[6], align="l")
+        w = text(c, 40, 48, f"{PLACE} {zi + 1}/{len(self.z)}", 40, self.z[zi].cols[6], align="l")
         text(c, 62 + w, 48, z["title"], 40, align="l")
         gone = {cc for cc, (k, f) in self.gone.items() if (k, f) <= (zi, ff)}
         text(c, W - 40, 48, f"{self.n - len(gone)} LEFT", 52, 0xFFFFE04A, align="r")
@@ -830,9 +863,9 @@ class Show:
         t = f / FPS
         self.scene(c, zn, 700 + f * 3.0, t)
         dx = -430 + 520 * ease(t / 1.6) + 26 * math.sin(t * 4)
-        danger(c, z["key"], dx + (90 if z["key"] != "mummy" else 260), t, lambda sx: 860)
+        danger(c, z["key"], dx + (90 if z["key"] != BOSS else 260), t, lambda sx: 860)
         c.drawRect(skia.Rect.MakeWH(W, H), P(0x78000000))
-        text(c, W / 2 + 130, 190, f"ZONE {zi + 1} OF {len(self.z)}", 66, zn.cols[6])
+        text(c, W / 2 + 130, 190, f"{PLACE} {zi + 1} OF {len(self.z)}", 66, zn.cols[6])
         text(c, W / 2 + 130, 330, z["title"], 158 * back(t / .3), max_w=1450)
         k = len(z["start"])
         cols = min(k, 14 if k > 20 else 10 if k > 8 else 8)
@@ -859,30 +892,24 @@ class Show:
         t = f / FPS
         zn = self.z[-1]
         self.scene(c, zn, 900 + f * 7, t)
-        danger(c, "mummy", 300 + 60 * math.sin(t * 2), t, lambda sx: 860)
+        danger(c, BOSS, 300 + 60 * math.sin(t * 2), t, lambda sx: 860)
         for j, cc in enumerate(self.all):                       # the whole field runs for its life
             row, col = j % 5, j // 5
             x = 560 + col * 172 + (row % 2) * 80 + 26 * math.sin(t * 3 + j)
             y = 852 - row * 92 - 60 * abs(math.sin(t * 6 + j * 1.7))
             self.balls.draw(c, cc, x, y, 48, t * 6 + j, look=(-.8 if j % 3 == 0 else .9, 0), fear=.9, t=t)
         c.drawRect(skia.Rect.MakeWH(W, 380), P(0xFF000000, shader=lin((0, 0), (0, 380), [0xC0000000, 0x00000000])))
-        lines = [("40 COUNTRIES", "TRAPPED IN A CURSED PYRAMID"), ("7 DEADLY ZONES", "SOMETHING IS CHASING THEM"), ("ONLY 1 ESCAPES", "FIND YOUR COUNTRY!")]
+        lines = LINES
         k = min(2, int(t / 2.5))
         v = t - k * 2.5
-        text(c, W / 2 + 60, 150, lines[k][0].replace("40", str(self.n)).replace("7", str(len(self.z))), 170 * (0.85 + .15 * back(v / .2)), 0xFFFFE04A)
+        text(c, W / 2 + 60, 150, lines[k][0].format(n=self.n, z=len(self.z)), 170 * (0.85 + .15 * back(v / .2)), 0xFFFFE04A)
         text(c, W / 2 + 60, 285, lines[k][1], 78)
         if f > n - 12:
             c.drawRect(skia.Rect.MakeWH(W, H), P(0xFF000000, alpha=1 - (n - f) / 12))
 
     def outro(self, c, f, n):
         t = f / FPS
-        c.drawRect(skia.Rect.MakeWH(W, H), P(0xFF000000, shader=lin((0, 0), (0, H), [0xFF3A6FC4, 0xFFFFB56A, 0xFFFFE3A0], [0, .62, 1])))
-        c.drawCircle(1330, 640, 150, P(0xFFFFF6D0))
-        c.drawCircle(1330, 640, 420, P(0xFFFFF0B0, add=1, shader=rad((1330, 640), 420, [0x90FFE9A0, 0x00FFE9A0])))
-        for x, w, col in ((330, 760, 0xFFC98F4E), (1620, 460, 0xFFB67F48)):
-            c.drawPath(path([(x - w, 900), (x, 900 - w * .8), (x + w, 900)]), P(col))
-            c.drawPath(path([(x, 900 - w * .8), (x + w, 900), (x + w * .25, 900)]), P(0xFF000000, alpha=.22))
-        c.drawRect(skia.Rect.MakeXYWH(0, 860, W, 300), P(0xFFE8B45E, shader=lin((0, 860), (0, H), [0xFFF2C878, 0xFFC98F4E])))
+        free(c, t)
         for k in range(90):
             x = (k * 211.7 + 40 * math.sin(t * 2 + k)) % W
             y = (k * 97.3 + t * (150 + k % 5 * 40)) % (H + 60) - 30

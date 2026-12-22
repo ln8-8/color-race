@@ -3,6 +3,7 @@
 python escape_make.py out_dir [--seed 4] [--res 1440] [--only audio|thumb|video] [--frames a:b]
 The narrator needs LEMO_DIR (a copy of lemo-opuscar with its voice model); without it the video has music and effects only."""
 import argparse
+import importlib
 import json
 import lzma
 import math
@@ -16,9 +17,10 @@ import numpy as np
 
 import escape as X
 import escape_sim as sim
+import world_pyramid
 
 SR = 44100
-TITLE = "The MUMMY KING Hunts 40 Countries! Only 1 Gets Out"
+WORLD = world_pyramid
 SAY = {"US": "The U.S.A.", "GB": "The U.K.", "NL": "The Netherlands", "PH": "The Philippines"}
 # a steady level and a soft ceiling with room to spare, so the loudest hits never crackle after compression
 LOUD = "volume=%sdB,aresample=176400,alimiter=limit=0.70:attack=4:release=80:level=false,aresample=48000"
@@ -35,35 +37,18 @@ def say(cc):
 
 
 # ---------------------------------------------------------------- narrator
-CARD = {
-    "sand": "Zone one. The sand flood! Only thirty two will get out.",
-    "scarab": "Zone two. Scarab tunnel! Thousands of hungry beetles.",
-    "boulder": "Zone three. The giant boulder! And it looks angry.",
-    "poison": "Zone four. Poison river! Do not touch the green.",
-    "spikes": "Zone five. The crushing wall! Twelve go in. Eight come out.",
-    "fire": "Zone six. The hall of fire! Only five will make the final.",
-    "mummy": "The final! The mummy king is awake. Only one escapes!",
-}
-OUT = {
-    "sand": ["{} is buried in the sand!", "The sand takes {}!"], "scarab": ["The scarabs get {}!", "{} was too slow for the scarabs!"],
-    "boulder": ["{} gets flattened!", "The boulder rolls over {}!"], "poison": ["{} falls into the poison!", "Poison for {}. Goodbye!"],
-    "spikes": ["{} hits the spikes!", "The wall catches {}!"], "fire": ["{} is toast!", "{} gets burned!"],
-    "mummy": ["The king grabs {}!", "{} is caught! Three left!", "{} is gone! Just two left!", "{} is caught, right at the door!"],
-}
-
-
 def script(show):
-    L = [(0.25, "Forty countries. Trapped in a cursed pyramid. Seven deadly zones, and only one escapes. Find your country!")]
+    L = [(0.25, WORLD.INTRO)]
     rng = random.Random(show.champ)
     for k, zn in enumerate(show.z):
         z = zn.z
         final = k == len(show.z) - 1
-        L.append((show.start[1 + 2 * k] / X.FPS + 0.25, CARD[z["key"]]))
+        L.append((show.start[1 + 2 * k] / X.FPS + 0.25, WORLD.CARD[z["key"]]))
         t0 = show.start[2 + 2 * k] / X.FPS
         cau = [e for e in z["events"] if e[1] == "caught"]
         pick = range(len(cau)) if len(cau) <= 4 else (0, len(cau) // 2, len(cau) - 1)
         for j, q in enumerate(pick):
-            tpl = OUT[z["key"]][j if final else j % 2]
+            tpl = WORLD.OUT[z["key"]][j if final else j % 2]
             L.append((show.film_time(k, cau[q][0]) + 0.15, tpl.format(say(cau[q][2]))))
         # who leads, between two eliminations
         gaps = [(b[0] - a[0], a[0]) for a, b in zip(cau, cau[1:])]
@@ -72,19 +57,19 @@ def script(show):
             f = a + int(g * 0.55)
             fr = z["frames"][f]["b"]
             lead = max(fr, key=lambda c: fr[c][0])
-            L.append((show.film_time(k, f), rng.choice(["{} is in front!", "{} takes the lead!", "Look at {}! First place!"]).format(say(lead))))
+            L.append((show.film_time(k, f), rng.choice(WORLD.LEAD).format(say(lead))))
         door = next(e[0] for e in z["events"] if e[1] == "door")
         saf = [e for e in z["events"] if e[1] == "safe"]
         if final:
-            L.append((show.film_time(k, saf[0][0]) + 0.1, f"{say(show.champ)} escapes!"))
+            L.append((show.film_time(k, saf[0][0]) + 0.1, WORLD.WIN[0].format(say(show.champ))))
         else:
-            L.append((show.film_time(k, saf[0][0]) + 0.1, f"The exit! {say(saf[0][2])} is safe!"))
+            L.append((show.film_time(k, saf[0][0]) + 0.1, WORLD.EXIT.format(say(saf[0][2]))))
             n = len(z["caught"]) - len(cau)
             if door - saf[0][0] > 200:
                 L.append((show.film_time(k, door) + 0.1, "The door is closed!" if not n else f"The door is closed! {NUM[n].capitalize()} more stuck inside."
                           if n < 13 else "The door is closed!"))
     a = show.start[-2] / X.FPS
-    L.append((a + 1.2, f"{say(show.champ)} escaped the cursed pyramid! What a run!"))
+    L.append((a + 1.2, WORLD.WIN[1].format(say(show.champ))))
     L.append((a + 7.4, "Here are the final five. Did your country make it?"))
     L.append((a + 12.0, "Tell me in the comments who wins next time, and subscribe for the next escape!"))
     return sorted(L)
@@ -95,7 +80,7 @@ def speak(lines, out):
     if not home:
         return []
     os.makedirs(out, exist_ok=True)
-    js = [{"id": f"{k:03d}", "text": s, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, (_, s) in enumerate(lines)]
+    js = [{"id": f"{k:03d}", "text": s, "voice": "am_puck", "speed": 1.02, "lang": "en-us"} for k, (_, s) in enumerate(lines)]
     parts = [js[j::3] for j in range(3)]
     ps = []
     for j, p in enumerate(parts):
@@ -188,11 +173,20 @@ def bell(f, d=.7):
     return ((np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.01 * t) + .2 * np.sin(2 * np.pi * f * 3.9 * t)) * np.exp(-t * 7) * .5).astype(np.float32)
 
 
-SCALE = [0, 1, 4, 5, 7, 8, 10]                   # the "Egyptian" sounding scale (hijaz)
 
 
-def note(deg, root=146.83):
-    return root * 2 ** ((SCALE[deg % 7] + 12 * (deg // 7)) / 12)
+def organ(f, d=.8):
+    """An old ship's organ: soft start, a little shaky, many pipes."""
+    t = T(d)
+    vib = 2 * np.pi * f * (t + .0006 * np.sin(2 * np.pi * 5.5 * t) / 5.5 * 5)
+    x = sum(a * np.sin(h * vib) for h, a in ((1, 1), (2, .6), (3, .3), (4, .35), (6, .16), (8, .12)))
+    return (x * np.minimum(1, t * 90) * np.minimum(1, (d - t) * 14) * np.exp(-t * 1.6) * .38).astype(np.float32)
+
+
+def note(deg, octave=0):
+    """Step `deg` of the world's scale, `octave` octaves above its root."""
+    m = WORLD.MUSIC
+    return m["root"] * 2 ** octave * 2 ** ((m["scale"][deg % 7] + 12 * (deg // 7)) / 12)
 
 
 def score(mx, t0, t1, bpm, level, seed):
@@ -204,7 +198,7 @@ def score(mx, t0, t1, bpm, level, seed):
     motif = [rng.choice([0, 1, 2, 3, 4]) for _ in range(4)] + [rng.choice([2, 3, 4, 5]) for _ in range(4)]
     answer = motif[:4] + [4, 3, 1, 0]
     plucks = {}
-    rhythm = [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0]
+    rhythm = [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0] if WORLD.MUSIC["voice"] == "oud" else [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1]
     chords = [0, 0, 1, 0, 3, 3, 1, 0]
     k = 0
     while t0 + k * st < t1 - .05:
@@ -232,18 +226,18 @@ def score(mx, t0, t1, bpm, level, seed):
         if rhythm[s] and sect % 4 != 3 and full:                      # the tune
             seq = motif if bar % 2 == 0 else answer
             deg = seq[s // 2] + (7 if sect % 2 else 0) + (ch if bar % 8 in (4, 5) else 0)
-            f = note(deg, 293.66)
+            f = note(deg, 1)
             if f not in plucks:
-                plucks[f] = oud(f, .8)
+                plucks[f] = organ(f, st * 2.6) if WORLD.MUSIC["voice"] == "organ" else oud(f, .8)
             mx.add(t, plucks[f], .27 if s % 4 == 0 else .19, -.25)
         if s in (0, 8) and sect % 2 and level != 1:                   # long flute line above it
             deg = (motif if s == 0 else answer)[bar % 4 * 2 % 8] + 7
-            mx.add(t, ney(note(deg, 293.66), st * 7.6), .10, .3)
+            mx.add(t, ney(note(deg, 1), st * 7.6), .10, .3)
         if s == 0:                                                    # strings
             d = min(st * 16, t1 - t)
             x = T(d)
             for deg, p in ((ch, -.4), (ch + 2, .4), (ch + 4, 0)):
-                f = note(deg, 146.83)
+                f = note(deg)
                 w = sum(np.sin(2 * np.pi * f * h * x * (1 + .001 * h)) / h for h in range(1, 6))
                 trem = .7 + .3 * np.sin(2 * np.pi * (1 / st / 2) * x) if level >= 4 else 1
                 mx.add(t, (w * trem * np.minimum(1, x * 4) * np.minimum(1, (d - x) * 6)).astype(np.float32), .032 + .004 * level, p)
@@ -256,7 +250,7 @@ def audio(show, out, clips):
     boom, whoosh = drum(90, 32, 1.6, 2.6, .5), noise(.9, 250, 2500) * np.sin(np.pi * T(.9) / .9) ** 2
     pop, squish = drum(420, 90, .28, 12, .5), noise(.35, 120, 1400) * np.exp(-T(.35) * 9)
     slam = drum(130, 38, .9, 5, .9) + .5 * noise(.9, 80, 900) * np.exp(-T(.9) * 9)
-    sad = np.concatenate([bell(note(d, 293.66), .16) for d in (4, 2, 0)])
+    sad = np.concatenate([bell(note(d, 1), .16) for d in (4, 2, 0)])
     safe = [np.concatenate([bell(880 * 2 ** (k / 12), .09), bell(1320 * 2 ** (k / 12), .5)]) for k in range(6)]
     clk = [bell(f, .07) * .6 + drum(f * .8, f * .5, .07, 60, .5) for f in (900, 1100, 1350, 1600)]
     score(mu, 0, show.start[1] / X.FPS, 104, 4, 1)
@@ -277,7 +271,7 @@ def audio(show, out, clips):
         door = next(e[0] for e in z["events"] if e[1] == "door")
         td = show.film_time(k, door)
         end = show.film_time(k, show.slow[0]) if final else z1
-        score(mu, z0, end, 112 + 6 * k, k, 7 + k)
+        score(mu, z0, end, WORLD.MUSIC["bpm"] + 6 * k, k, 7 + k)
         if final:                                                        # slow motion: only a heartbeat and a held breath
             q = end
             while q < td - .2:
@@ -289,8 +283,7 @@ def audio(show, out, clips):
         near = np.array([max(0, 1 - (min(b[0] for b in f["b"].values()) - f["d"]) / 700) if f["b"] else 0 for f in fr[::6]], np.float32)
         at = np.array([show.film_time(k, j * 6) for j in range(len(near))]) - z0
         n = int((z1 - z0) * SR)
-        band = {"sand": (150, 1800), "scarab": (1500, 7000), "boulder": (25, 160), "poison": (90, 700), "spikes": (40, 260),
-                "fire": (100, 1200), "mummy": (25, 170)}[z["key"]]
+        band = WORLD.BAND[z["key"]]
         loop = noise(6, *band)
         m = SR // 2                                                      # a loop without a click
         loop[:m] = loop[:m] * np.linspace(0, 1, m) + loop[-m:] * np.linspace(1, 0, m)
@@ -432,9 +425,52 @@ def join(out, names, sound, total):
     print("film ready:", film, total, "frames", flush=True)
 
 
+def ship_thumbnail(show, out):
+    """1280x720: the kraken fills the picture, one tiny red lifeboat full of scared countries in front of it."""
+    import skia
+    import world_ship as WS
+    s = skia.Surface(1280, 720)
+    c = s.getCanvas()
+    c.scale(2 / 3, 2 / 3)
+    P, OL = X.P, X.OL
+    c.drawRect(skia.Rect.MakeWH(1920, 1080), P(0xFF000000, shader=X.lin((0, 0), (0, 1080), [0xFF071436, 0xFF155A8C, 0xFF35D0D8], [0, .55, 1])))
+    c.drawCircle(960, 380, 900, P(0xFFFFFFFF, shader=X.rad((960, 380), 900, [0xAA6AF0FF, 0x0035D0D8])))
+    WS.bolt(c, 170, 0, 5, wide=1.3)
+    WS.bolt(c, 1760, 0, 8, wide=1.3)
+    col, dark = 0xFFB0368E, 0xFF5E1660
+    for sx in (-1, 1):
+        for y0, x1, y1, ph in ((420, 760, 60, 1), (560, 850, 330, 2.2)):
+            pts = WS.arm(300, y0, x1, y1, .4, ph, -1)
+            WS.tentacle(c, [(960 + sx * x, y) for x, y in pts], 92, 24, col, dark, -sx)
+    c.save()
+    c.translate(960, 545)
+    c.scale(1.06, .92)
+    WS.kraken_head(c, 1.05, (0, .9))
+    c.restore()
+    for j, (y, cc) in enumerate(((770, 0xFF1F8FC8), (850, 0xFF1670A8), (950, 0xFF0C4E84))):
+        w = [(q * 60 - 40, y + 20 * math.sin(q * .9 + j * 2)) for q in range(35)]
+        c.drawPath(X.path(w + [(2000, 1100), (-60, 1100)]), P(cc))
+        c.drawPath(X.path(w, False), P(0xFFE8FBFF, stroke=9))
+        if j == 0:
+            for cc2, x, r, a in (("BR", 700, 92, -.2), ("US", 872, 104, .15), ("IN", 1050, 100, -.1), ("DE", 1222, 92, .2)):
+                c.drawCircle(x, 748, r * 1.15, P(0xFFFFFFFF))
+                show.balls.draw(c, cc2, x, 748, r, a, (.05, -.9), .95, 0)
+            b = X.path([(540, 790), (1380, 790), (1270, 945), (650, 945)])
+            c.drawPath(b, P(OL, stroke=30))
+            c.drawPath(b, P(0xFFF0402A))
+            c.drawLine(556, 806, 1364, 806, P(0xFFFFFFFF, stroke=26))
+    X.text(c, 960, 965, "1 LIFEBOAT!", 200, 0xFFFFE21F, max_w=1300)
+    s.makeImageSnapshot().save(out, skia.kPNG)
+
+
+WORLDS = {"pyramid": ("world_pyramid", "PYRAMID", "PARTS", "thumbnail"), "ship": ("world_ship", "SHIP", "SHIP_PARTS", "ship_thumbnail")}
+
+
 def main():
+    global WORLD
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
+    ap.add_argument("--world", default="pyramid", choices=sorted(WORLDS))
     ap.add_argument("--seed", type=int, default=4)
     ap.add_argument("--res", type=int, default=1440)
     ap.add_argument("--only")
@@ -444,19 +480,22 @@ def main():
     ap.add_argument("--join", help="finished sound file: only put the parts in out_dir together")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     o = ap.parse_args()
+    mod, zones, parts, thumb = WORLDS[o.world]
+    WORLD = importlib.import_module(mod)
+    X.use_world(WORLD)
     os.makedirs(o.out, exist_ok=True)
     pk = os.path.join(o.out, f"race{o.seed}.pkl")
     if o.race and not os.path.exists(pk):
         open(pk, "wb").write(lzma.open(o.race).read())
     if not os.path.exists(pk):
-        pickle.dump(sim.run_show(o.seed, roster()), open(pk, "wb"))
+        pickle.dump(sim.run_show(o.seed, roster(), getattr(sim, zones), parts=getattr(sim, parts)), open(pk, "wb"))
     X.SCALE = o.res / 1080
-    show = X.Show(pickle.load(open(pk, "rb")), TITLE, "CURSED PYRAMID")
+    show = X.Show(pickle.load(open(pk, "rb")), WORLD.TITLE, WORLD.WORD)
     if o.frames:
         a, b = map(int, o.frames.split(":"))
         return video(show, a, b, os.path.join(o.out, f"part_{a:06d}.mp4"), o.res)
     if o.only in (None, "thumb"):
-        thumbnail(show, os.path.join(o.out, "thumb.png"))
+        globals()[thumb](show, os.path.join(o.out, "thumb.png"))
     if o.only in (None, "audio"):
         lines = script(show)
         clips = speak(lines, os.path.join(o.out, "voice"))
@@ -476,7 +515,7 @@ def main():
         while todo or run:
             while todo and len(run) < o.jobs:
                 a, b = todo.pop(0)
-                run.append((a, subprocess.Popen(["python3", os.path.abspath(__file__), o.out, "--seed", str(o.seed), "--res", str(o.res),
+                run.append((a, subprocess.Popen(["python3", os.path.abspath(__file__), o.out, "--world", o.world, "--seed", str(o.seed), "--res", str(o.res),
                                                  "--frames", f"{a}:{b}"])))
             a, p = run.pop(0)
             if p.wait():
