@@ -10,5 +10,22 @@
    "Colombia",
    "Poland"
   ]
+ },
+ {
+  "date": "2026-12-22",
+  "name": "auto-2026-12-22-teardown",
+  "style": "teardown",
+  "format": "survival",
+  "countries": [
+   "Egypt",
+   "Vietnam",
+   "Iraq",
+   "Netherlands",
+   "India",
+   "Jamaica",
+   "Mexico",
+   "Pakistan"
+  ],
+  "kind": "short"
  }
 ]

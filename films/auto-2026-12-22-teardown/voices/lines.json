@@ -1,0 +1,149 @@
+[
+ {
+  "id": "l01",
+  "text": "You get one marble. Eight countries go in, but only one makes it out.",
+  "sub": "You get 1 marble. 8 countries go in, but only 1 makes it out.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "n0",
+  "text": "Egypt.",
+  "sub": "Egypt.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n1",
+  "text": "Vietnam.",
+  "sub": "Vietnam.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n2",
+  "text": "Iraq.",
+  "sub": "Iraq.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n3",
+  "text": "Netherlands.",
+  "sub": "Netherlands.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n4",
+  "text": "India.",
+  "sub": "India.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n5",
+  "text": "Jamaica.",
+  "sub": "Jamaica.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n6",
+  "text": "Mexico.",
+  "sub": "Mexico.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "n7",
+  "text": "Pakistan.",
+  "sub": "Pakistan.",
+  "voice": "bm_george",
+  "speed": 1.3
+ },
+ {
+  "id": "l03",
+  "text": "To see who survives, we take it apart.",
+  "sub": "To see who survives, we take it apart.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l04",
+  "text": "Four holes. Then two. Then one.",
+  "sub": "4 holes. Then 2. Then 1.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l05",
+  "text": "Round one. The wheel decides.",
+  "sub": "Round 1. The wheel decides.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l06",
+  "text": "Egypt, Iraq, Netherlands and Pakistan are out.",
+  "sub": "Egypt, Iraq, Netherlands and Pakistan are out.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l07",
+  "text": "Round two. Four marbles, two holes.",
+  "sub": "Round 2. 4 marbles, 2 holes.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l08",
+  "text": "India is through!",
+  "sub": "India is through!",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l09",
+  "text": "And Mexico takes the last one!",
+  "sub": "And Mexico takes the last one!",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l10",
+  "text": "The final. One hole left.",
+  "sub": "The final. 1 hole left.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l11",
+  "text": "India gets there first.",
+  "sub": "India gets there first.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l12",
+  "text": "Mexico survives!",
+  "sub": "Mexico survives!",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l13",
+  "text": "Seven stopped. One made it out.",
+  "sub": "7 stopped. 1 made it out.",
+  "voice": "bm_george",
+  "speed": 1.08
+ },
+ {
+  "id": "l14",
+  "text": "Who should play next? Comment your country.",
+  "sub": "Who should play next? Comment your country.",
+  "voice": "bm_george",
+  "speed": 1.08
+ }
+]
