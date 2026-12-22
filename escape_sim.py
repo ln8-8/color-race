@@ -20,12 +20,23 @@ PYRAMID = [
     dict(key="fire", title="HALL OF FIRE", out=5),
     dict(key="mummy", title="THE MUMMY KING", out=1),
 ]
+SHIP = [
+    dict(key="flood", title="THE SHIP IS SINKING", out=32),
+    dict(key="ghosts", title="GHOST CREW", out=25),
+    dict(key="cannon", title="RUNAWAY CANNON", out=18),
+    dict(key="shark", title="THE SHARK", out=12),
+    dict(key="storm", title="LIGHTNING STORM", out=8),
+    dict(key="captain", title="CAPTAIN BONES", out=5),
+    dict(key="kraken", title="THE KRAKEN", out=1),
+]
+PARTS = ["bumps", "steps", "wheel", "pegs", "hammer", "gate", "jump", "fork", "washboard"]
+SHIP_PARTS = ["bumps", "steps", "wheel", "pegs", "hammer", "hatches", "jump", "fork", "trampoline", "hatches"]
 
 
 class Zone:
     """The course of one zone: a floor polyline going down to the right plus moving parts."""
 
-    def __init__(self, rng, length, r):
+    def __init__(self, rng, length, r, parts=PARTS):
         self.rng, self.r = rng, r
         self.space = pymunk.Space()
         self.space.gravity = (0, 1500)
@@ -38,7 +49,6 @@ class Zone:
         self.plats = []          # extra static platforms [(a, b)]
         self.run(1500, 0.06)
         last = None
-        parts = ["bumps", "steps", "wheel", "pegs", "hammer", "gate", "jump", "fork", "washboard"]
         while self.x < length:
             kind = rng.choice([p for p in parts if p != last])
             last = kind
@@ -186,11 +196,42 @@ class Zone:
             self.floor.append((self.x + 95, self.y - 10))
             self.floor.append((self.x + 95, self.y + 34))
 
+    def _hatches(self):
+        """Lids in the floor that rise and fall one after another."""
+        self.run(260, 0.08)
+        for k in range(3):
+            self.run(230, 0.08)
+            x, y = self.x, self.y
+            b = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
+            b.position = (x, y)
+            self.space.add(b)
+            s = pymunk.Poly(b, [(-70, -8), (-46, -30), (46, -30), (70, -8), (70, 150), (-70, 150)])
+            s.friction, s.elasticity = 0.2, 0.3
+            s.filter = pymunk.ShapeFilter(categories=2)
+            self.space.add(s)
+            self.kin.append(("hatch", b, dict(y=y, ph=k * 1.1)))
+        self.run(260, 0.1)
+
+    def _trampoline(self):
+        """Tight sails that throw the marbles up and on."""
+        self.run(300, 0.12)
+        for _ in range(2):
+            a = (self.x + 30, self.y - 6)
+            self.run(330, 0.05)
+            b = (self.x - 30, self.y - 10)
+            sg = self._seg(self.space.static_body, a, b, 14, el=1.9)
+            sg.filter = pymunk.ShapeFilter(categories=2)
+            self.plats.append((a, b))
+            self.run(260, 0.1)
+
     def step(self, t, dt):
         for kind, b, d in self.kin:
             if kind == "hammer":
                 b.angle = d["amp"] * math.sin(t * d["w"] + d["ph"])
                 b.angular_velocity = d["amp"] * d["w"] * math.cos(t * d["w"] + d["ph"])
+            elif kind == "hatch":
+                target = d["y"] + 24 - 120 * max(0, math.sin(t * 2.1 - d["ph"]))
+                b.velocity = (0, (target - b.position.y) / dt * 0.2)
             elif kind == "gate":
                 u = (math.sin((t + d["ph"]) * 1.9) + 1) / 2
                 target = d["y"] - 330 * min(1, u * 1.5)
@@ -198,10 +239,10 @@ class Zone:
         self.space.step(dt)
 
 
-def run_zone(seed, codes, out, length, r, final=False, base_speed=400):
+def run_zone(seed, codes, out, length, r, final=False, base_speed=400, parts=PARTS):
     """Simulates one zone. Returns a dict with the states of every frame and what happened."""
     rng = random.Random(seed)
-    z = Zone(rng, length, r)
+    z = Zone(rng, length, r, parts)
     order = list(codes)
     rng.shuffle(order)
     rows = 5
@@ -301,14 +342,14 @@ def run_zone(seed, codes, out, length, r, final=False, base_speed=400):
                 boosts=z.boosts, plats=z.plats, kin=[(k, d) for k, _, d in z.kin])
 
 
-def run_show(seed, codes, zones=PYRAMID, seconds=52):
+def run_show(seed, codes, zones=PYRAMID, seconds=52, parts=PARTS):
     """All zones; the survivors of one zone start the next."""
     alive, res = list(codes), []
     for k, zn in enumerate(zones):
         r = 34 if len(alive) > 30 else 38 if len(alive) > 20 else 44 if len(alive) > 12 else 52
         for tries in range(12):
             try:
-                z = run_zone(seed * 1000 + k * 50 + tries, alive, zn["out"], 400 * (seconds - 6 if k < 3 else seconds * 1.35 if zn["out"] == 1 else seconds), r, zn["out"] == 1)
+                z = run_zone(seed * 1000 + k * 50 + tries, alive, zn["out"], 400 * (seconds - 6 if k < 3 else seconds * 1.35 if zn["out"] == 1 else seconds), r, zn["out"] == 1, parts=parts)
                 break
             except RuntimeError as e:
                 print("retry", zn["key"], e, flush=True)
