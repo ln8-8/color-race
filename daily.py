@@ -233,6 +233,19 @@ def at_time(today, hhmm, now):
     return when.strftime("%Y-%m-%dT%H:%M:%SZ") if when > now + dt.timedelta(minutes=20) else None
 
 
+def one_a_day(today, videos):
+    """ONE good video a day (the owner's choice, Dec 22 2026): what this run makes as (short times, long times, reason).
+    Escape days (every 2nd day) belong to the long escape video, which is made separately (escape-film workflow); the
+    days between get one Short. A day that already has a video (published or scheduled) gets nothing more."""
+    if any(str(v.get("published", "")).startswith(today.isoformat()) and v.get("video_id") for v in videos):
+        return [], [], "a video is already planned for today"
+    if (today.month, today.day) == NY_LONG_DAY:
+        return [], ["14:00"], "New Year long video"
+    if (today - EPOCH).days % 2 == 1:
+        return [], [], "escape video day"
+    return ["13:00"], [], "Short day"
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
@@ -259,6 +272,15 @@ def main():
     if auto and state.get("last_daily") == today.isoformat():
         print(f"== {today} already done earlier today - skipping this scheduled run")
         return
+    one = os.environ.get("ONE_A_DAY", "1") != "0"
+    if one:
+        times, long_times, why = one_a_day(today, videos)
+        world_cup = False                                   # the cup needs several rounds a day
+        print(f"== one video a day: {why}")
+        if not times and not long_times:
+            state["last_daily"] = today.isoformat()
+            brain.save_state(state)
+            return
     print(f"== {today}: {len(times)} shorts + {len(long_times)} long videos ({long_format}), upload={do_upload}, "
           f"memory={len(videos)} videos")
     log, failed = [], 0
@@ -346,7 +368,8 @@ def main():
             seed = int(today.strftime("%Y%m%d")) * 10 + i
             cp = season = None
             race_no = day * len(times) + i + 1
-            picked = entrants.take(state) if i == len(times) - 1 else []
+            ny = NY_SHORTS.get((today.month, today.day))
+            picked = entrants.take(state) if i == len(times) - 1 and not (one and ny) else []
             if len(picked) >= 3:                              # YOUR RACE: viewers who commented their country
                 labels = {e["cc"]: e["name"] for e in picked}
                 fill = [c for c in sorted(factory2d.POPULAR) if c not in labels]
@@ -374,7 +397,8 @@ def main():
                              {"style": "yourrace", "world": place, "winner": meta["winner"], "format": "factory",
                               "eliminated": meta["eliminated"], "runners": meta["runners"]}))
                 continue
-            if i == 0 and day % 2 == 1 and os.environ.get("DATA_SHORTS", "1") != "0":   # data race Short every 2nd day
+            data_day = day % 4 == 2 and not ny if one else day % 2 == 1
+            if i == 0 and data_day and os.environ.get("DATA_SHORTS", "1") != "0":   # data race Short every 2nd day
                 key = DATA_ORDER[(day // 2) % len(DATA_ORDER)]
                 print(f"-- short {i + 1}/{len(times)}: data race ({key})", flush=True)
                 path, meta = datarace.render_video(seed, out_dir, layout="portrait", indicator=key, name=f"data_short_{seed}")
@@ -388,7 +412,6 @@ def main():
                 jobs.append((1 + i, entry, (path, title, desc, DATA_TAGS + ["shorts"], at_time(today, hhmm, now), None),
                              "short", {"style": "data", "world": "data", "winner": meta["winner"], "format": "factory"}))
                 continue
-            ny = NY_SHORTS.get((today.month, today.day))
             if ny and i == min(1, len(times) - 1):            # New Year special replaces this Short
                 print(f"-- short {i + 1}/{len(times)}: New Year special ({ny})", flush=True)
                 path, meta = newyear.render_video(seed, out_dir, layout="portrait", variant=ny, name=f"newyear_{seed}")
