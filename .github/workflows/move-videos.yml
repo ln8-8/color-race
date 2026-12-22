@@ -1,0 +1,45 @@
+name: move-videos
+
+# Moves videos that are scheduled but not public yet. Input: "VIDEO_ID=2026-12-23T15:00:00Z VIDEO_ID=..."
+on:
+  workflow_dispatch:
+    inputs:
+      moves:
+        description: "VIDEO_ID=new time (UTC), separated by spaces"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-memory
+  cancel-in-progress: false
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Move
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          MOVES: ${{ inputs.moves }}
+        run: python move_videos.py $MOVES
+      - name: Save agent memory
+        if: always()
+        run: |
+          git config user.name "color-race-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add data || true
+          git commit -m "agent memory: videos moved" || echo "nothing to save"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"
