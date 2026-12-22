@@ -80,6 +80,8 @@ class Reel(X.Show):
         self.draw(c, last)
         c.restore()
         c.drawRect(skia.Rect.MakeWH(VW, VH), X.P(0xFF0C0620, alpha=.80 * X.ease(t / .25)))
+        c.translate(25, -20)                                        # clear of Instagram's own buttons and caption
+        c.scale(.84, .84)
         two = [self.ask] if self.ask else self.rank[:2][::-1]
         pop = lambda a: X.back((t - a) / .3) if t > a else 0                    # noqa: E731
         if pop(.05):
@@ -119,6 +121,16 @@ def frames(cuts):
     return out + [(k / X.FPS, out[-1]) for k in range(int(CARD * X.FPS))]
 
 
+def cover(c, balls, lines, who):
+    """The picture for the profile grid (1080x1920, everything inside the middle 3:4)."""
+    c.drawRect(skia.Rect.MakeWH(1080, 1920), X.P(0xFF0C0620, alpha=.5))
+    for k, cc in enumerate(who):
+        r = 300 if len(who) == 1 else 225
+        balls.draw(c, cc, 540 + (0 if len(who) == 1 else (k * 2 - 1) * 250), 1200, r, look=(-.8, .1), fear=.9, t=1)
+    for k, s in enumerate(lines):
+        X.text(c, 540, 520 + 190 * k, s, 200, 0xFFFFE04A if k == len(lines) - 1 else 0xFFFFFFFF, max_w=940)
+
+
 def draw(show, c, i):
     c.save()
     c.scale(ZOOM, ZOOM)
@@ -150,12 +162,19 @@ def main():
     ap.add_argument("film")
     ap.add_argument("out")
     ap.add_argument("--cuts", required=True)
-    ap.add_argument("--end", required=True)
+    ap.add_argument("--end")
     ap.add_argument("--ask", help="country code: end with \"will it escape?\" about this one")
     ap.add_argument("--still", type=float, nargs="*")
+    ap.add_argument("--cover", help="only the cover, e.g. \"RUN,|INDIA!\" (from the last frame)")
     a = ap.parse_args()
     cuts = [tuple(map(float, q.split(":"))) for q in a.cuts.split(",")]
     todo = frames(cuts)
+    if a.cover:
+        show, s = load(a.film, a.ask), skia.Surface(1080, 1920)
+        draw(show, s.getCanvas(), todo[-1][1])
+        cover(s.getCanvas(), show.balls, a.cover.split("|"), [a.ask] if a.ask else show.rank[:2][::-1])
+        s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
+        return
     if a.still:
         show = load(a.film, a.ask)
         for t in a.still:

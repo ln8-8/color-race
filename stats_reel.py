@@ -65,6 +65,8 @@ class Base:
         if t > self.run:
             v = t - self.run
             c.drawRect(skia.Rect.MakeWH(W, H), X.P(0xFF0C0620, alpha=.86 * ease(v / .25)))
+            c.translate(30, 30)                                     # clear of Instagram's own buttons and caption
+            c.scale(.84, .84)
             for at, y, s, z, col in ((.05, 470, self.ask, 104, 0xFFFFE04A), (.25, 610, "COMMENT BELOW", 88, 0xFFFFFFFF), (1.0, 1180, "MORE ON YOUTUBE", 104, 0xFFFFFFFF),
                                      (1.0, 1300, "LAST ONE WINS", 80, 0xFF78F0FF), (1.4, 1440, "LINK IN BIO", 112, 0xFFFFE04A)):
                 if pop(v, at):
@@ -79,6 +81,8 @@ class Base:
                 c.drawRRect(box, X.P(0xFFF02020))
                 c.drawPath(X.path([(-36, -50), (-36, 50), (54, 0)]), X.P(0xFFFFFFFF))
                 c.restore()
+            c.scale(1 / .84, 1 / .84)
+            c.translate(-30, -30)
         X.text(c, 540, 1880, "DATA: WORLD BANK", 26, 0xB0FFFFFF, stroke=0)
 
 
@@ -338,12 +342,20 @@ def main():
     ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "lines"])
     ap.add_argument("out")
     ap.add_argument("--voice")
+    ap.add_argument("--cover", help="only the cover, e.g. \"100|PEOPLE\"")
     ap.add_argument("--still", type=float, nargs="*")
     a = ap.parse_args()
     if a.kind == "lines":
         json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in SAY.items()], open(a.out, "w"))
         return
     show = make(a.kind, a.voice)
+    if a.cover:
+        import reel
+        s = skia.Surface(W, H)
+        show.back(s.getCanvas(), 1)
+        reel.cover(s.getCanvas(), show.balls, a.cover.split("|"), {"sizes": ["AM", "IN"], "hundred": ["CN", "BR"], "quiz": ["JP", "ET"]}[a.kind])
+        s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
+        return
     if a.still:
         for t in a.still:
             s = skia.Surface(W, H)
