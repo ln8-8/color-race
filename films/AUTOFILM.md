@@ -1,4 +1,4 @@
-# Automatic daily film — instructions for the Claude session that makes it
+# Automatic film (Short film on even days, widescreen film on odd days) — instructions for the Claude session that makes it
 
 You are making today's film for the channel (country competitions for YouTube Shorts) with the Lemo-Opuscar
 library, with no human watching. Work alone: do not ask questions; decide, and say what you decided in the PR.
@@ -42,8 +42,8 @@ Films/country-cup/ is a finished example of the whole flow (index.html, mix.py, 
 
 ## 3. Post
 - Write `films/<name>/youtube.json` like films/country-cup/youtube.json: a punchy title with the countries and
-  `#shorts`, a short description that asks for comments, tags, `publish_at` from BRIEF.json (if that time is less than
-  an hour away, use the next day at 16:00 UTC).
+  `#shorts`, a short description that asks for comments, tags, `publish_at` from BRIEF.json (if that time is less than an hour
+  away, use 11:30 UTC; if that is too close too, use 16:30 UTC; never later than 16:30 and never next to another film).
 - Commit (also films/history.json), push a branch, open a PR, squash-merge it, then start the upload:
   `gh api -X POST repos/ln8-8/color-race/actions/workflows/upload-film.yml/dispatches -f ref=main -f "inputs[film]=<name>"`
   and check that the run ends with "uploaded ... (scheduled ...)".
@@ -62,7 +62,7 @@ these changes:
   high contrast, readable on a phone. Put `"thumbnail": "thumb.jpg"` and `"kind": "long"` in youtube.json.
 - Title: no `#shorts`; lint it with tools/ytskill/title.py (90+), under ~60 characters.
 - Keep the mp4 under 90 MB (GitHub refuses files over 100 MB; git-lfs is not used): crf 23-26, raise it if needed.
-- `publish_at` from BRIEF.json (21:00 UTC; the channel's other long videos go out at 15:00 and 19:00).
+- `publish_at` from BRIEF.json (10:30 UTC, between the Shorts at 08:00 and 13:00).
 
 ## 4. If something fails
 Fix and retry inside the time you have. If the film cannot be finished (a style that won't render here, a tool that

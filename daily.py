@@ -35,6 +35,13 @@ import render2d
 import tournament
 
 EPOCH = dt.date(2026, 1, 1)
+# Shorts test: slots 2 and 3 are marble races that each change ONE thing (see marble2d.render_video), slot 1 stays normal
+TEST_VARIANTS = ["motion", "quick", "villain"]
+TESTS_UNTIL = dt.date(2026, 12, 28)          # the format comparison decides what stays
+TEST_TITLES = {                              # motion keeps the normal titles; these two must match what is in the video
+    "quick": ["12 Countries, 1 Champion {e}", "Which of 12 Countries Survives? {e}", "12 Countries Race, 11 Lose {e}"],
+    "villain": ["32 Countries vs the {pit} {e}", "31 Countries Get Caught, 1 Escapes {e}", "{pit} Hunts 32 Countries {e}"],
+}
 WORLD_ORDER = ["stadium", "desert", "snow", "city", "forest", "volcano"]
 CHARACTER_ORDER = ["jelly", "person", "duck", "car", "marble"]
 CHARACTER_WORD = {"jelly": "Jelly Blobs", "person": "Runners", "duck": "Ducks", "car": "Tiny Cars", "marble": "Marbles"}
@@ -281,10 +288,11 @@ def main():
         recent_titles.add(title)
         return title
 
-    def fresh_seed(base, n, layout, lo, hi, mx, cup_plan=None, engine=factory2d):
+    def fresh_seed(base, n, layout, lo, hi, mx, cup_plan=None, engine=factory2d, variant="control"):
         avoid = set() if cup_plan and cup_plan["final"] else recent_winners | day_winners
         fseed, m = engine.pick_seed(base, n, layout, lo, hi, mx, avoid_winners=avoid,
-                                       avoid_paths=used_paths, cup=cup_plan)
+                                       avoid_paths=used_paths, cup=cup_plan,
+                                       **({"variant": variant} if variant != "control" else {}))
         day_winners.add(m["winner"])
         used_paths.append(m["paths"])
         return fseed
@@ -413,6 +421,12 @@ def main():
                 season = cup.season(state, today) if world_cup else None
                 cp = cup.plan(season, today, i, len(times)) if season else None
                 eng = short_engine
+                variant = "control"
+                if (cp and not cp["final"] and i in (1, 2) and today <= TESTS_UNTIL
+                        and os.environ.get("TEST_SHORTS", "1") != "0"):
+                    variant = TEST_VARIANTS[(day + i) % len(TEST_VARIANTS)]
+                    cp = dict(cp, sport="marble")
+                    print(f"   -> test version: {variant}", flush=True)
                 sport = (cp or {}).get("sport")
                 if sport == "marble":
                     eng = marble2d
@@ -426,9 +440,12 @@ def main():
                         print(f"   -> season {season['no']}, round {cp['round']}" + (f": {sport}" if sport else ""), flush=True)
                     lo, hi, mx = (22, 42, 99) if isinstance(eng, sports2d.engine) else \
                                  (28, 40, 10) if eng is marble2d else (24, 34, 10)
-                    fseed = fresh_seed(seed, 32, "portrait", lo, hi, mx, cp, eng)  # pre-tested, fresh winner
+                    if variant == "quick":
+                        lo, hi = 15, 25
+                    fseed = fresh_seed(seed, 32, "portrait", lo, hi, mx, cp, eng, variant)  # pre-tested, fresh winner
                 path, meta = eng.render_video(fseed, out_dir, 32, "portrait", name=f"factory_short_{seed}",
-                                              theme=world, cup=cp)
+                                              theme=world, cup=cp,
+                                              **({"variant": variant} if variant != "control" else {}))
             else:
                 camera = brain.choose(videos, "camera", ["behind", "cinematic"], "behind" if n3d % 2 == 0 else "cinematic", rng)
                 n3d += 1
@@ -437,7 +454,9 @@ def main():
                 fmt = cup.title_fmt(season, cp, meta["place"], PLACE_EMOJI.get(world, "🌍"), today)
                 if meta.get("headline"):                     # a duel that is really in this video
                     fmt.update(l1=cup.nice(meta["headline"][0]), l2=cup.nice(meta["headline"][1]))
-                title = fresh_title(cup.templates(season, cp, today), fmt, random.Random(seed))
+                if variant in TEST_TITLES:
+                    fmt["pit"] = meta["pit"].title()
+                title = fresh_title(TEST_TITLES.get(variant) or cup.templates(season, cp, today), fmt, random.Random(seed))
                 desc = cup.description(season, cp, meta)
                 tags = (["country olympics", "olympics", meta.get("sport", "marble run")] if cup.olympics(season) else
                         ["country world cup", "world cup"]) + ["countryballs"] + FACTORY_TAGS + [meta["place"].lower()]
@@ -456,7 +475,7 @@ def main():
             jobs.append((1 + i, entry, (path, title, desc, tags, at_time(today, hhmm, now), None), "short",
                          {"style": style, "world": world, "character": character, **({"camera": camera} if camera else {}),
                           "winner": meta["winner"], "eliminated": meta["eliminated"], "runners": meta["runners"],
-                          **({"format": "factory"} if style == "2d" else {}),
+                          **({"format": "factory", "variant": variant} if style == "2d" else {}),
                           **({"cup": meta["cup"]} if meta.get("cup") else {})}))
         except Exception as e:
             failed += 1

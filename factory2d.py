@@ -1383,7 +1383,7 @@ def draw_recap(eliminated, li, base_bg, balls, info, emit, W, H, seconds):
         d = ImageDraw.Draw(img)
         pop = min(1, f / 6)
         text_c(d, (W / 2, 80), f"ELIMINATED IN LEVEL {li + 1}", 76 * pop, (255, 80, 70), stroke=8)
-        text_c(d, (W / 2, 160), f"{n} countries fell into the {T['pit']}", 40, (255, 255, 255), stroke=5)
+        text_c(d, (W / 2, 160), f"{n} countries {T.get('recap', 'fell into the')} {T['pit']}", 40, (255, 255, 255), stroke=5)
         shown = int(min(n, (f + 1) * n / (FPS * 0.8)))
         for k, cc in enumerate(eliminated[:shown]):
             cx = W / 2 + ((k % cols) - (cols - 1) / 2) * cell
