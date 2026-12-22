@@ -56055,5 +56055,435 @@
    "likes": 0,
    "comments": 0
   }
+ },
+ {
+  "video_id": "8x9I68kiADQ",
+  "kind": "long",
+  "title": "Who Leads GDP per Person? 1960 to 2025 📊",
+  "published": "2026-12-22T15:00:00Z",
+  "format": "factory",
+  "style": "data-long",
+  "world": "data",
+  "winner": "Monaco",
+  "eliminated": [],
+  "runners": [],
+  "playlist": true
+ },
+ {
+  "video_id": "0l2imdPwavY",
+  "kind": "long",
+  "title": "Country Olympics: 7 Sports, 1 Champion",
+  "published": "2026-12-22T19:00:00Z",
+  "format": "factory",
+  "style": "games-long",
+  "world": "olympics",
+  "winner": "PAKISTAN",
+  "eliminated": [],
+  "runners": [
+   "UAE",
+   "ARGENTINA",
+   "AUSTRALIA",
+   "BANGLADESH",
+   "CAMEROON",
+   "CHINA",
+   "GERMANY",
+   "ALGERIA",
+   "FRANCE",
+   "UK",
+   "INDONESIA",
+   "IRELAND",
+   "ITALY",
+   "JAPAN",
+   "SOUTH KOREA",
+   "LIBYA",
+   "MOROCCO",
+   "MARSHALL ISLANDS",
+   "MEXICO",
+   "MALAYSIA",
+   "NETHERLANDS",
+   "PERU",
+   "PHILIPPINES",
+   "PAKISTAN",
+   "POLAND",
+   "RUSSIA",
+   "SOUTH SUDAN",
+   "THAILAND",
+   "TURKEY",
+   "UKRAINE",
+   "USA",
+   "VIETNAM"
+  ],
+  "playlist": true
+ },
+ {
+  "video_id": "plfGJJpCmas",
+  "kind": "short",
+  "title": "USA Is #1 in Military Spending (2025) 📊",
+  "published": "2026-12-22T08:00:00Z",
+  "style": "data",
+  "world": "data",
+  "winner": "USA",
+  "format": "factory",
+  "playlist": true
+ },
+ {
+  "video_id": "OtVkbm8pPRU",
+  "kind": "short",
+  "title": "32 Countries vs the Snow Monster 🎄",
+  "published": "2026-12-22T13:00:00Z",
+  "style": "2d",
+  "world": "xmas",
+  "character": "flags",
+  "winner": "GEORGIA",
+  "eliminated": [
+   [
+    "SAUDI ARABIA",
+    "LEVEL 1"
+   ],
+   [
+    "PHILIPPINES",
+    "LEVEL 1"
+   ],
+   [
+    "ARGENTINA",
+    "LEVEL 1"
+   ],
+   [
+    "CANADA",
+    "LEVEL 1"
+   ],
+   [
+    "SPAIN",
+    "LEVEL 1"
+   ],
+   [
+    "FIJI",
+    "LEVEL 1"
+   ],
+   [
+    "NIGERIA",
+    "LEVEL 1"
+   ],
+   [
+    "MEXICO",
+    "LEVEL 1"
+   ],
+   [
+    "ALGERIA",
+    "LEVEL 1"
+   ],
+   [
+    "COLOMBIA",
+    "LEVEL 1"
+   ],
+   [
+    "NETHERLANDS",
+    "LEVEL 1"
+   ],
+   [
+    "UKRAINE",
+    "LEVEL 1"
+   ],
+   [
+    "PARAGUAY",
+    "LEVEL 1"
+   ],
+   [
+    "TURKEY",
+    "LEVEL 1"
+   ],
+   [
+    "CHINA",
+    "LEVEL 1"
+   ],
+   [
+    "ICELAND",
+    "LEVEL 1"
+   ],
+   [
+    "INDIA",
+    "LEVEL 2"
+   ],
+   [
+    "POLAND",
+    "LEVEL 2"
+   ],
+   [
+    "MONACO",
+    "LEVEL 2"
+   ],
+   [
+    "FRANCE",
+    "LEVEL 2"
+   ],
+   [
+    "GERMANY",
+    "LEVEL 2"
+   ],
+   [
+    "EGYPT",
+    "LEVEL 2"
+   ],
+   [
+    "THAILAND",
+    "LEVEL 2"
+   ],
+   [
+    "SOUTH KOREA",
+    "LEVEL 2"
+   ],
+   [
+    "USA",
+    "LEVEL 3"
+   ],
+   [
+    "JAPAN",
+    "LEVEL 3"
+   ],
+   [
+    "ITALY",
+    "LEVEL 3"
+   ],
+   [
+    "UK",
+    "LEVEL 3"
+   ],
+   [
+    "BRAZIL",
+    "LEVEL 4"
+   ],
+   [
+    "VIETNAM",
+    "LEVEL 4"
+   ],
+   [
+    "SINGAPORE",
+    "LEVEL 5"
+   ]
+  ],
+  "runners": [
+   "PHILIPPINES",
+   "JAPAN",
+   "UK",
+   "GERMANY",
+   "SPAIN",
+   "ARGENTINA",
+   "SAUDI ARABIA",
+   "ALGERIA",
+   "CANADA",
+   "FIJI",
+   "UKRAINE",
+   "MEXICO",
+   "ICELAND",
+   "PARAGUAY",
+   "NETHERLANDS",
+   "POLAND",
+   "BRAZIL",
+   "THAILAND",
+   "FRANCE",
+   "VIETNAM",
+   "EGYPT",
+   "ITALY",
+   "NIGERIA",
+   "COLOMBIA",
+   "USA",
+   "CHINA",
+   "MONACO",
+   "TURKEY",
+   "SINGAPORE",
+   "SOUTH KOREA",
+   "GEORGIA",
+   "INDIA"
+  ],
+  "format": "factory",
+  "variant": "villain",
+  "cup": {
+   "season": 3,
+   "round": 4,
+   "final": false,
+   "mode": "olympics",
+   "sport": "marble"
+  },
+  "playlist": true
+ },
+ {
+  "video_id": "EcDeZYKZPEw",
+  "kind": "short",
+  "title": "Can Anyone Stop Singapore at Christmas? 🎄",
+  "published": "2026-12-22T18:00:00Z",
+  "style": "2d",
+  "world": "xmas",
+  "character": "flags",
+  "winner": "ALGERIA",
+  "eliminated": [
+   [
+    "PARAGUAY",
+    "LEVEL 1"
+   ],
+   [
+    "EGYPT",
+    "LEVEL 1"
+   ],
+   [
+    "POLAND",
+    "LEVEL 1"
+   ],
+   [
+    "UK",
+    "LEVEL 1"
+   ],
+   [
+    "ICELAND",
+    "LEVEL 1"
+   ],
+   [
+    "COLOMBIA",
+    "LEVEL 1"
+   ],
+   [
+    "ITALY",
+    "LEVEL 1"
+   ],
+   [
+    "INDIA",
+    "LEVEL 1"
+   ],
+   [
+    "MEXICO",
+    "LEVEL 1"
+   ],
+   [
+    "JAPAN",
+    "LEVEL 1"
+   ],
+   [
+    "SAUDI ARABIA",
+    "LEVEL 1"
+   ],
+   [
+    "ARGENTINA",
+    "LEVEL 1"
+   ],
+   [
+    "SINGAPORE",
+    "LEVEL 1"
+   ],
+   [
+    "CANADA",
+    "LEVEL 1"
+   ],
+   [
+    "CHINA",
+    "LEVEL 1"
+   ],
+   [
+    "VIETNAM",
+    "LEVEL 1"
+   ],
+   [
+    "NIGERIA",
+    "LEVEL 2"
+   ],
+   [
+    "SPAIN",
+    "LEVEL 2"
+   ],
+   [
+    "MONACO",
+    "LEVEL 2"
+   ],
+   [
+    "GEORGIA",
+    "LEVEL 2"
+   ],
+   [
+    "TURKEY",
+    "LEVEL 2"
+   ],
+   [
+    "PHILIPPINES",
+    "LEVEL 2"
+   ],
+   [
+    "UKRAINE",
+    "LEVEL 2"
+   ],
+   [
+    "FRANCE",
+    "LEVEL 2"
+   ],
+   [
+    "FIJI",
+    "LEVEL 3"
+   ],
+   [
+    "SOUTH KOREA",
+    "LEVEL 3"
+   ],
+   [
+    "USA",
+    "LEVEL 3"
+   ],
+   [
+    "THAILAND",
+    "LEVEL 3"
+   ],
+   [
+    "NETHERLANDS",
+    "LEVEL 4"
+   ],
+   [
+    "BRAZIL",
+    "LEVEL 4"
+   ],
+   [
+    "GERMANY",
+    "LEVEL 5"
+   ]
+  ],
+  "runners": [
+   "SAUDI ARABIA",
+   "POLAND",
+   "TURKEY",
+   "USA",
+   "GEORGIA",
+   "BRAZIL",
+   "NETHERLANDS",
+   "NIGERIA",
+   "PHILIPPINES",
+   "GERMANY",
+   "FIJI",
+   "UKRAINE",
+   "JAPAN",
+   "ARGENTINA",
+   "INDIA",
+   "COLOMBIA",
+   "ITALY",
+   "THAILAND",
+   "UK",
+   "VIETNAM",
+   "SPAIN",
+   "SINGAPORE",
+   "ALGERIA",
+   "FRANCE",
+   "SOUTH KOREA",
+   "MONACO",
+   "EGYPT",
+   "CHINA",
+   "MEXICO",
+   "CANADA",
+   "ICELAND",
+   "PARAGUAY"
+  ],
+  "format": "factory",
+  "variant": "motion",
+  "cup": {
+   "season": 3,
+   "round": 5,
+   "final": false,
+   "mode": "olympics",
+   "sport": "marble"
+  },
+  "playlist": true
  }
 ]
