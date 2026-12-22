@@ -4,12 +4,12 @@
 
 | | now | fan funding | ad revenue |
 |---|---|---|---|
-| Subscribers | 64 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 89,232 | 3,000,000 | 10,000,000 |
+| Subscribers | 67 | 500 | 1,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 90,641 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
-**99 Shorts + 54 long videos tracked · 95,414 total views**
+**99 Shorts + 56 long videos tracked · 96,926 total views**
 
 ## Character
 
@@ -18,7 +18,7 @@ Needed: the subscribers AND one of the other two rows. Check the live targets in
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 76 | 964 | 2,587 |
+| flags | 76 | 976 | 2,587 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -32,25 +32,25 @@ Needed: the subscribers AND one of the other two rows. Check the live targets in
 | stadium | 2 | 1,076 | 1,244 |
 | candy | 11 | 1,067 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
-| factory | 13 | 953 | 1,492 |
-| neon | 8 | 901 | 1,126 |
+| factory | 13 | 954 | 1,492 |
+| neon | 8 | 902 | 1,126 |
 | jungle | 7 | 897 | 1,188 |
 | desert | 2 | 869 | 1,059 |
 | space | 7 | 842 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
 | city | 2 | 618 | 1,212 |
-| xmas | 5 | 329 | 1,025 |
-| data | 1 | 37 | 37 |
+| xmas | 5 | 511 | 1,027 |
+| data | 1 | 443 | 443 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 75 | 980 | 2,587 |
+| 2d | 75 | 992 | 2,587 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,096 |
-| film | 3 | 47 | 131 |
-| data | 1 | 37 | 37 |
+| data | 1 | 443 | 443 |
+| film | 3 | 70 | 137 |
 
 ## 3D camera
 
