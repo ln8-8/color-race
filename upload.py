@@ -64,6 +64,25 @@ def my_channel():
     return r["id"], r["contentDetails"]["relatedPlaylists"]["uploads"]
 
 
+def channel_stats():
+    """{subs, views, videos} of the channel (1 quota unit)."""
+    s = youtube().channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+    return {"subs": int(s.get("subscriberCount", 0)), "views": int(s.get("viewCount", 0)), "videos": int(s.get("videoCount", 0))}
+
+
+def watch_time_90():
+    """{format: {views, minutes}} for the last 90 days, from YouTube Analytics; {} without the analytics permission."""
+    try:
+        today = dt.date.today()
+        r = analytics().reports().query(ids="channel==MINE", startDate=(today - dt.timedelta(days=90)).isoformat(),
+                                        endDate=today.isoformat(), metrics="views,estimatedMinutesWatched",
+                                        dimensions="creatorContentType").execute()
+        return {row[0]: {"views": int(row[1]), "minutes": int(row[2])} for row in r.get("rows", [])}
+    except Exception as e:  # noqa: BLE001 - no analytics permission yet
+        print("watch time unavailable:", str(e)[:150])
+        return {}
+
+
 def recent_uploads(playlist_id, n=50):
     r = youtube().playlistItems().list(part="contentDetails", playlistId=playlist_id, maxResults=min(50, n)).execute()
     return [(it["contentDetails"]["videoId"], it["contentDetails"].get("videoPublishedAt")) for it in r.get("items", [])]
