@@ -59,6 +59,18 @@ def main():
         if vid in by_id:
             by_id[vid]["retention"] = r
 
+    # --- subscribers and progress to monetization (one row per day, shown on top of data/report.md)
+    try:
+        ch = yt.channel_stats()
+        brain.spend(state, 1)
+        days = state.setdefault("channel", {})
+        days[now.date().isoformat()] = {**ch, **({"watch90": w} if (w := yt.watch_time_90()) else {})}
+        for old in sorted(days)[:-120]:
+            del days[old]
+        print("channel:", ch)
+    except Exception as e:  # noqa: BLE001 - never stop the comment replies for this
+        print("channel stats failed:", str(e)[:150])
+
     # --- once a video is public: first comment ("which country did you pick?") + add it to its playlist.
     # (YouTube refuses comments on scheduled/private videos, so daily.py can't always do this at upload time.)
     for v in [v for v in recent if age_days(v) <= 7 and v.get("video_id") in stats and v.get("format") == "factory"]:
@@ -127,7 +139,7 @@ def main():
 
     brain.save_videos(videos)
     brain.save_state(state)
-    brain.write_report(videos)
+    brain.write_report(videos, state)
     print(f"done: {len(stats)} videos updated, {n} replies, budget left {brain.engage_budget(state)} units")
 
 

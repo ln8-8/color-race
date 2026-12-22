@@ -235,8 +235,39 @@ def make_reply(text, video, rng):
 
 
 # ---------------------------------------------------------------- report
-def write_report(videos):
-    lines = [f"# Channel report — {dt.date.today().isoformat()}", ""]
+# Partner Program targets: (fan funding, ad revenue). Ad revenue doubles for new applicants on 2027-02-01 (as reported)
+YPP = {"subs": (500, 1000), "shorts": (3_000_000, 10_000_000), "hours": (3000, 4000)}
+if dt.date.today() >= dt.date(2027, 2, 1):
+    YPP.update(shorts=(3_000_000, 20_000_000), hours=(3000, 8000))
+
+
+def monetization_lines(videos, state):
+    """Progress to the YouTube Partner Program: subscribers, Shorts views in 90 days, growth per day."""
+    days = (state or {}).get("channel") or {}
+    if not days:
+        return []
+    last = max(days)
+    ch = days[last]
+    ref = min((d for d in days if d >= (dt.date.fromisoformat(last) - dt.timedelta(days=7)).isoformat()))
+    n = (dt.date.fromisoformat(last) - dt.date.fromisoformat(ref)).days
+    cut = (dt.date.today() - dt.timedelta(days=90)).isoformat()
+    tracked = sum(v["stats"]["views"] for v in videos
+                  if v.get("kind") == "short" and v.get("stats") and str(v.get("published", "")) >= cut)
+    out = ["## Monetization progress", "", "| | now | fan funding | ad revenue |", "|---|---|---|---|",
+           f"| Subscribers | {ch['subs']:,} | {YPP['subs'][0]:,} | {YPP['subs'][1]:,} |",
+           f"| Shorts views, 90 days (public count; YouTube counts fewer) | {tracked:,} | {YPP['shorts'][0]:,} | {YPP['shorts'][1]:,} |"]
+    w = ch.get("watch90")
+    if w:
+        out.append("| Watch hours of long videos, last 90 days (YouTube counts 12 months) | "
+                   f"{w.get('videoOnDemand', {}).get('minutes', 0) / 60:,.0f} | {YPP['hours'][0]:,} | {YPP['hours'][1]:,} |")
+    out += ["", "Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.", ""]
+    if n:
+        out += [f"Subscribers in the last {n} days: {ch['subs'] - days[ref]['subs']:+,}", ""]
+    return out
+
+
+def write_report(videos, state=None):
+    lines = [f"# Channel report — {dt.date.today().isoformat()}", ""] + monetization_lines(videos, state)
     shorts = [v for v in videos if v.get("kind") == "short" and v.get("stats")]
     longs = [v for v in videos if v.get("kind") == "long" and v.get("stats")]
     tot = sum(v["stats"]["views"] for v in shorts + longs)
