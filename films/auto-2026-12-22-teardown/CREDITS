@@ -1,0 +1,13 @@
+THE KNOCKOUT MACHINE — credits
+
+Made with the Lemo-Opuscar film library (style: Exploded Teardown), all picture and sound generated in code.
+src/post.js: adapted from the library's core/three/post.js (MIT, © SecondFirst Pty Ltd, trading as LemoLab).
+three.js r170 (MIT).
+
+Studio light: "Photo Studio Loft Hall" HDRI, Poly Haven, CC0, https://polyhaven.com/a/photo_studio_loft_hall
+Fonts (SIL Open Font License 1.1, licence texts in fonts/):
+- Inter — The Inter Project Authors, https://github.com/google/fonts/tree/main/ofl/inter
+- JetBrains Mono — JetBrains, https://github.com/google/fonts/tree/main/ofl/jetbrainsmono
+Voice: Kokoro-82M via kokoro-onnx (Apache-2.0), voice bm_george; checked with faster-whisper (MIT), Whisper small.en (MIT).
+Music and foley: synthesized in mix.py (numpy/scipy), no samples.
+Machine: an original model made for this film (parts.json). Flags: simplified patches drawn in src/flags.js.

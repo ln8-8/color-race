@@ -1,0 +1,9 @@
+{
+ "name": "Knockout Machine", "unit": "mm", "note": "original model designed for this film; every number on screen is read from this file",
+ "outer_d": 120, "inner_d": 112, "floor": 3, "ball_d": 16,
+ "modules": {"base": 24, "funnel": 46, "table": 23, "wheel": 23},
+ "wheel": {"pockets": 8, "pocket_r": 40, "holes": [0, 2, 3, 6], "hole_d": 20},
+ "table": {"holes": [[45, 42], [225, 42]], "hole_d": 20, "pins": [[0, 0, 5], [100, 24, 2.5], [325, 23, 2.5], [170, 27, 2.5], [265, 25, 2.5]]},
+ "funnel": {"rim_h": 27, "throat_h": 3, "throat_d": 20},
+ "gap": 100
+}
