@@ -157,7 +157,8 @@ def title_fmt(cup, p, place, emoji, today):
 
 
 PITS = {"Factory": "SHREDDER", "Space Station": "BLACK HOLE", "Ice Cave": "FREEZER", "Jungle Temple": "PIRANHA RIVER",
-        "Volcano": "LAVA", "Candy Factory": "CHOCOLATE", "Deep Sea": "SHARK TANK", "Neon City": "ZAPPER"}
+        "Volcano": "LAVA", "Candy Factory": "CHOCOLATE", "Deep Sea": "SHARK TANK", "Neon City": "ZAPPER",
+        "Christmas Village": "COAL SACK"}
 
 
 def templates(cup, p, today):

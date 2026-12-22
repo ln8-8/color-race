@@ -313,7 +313,7 @@ def _present(d, x, y, s, col, rib):
 
 def xmas_decor(d, Hc, cs, rng):
     """Christmas Cup: snow banks, trees and presents along the walls, fairy lights on top, presents at the finish."""
-    rng = random.Random(rng.random())
+    rng = random.Random(int(cs.finish_y * 7 + cs.bottom))     # own randomness: never disturb the race's rng
     for x in range(0, W, 46):                                    # fairy lights across the top
         y = 26 + 14 * math.sin(x / 70)
         d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=[(230, 40, 50), (250, 206, 70), (60, 200, 90), (80, 170, 255)][(x // 46) % 4])
@@ -421,6 +421,31 @@ def draw_kin(d, cs, cam, now):
             d.polygon([(c.x, c.y - cam + 12), (c.x - 18, c.y - cam + 42), (c.x + 18, c.y - cam + 42)], fill=LOOK["main"])
 
 
+def draw_monster(d, y, t, theme):
+    """The villain: a wall of monster across the course whose jaw is at screen y (it chases the marbles down)."""
+    snow = theme in ("xmas", "ice")
+    body, dark = ((236, 244, 255), (150, 190, 230)) if snow else ((150, 60, 190), (80, 26, 110))
+    top = max(-10, y - 520)
+    if y - 30 > top:
+        d.rectangle([0, top, W, y - 30], fill=body)
+    for k in range(0, W + 60, 60):                         # fur / slime drips along the edge
+        d.ellipse([k - 40, y - 70 + 10 * math.sin(k + t * 6), k + 40, y - 10 + 10 * math.sin(k + t * 6)], fill=body)
+    teeth = 14
+    for k in range(teeth):
+        x0 = k * W / teeth
+        d.polygon([(x0 + 6, y - 40), (x0 + W / teeth - 6, y - 40), (x0 + W / teeth / 2, y + 26)], fill=(255, 255, 255),
+                  outline=OL)
+    if y - 40 > -10:
+        d.rectangle([0, max(-10, y - 64), W, y - 40], fill=dark)
+    for ex in (W * 0.3, W * 0.7):                          # angry eyes that bob
+        ey = y - 170 + 8 * math.sin(t * 5)
+        if ey > -60:
+            d.ellipse([ex - 70, ey - 60, ex + 70, ey + 60], fill=(255, 255, 255), outline=OL, width=6)
+            d.ellipse([ex - 26, ey - 8, ex + 26, ey + 44], fill=(20, 20, 26))
+            d.line([(ex - 90, ey - 90 - (20 if ex < W / 2 else -20)), (ex + 90, ey - 90 + (20 if ex < W / 2 else -20))],
+                   fill=OL, width=16)
+
+
 def shadow_sprite(r, cache={}):
     if r not in cache:
         s = Image.new("RGBA", (2 * r + 40, 2 * r + 40), (0, 0, 0, 0))
@@ -469,15 +494,22 @@ def draw_hud(d, img, balls, info, n, quota, qualified, li, final, order, alive_c
 
 # ---------------------------------------------------------------- the race
 def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, render=True, name=None, theme="factory",
-                 cup=None):
+                 cup=None, variant="control"):
+    """variant (Shorts test, Dec 2026): "control" = the normal Short; "motion" = marbles already flying in frame 1 and a
+    small hook at the top; "quick" = 12 countries, 3 levels, ~20 s; "villain" = a monster chases the field and catches
+    the stragglers."""
     global BIG
     _set_layout(layout)
     long_form = n_start > 64                    # all-country long video (either orientation); 32 = Short-style race
+    if variant == "quick" and not long_form:
+        n_start = 12
     BIG = long_form
     F.CUP.clear()
     F.CUP.update(cup or {})
     F.T.clear()
     F.T.update(F.THEMES[theme])
+    if variant == "villain":
+        F.T.update(pit="SNOW MONSTER" if theme in ("xmas", "ice") else "MONSTER", recap="were caught by the")
     LOOK.clear()
     LOOK.update(LOOKS[theme])
     rng = np.random.default_rng(seed)
@@ -490,6 +522,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
         by_code = {c[0]: c for c in COUNTRIES}
         start = [by_code[c] for c in F.CUP["roster"] if c in by_code]
         rng.shuffle(start)
+        if variant == "quick" and not long_form:
+            start = start[:12]
         n_start = len(start)
     elif n_start < len(COUNTRIES) and not long_form:
         pool = [c for c in COUNTRIES if c[0] in F.POPULAR]
@@ -556,7 +590,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
             frame_no[0] += int(intro * FPS)
         chapters.append((0.0, f"All {n_start} countries"))
 
-    li = 0
+    li = n_caught = 0
     while len(alive) > 1:
         n = len(alive)
         # Shorts halve the field each level; long videos remove a third (more levels, 2-3 minutes)
@@ -579,7 +613,9 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
             s.elasticity, s.friction = 0.3, 0.25
             cs.space.add(b, s)
             bodies[cc] = (b, s)
-        qualified, eliminated = [], []
+        qualified, eliminated, caught = [], [], []
+        mon_y, pops = cs.gate_y - 260, []                    # villain: its lower edge (course y); "CAUGHT!" pops
+        pre = 1.1 if (li == 0 and variant == "motion" and not long_form) else 0.0
         t, phase, phase_t, run_t = 0.0, "card", 0.0, 0.0
         cam = 0.0
         events.append((vt(), "level", li))
@@ -610,10 +646,21 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                             still[cc] = 0
                     else:
                         still[cc] = 0
-                if len(qualified) >= quota:
+                if variant == "villain" and not long_form:      # the monster: speeds up, catches who it touches
+                    mon_y += (170 + 110 * phase_t) * dt
+                    for cc in sorted(bodies, key=lambda c: bodies[c][0].position.y):
+                        b, s_ = bodies[cc]
+                        if b.position.y - r < mon_y and len(bodies) + len(qualified) > quota:
+                            cs.space.remove(b, s_)
+                            del bodies[cc]
+                            caught.append(cc)
+                            n_caught += 1
+                            pops.append((b.position.x, b.position.y, vt(), cc))
+                            events.append((vt(), "shred", li))
+                if len(qualified) >= quota or not bodies:
                     events.append((vt(), "gate", li))
                     run_t = phase_t
-                    eliminated = sorted(bodies, key=lambda c: -bodies[c][0].position.y)
+                    eliminated = sorted(bodies, key=lambda c: -bodies[c][0].position.y) + caught[::-1]
                     phase, phase_t = "done", 0.0
                 if phase_t > 60:
                     where = sorted((int(b.position.x), int(b.position.y)) for b, _ in bodies.values())[:5]
@@ -627,14 +674,25 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
             # camera: follow the leading marble still racing (smoothly), never past the finish area
             if bodies and phase == "run":
                 lead = max(b.position.y for b, _ in bodies.values())
-                target = min(max(0.0, lead - H * 0.55), cs.bottom - H + 200)
-                cam += (target - cam) * 0.12
+                target = lead - H * 0.55
+                if variant == "villain" and not long_form:     # keep the monster and its prey in view
+                    target = max(mon_y - H * 0.30, lead - H * 0.85)
+                target = min(max(0.0, target), cs.bottom - H + 200)
+                cam += (target - cam) * (0.5 if pre and phase_t < pre else 0.12)
+            if pre and phase == "run" and phase_t < pre:     # "motion": the start is simulated, not shown
+                continue
             if render:
                 frame = bg.crop((0, int(cam), W, int(cam) + H))
                 d = ImageDraw.Draw(frame)
                 draw_kin(d, cs, cam, t)
                 if snow:
                     snow.draw(d, vt(), cam)
+                if variant == "villain" and not long_form and mon_y - cam > -40:
+                    draw_monster(d, mon_y - cam, vt(), theme)
+                for px, py, t0, cc in pops:
+                    u = vt() - t0
+                    if u < 0.7:
+                        F.text_c(d, (px, py - cam - 40 - 60 * u), "CAUGHT!", 46, (255, 80, 70), stroke=6)
                 order = qualified + sorted(bodies, key=lambda c: -bodies[c][0].position.y)
                 leader = order[len(qualified)] if len(order) > len(qualified) else None
                 for cc, (b, s) in bodies.items():
@@ -668,7 +726,13 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                 cy = H * 0.5
                 if li == 0 and phase == "run" and 2.6 <= now < 6.5 and F.CUP.get("favs") and not long_form:
                     F.draw_favourites(d, frame, balls, W, H - 360, F.CUP["favs"], now - 2.6)
-                if li == 0 and phase == "run" and now < 2.6 and not F.CUP.get("final") and not long_form:  # the hook
+                if li == 0 and phase == "run" and now < 2.6 + pre and variant in ("motion", "villain") and not long_form:
+                    pop = min(1, 0.8 + (now - (pre if variant == "motion" else 0)) * 2)      # readable from frame 1
+                    l1, l2 = (("THE MONSTER IS COMING", "WHICH COUNTRY ESCAPES?") if variant == "villain" else
+                              ("YOUR COUNTRY COULD LOSE", "IN 5 SECONDS!"))
+                    F.text_c(d, (W / 2, HUD_H + 330), l1, 70 * pop, (255, 220, 50), stroke=10, max_w=W - 60)
+                    F.text_c(d, (W / 2, HUD_H + 420), l2, 70 * pop, (255, 255, 255), stroke=10, max_w=W - 60)
+                elif li == 0 and phase == "run" and now < 2.6 and not F.CUP.get("final") and not long_form:  # the hook
                     pop = min(1, now / 0.15)
                     wob = 1 + 0.04 * math.sin(now * 14)
                     F.text_c(d, (W / 2, cy - 90), "YOUR COUNTRY COULD", 96 * pop * wob, (255, 220, 50), stroke=12, max_w=W - 60)
@@ -682,7 +746,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
                     F.text_c(d, (W / 2, cy + 50), "FIRST ACROSS THE LINE WINS!" if final else f"ONLY {quota} OF {n} GO ON",
                              48, (255, 255, 255), stroke=5, max_w=W - 160)
                 if phase == "done":
-                    F.text_c(d, (W / 2, cy - 40), "WINNER!" if final else "GATE CLOSED!", 110, (255, 80, 70), stroke=10)
+                    F.text_c(d, (W / 2, cy - 40), "WINNER!" if final else ("ESCAPED!" if variant == "villain" else "GATE CLOSED!"),
+                             110, (255, 80, 70), stroke=10)
                     if not final:
                         F.text_c(d, (W / 2, cy + 60), f"{len(eliminated)} ELIMINATED", 64, (255, 255, 255), stroke=7)
                 last_img[0] = frame
@@ -726,7 +791,7 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     else:
         frame_no[0] += int(F.outro_seconds(LONG) * FPS) + (14 if not long_form else 0)
     total = frame_no[0] / FPS
-    meta = {"seed": seed, "style": "marble", "world": theme, "place": F.T["title"], "pit": F.T["pit"], "paths": paths,
+    meta = {"seed": seed, "style": "marble", "world": theme, "variant": variant, "caught": n_caught, "place": F.T["title"], "pit": F.T["pit"], "paths": paths,
             "character": "flags", "layout": layout, "countries": [c[2] for c in start], "runners": [c[2] for c in start],
             "winner": champ[2], "eliminated": [[c, f"LEVEL {h['level']}"] for h in history for c in h["eliminated"]],
             "levels": len(history), "level_run_seconds": level_times, "duration_s": round(total, 1),
@@ -751,7 +816,8 @@ def render_video(seed, out_dir, n_start=32, layout="portrait", preview=False, re
     return mp4, meta
 
 
-def pick_seed(base_seed, n_start, layout, lo, hi, max_level_s, tries=40, avoid_winners=(), avoid_paths=(), cup=None):
+def pick_seed(base_seed, n_start, layout, lo, hi, max_level_s, tries=40, avoid_winners=(), avoid_paths=(), cup=None,
+              variant="control"):
     """Same as factory2d.pick_seed: a pre-tested seed that fits [lo, hi] s, flows, and has a fresh champion."""
     best = stale = None
     avoid_winners = set(avoid_winners)
@@ -759,7 +825,7 @@ def pick_seed(base_seed, n_start, layout, lo, hi, max_level_s, tries=40, avoid_w
     for k in range(tries):
         s = base_seed * 100 + k
         try:
-            _, m = render_video(s, "/tmp", n_start, layout, render=False, cup=cup)
+            _, m = render_video(s, "/tmp", n_start, layout, render=False, cup=cup, variant=variant)
         except RuntimeError:
             continue
         fresh = m["winner"] not in avoid_winners and tuple(map(tuple, m["paths"])) not in avoid_paths

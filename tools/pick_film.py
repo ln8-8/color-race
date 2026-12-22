@@ -62,10 +62,10 @@ def main(wide=False):
     name = f"auto-{today.isoformat()}-{'wide-' if wide else ''}{style}"
     brief = {"name": name, "date": today.isoformat(), "style": style, "format": fmt, "format_hint": how,
              "countries": countries, "winner": winner, "length_s": "40-55", "size": "1080x1920", "language": "English",
-             "voice": "English AI narrator (Kokoro), every line speech-checked", "publish_at": f"{today.isoformat()}T16:00:00Z",
+             "voice": "English AI narrator (Kokoro), every line speech-checked", "publish_at": f"{today.isoformat()}T10:30:00Z",
              "kind": "short"}
     if wide:
-        brief.update(length_s="120-240", size="1920x1080", kind="long", publish_at=f"{today.isoformat()}T21:00:00Z",
+        brief.update(length_s="120-240", size="1920x1080", kind="long", publish_at=f"{today.isoformat()}T10:30:00Z",
                      format_hint=how + "; long form: 3-5 rounds/acts, a scoreboard between rounds, a comeback, a big final")
     os.makedirs(os.path.join(HERE, "films", name), exist_ok=True)
     json.dump(brief, open(os.path.join(HERE, "films", name, "BRIEF.json"), "w"), indent=1)
