@@ -30816,7 +30816,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1594,
+   "views": 1595,
    "likes": 10,
    "comments": 0
   }
@@ -37914,7 +37914,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 46,
+   "views": 47,
    "likes": 0,
    "comments": 0
   }
@@ -38096,7 +38096,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1091,
+   "views": 1094,
    "likes": 8,
    "comments": 0
   }
@@ -48276,7 +48276,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 325,
+   "views": 326,
    "likes": 1,
    "comments": 0
   }
@@ -48327,7 +48327,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 129,
+   "views": 130,
    "likes": 0,
    "comments": 0
   }
@@ -48512,7 +48512,7 @@
   "playlist": true,
   "stats": {
    "views": 1077,
-   "likes": 5,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -49931,7 +49931,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 67,
+   "views": 68,
    "likes": 0,
    "comments": 0
   }
@@ -51762,7 +51762,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1314,
+   "views": 1315,
    "likes": 4,
    "comments": 0
   }
@@ -51813,7 +51813,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 72,
+   "views": 74,
    "likes": 0,
    "comments": 0
   }
@@ -52814,7 +52814,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 123,
+   "views": 126,
    "likes": 1,
    "comments": 0
   }
@@ -52998,7 +52998,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1035,
+   "views": 1039,
    "likes": 6,
    "comments": 1
   }
@@ -54122,7 +54122,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 79,
+   "views": 81,
    "likes": 0,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 125,
+   "views": 127,
    "likes": 1,
    "comments": 0
   }
@@ -54357,7 +54357,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1020,
+   "views": 1024,
    "likes": 5,
    "comments": 0
   }
@@ -54461,8 +54461,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 867,
-   "likes": 9,
+   "views": 998,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -54525,7 +54525,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1050,
+   "views": 1052,
    "likes": 4,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 20,
+   "views": 38,
    "likes": 0,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 27,
+   "views": 175,
    "likes": 0,
    "comments": 0
   }
@@ -55775,7 +55775,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1020,
+   "views": 1025,
    "likes": 4,
    "comments": 0
   }
@@ -55959,7 +55959,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 612,
+   "views": 615,
    "likes": 1,
    "comments": 0
   }
@@ -56037,7 +56037,7 @@
   "published": "2026-12-21T16:00:14Z",
   "source_file": "films/auto-2026-12-21-flow-field",
   "stats": {
-   "views": 116,
+   "views": 131,
    "likes": 3,
    "comments": 0
   }
@@ -56051,8 +56051,8 @@
   "published": "2026-12-22T02:11:43Z",
   "source_file": "films/auto-2026-12-22-teardown",
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 5,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -56060,20 +56060,25 @@
   "video_id": "8x9I68kiADQ",
   "kind": "long",
   "title": "Who Leads GDP per Person? 1960 to 2025 📊",
-  "published": "2026-12-22T15:00:00Z",
+  "published": "2026-12-22T07:10:24Z",
   "format": "factory",
   "style": "data-long",
   "world": "data",
   "winner": "Monaco",
   "eliminated": [],
   "runners": [],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "0l2imdPwavY",
   "kind": "long",
   "title": "Country Olympics: 7 Sports, 1 Champion",
-  "published": "2026-12-22T19:00:00Z",
+  "published": "2026-12-22T07:10:28Z",
   "format": "factory",
   "style": "games-long",
   "world": "olympics",
@@ -56113,24 +56118,34 @@
    "USA",
    "VIETNAM"
   ],
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "plfGJJpCmas",
   "kind": "short",
   "title": "USA Is #1 in Military Spending (2025) 📊",
-  "published": "2026-12-22T08:00:00Z",
+  "published": "2026-12-22T08:00:01Z",
   "style": "data",
   "world": "data",
   "winner": "USA",
   "format": "factory",
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 37,
+   "likes": 2,
+   "comments": 0
+  }
  },
  {
   "video_id": "OtVkbm8pPRU",
   "kind": "short",
   "title": "32 Countries vs the Snow Monster 🎄",
-  "published": "2026-12-22T13:00:00Z",
+  "published": "2026-12-22T07:10:35Z",
   "style": "2d",
   "world": "xmas",
   "character": "flags",
@@ -56304,13 +56319,18 @@
    "mode": "olympics",
    "sport": "marble"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "EcDeZYKZPEw",
   "kind": "short",
   "title": "Can Anyone Stop Singapore at Christmas? 🎄",
-  "published": "2026-12-22T18:00:00Z",
+  "published": "2026-12-22T07:10:37Z",
   "style": "2d",
   "world": "xmas",
   "character": "flags",
@@ -56484,6 +56504,11 @@
    "mode": "olympics",
    "sport": "marble"
   },
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
