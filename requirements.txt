@@ -3,3 +3,4 @@ pillow>=10.0
 google-api-python-client>=2.100
 google-auth>=2.23
 pymunk==6.8.1
+requests>=2.31
