@@ -4920,7 +4920,7 @@
    "GUATEMALA"
   ],
   "stats": {
-   "views": 197,
+   "views": 198,
    "likes": 5,
    "comments": 0
   }
@@ -17959,7 +17959,7 @@
    "MADAGASCAR"
   ],
   "stats": {
-   "views": 75,
+   "views": 76,
    "likes": 0,
    "comments": 0
   }
@@ -32818,7 +32818,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 242,
+   "views": 244,
    "likes": 1,
    "comments": 0
   }
@@ -34365,7 +34365,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 108,
+   "views": 109,
    "likes": 0,
    "comments": 0
   }
@@ -45444,7 +45444,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 43,
+   "views": 45,
    "likes": 1,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 94,
+   "views": 95,
    "likes": 0,
    "comments": 0
   }
@@ -48276,7 +48276,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 322,
+   "views": 325,
    "likes": 1,
    "comments": 0
   }
@@ -48930,7 +48930,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 103,
+   "views": 104,
    "likes": 0,
    "comments": 1
   }
@@ -49931,7 +49931,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 65,
+   "views": 67,
    "likes": 0,
    "comments": 0
   }
@@ -51239,7 +51239,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 41,
+   "views": 42,
    "likes": 1,
    "comments": 0
   }
@@ -51290,7 +51290,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 43,
+   "views": 44,
    "likes": 1,
    "comments": 0
   }
@@ -51394,7 +51394,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 757,
+   "views": 756,
    "likes": 2,
    "comments": 0
   }
@@ -51578,7 +51578,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1099,
+   "views": 1102,
    "likes": 7,
    "comments": 0
   }
@@ -51762,7 +51762,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1313,
+   "views": 1314,
    "likes": 4,
    "comments": 0
   }
@@ -52998,7 +52998,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1034,
+   "views": 1035,
    "likes": 6,
    "comments": 1
   }
@@ -54122,7 +54122,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 78,
+   "views": 79,
    "likes": 0,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 76,
+   "views": 125,
    "likes": 1,
    "comments": 0
   }
@@ -54357,7 +54357,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1014,
+   "views": 1020,
    "likes": 5,
    "comments": 0
   }
@@ -54461,8 +54461,8 @@
   },
   "playlist": true,
   "stats": {
-   "views": 866,
-   "likes": 6,
+   "views": 867,
+   "likes": 9,
    "comments": 0
   }
  },
@@ -54525,7 +54525,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1042,
+   "views": 1050,
    "likes": 4,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 4,
+   "views": 20,
    "likes": 0,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 3,
+   "views": 27,
    "likes": 0,
    "comments": 0
   }
@@ -55959,7 +55959,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 552,
+   "views": 612,
    "likes": 1,
    "comments": 0
   }
@@ -56023,7 +56023,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 4,
+   "views": 5,
    "likes": 1,
    "comments": 0
   }
@@ -56037,7 +56037,7 @@
   "published": "2026-12-21T16:00:14Z",
   "source_file": "films/auto-2026-12-21-flow-field",
   "stats": {
-   "views": 103,
+   "views": 116,
    "likes": 3,
    "comments": 0
   }
@@ -56048,7 +56048,12 @@
   "title": "8 Marbles, 1 Way Out: Who Escapes? India vs Mexico vs Pakistan vs Egypt #shorts",
   "format": "film",
   "style": "film",
-  "published": "2026-12-22T16:00:00Z",
-  "source_file": "films/auto-2026-12-22-teardown"
+  "published": "2026-12-22T02:11:43Z",
+  "source_file": "films/auto-2026-12-22-teardown",
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
