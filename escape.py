@@ -110,6 +110,11 @@ def put(c, im, x, y, w, h):
 LINEAR = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 
 
+def stable(cc):
+    """The same number in every process (Python's own hash is not), so blinking does not jump between rendered parts."""
+    return ord(cc[0]) * 31 + ord(cc[1]) * 7
+
+
 def ease(u):
     u = min(1, max(0, u))
     return 1 - (1 - u) ** 3
@@ -156,7 +161,7 @@ class Balls:
         c.restore()
         c.drawImageRect(bake("shade", 400, 400, self._shade), skia.Rect.MakeXYWH(-r, -r, 2 * r, 2 * r), LINEAR)
         if eyes and r >= 14:
-            blink = (t * 0.7 + hash(cc) % 97 / 23) % 3.1 < 0.09 and fear < .4
+            blink = (t * 0.7 + stable(cc) % 97 / 23) % 3.1 < 0.09 and fear < .4
             er = r * (.27 + .07 * fear)
             for sx in (-1, 1):
                 ex, ey = sx * r * .31 + look[0] * r * .1, -r * .1 + look[1] * r * .08
@@ -741,7 +746,7 @@ class Show:
             pv = fr[max(0, i0 - 6)]["b"].get(cc, (x, y, a))
             vx, vy = (x - pv[0]) / 6, (y - pv[1]) / 6
             fear = min(1, max(0, 1 - (x - A["d"] - 60) / 430))
-            lk = (-.9, 0) if fear > .5 and (t * 1.3 + hash(cc) % 7) % 2 < .9 else (min(1, .35 + vx / 12), max(-1, min(1, vy / 10)))
+            lk = (-.9, 0) if fear > .5 and (t * 1.3 + stable(cc) % 7) % 2 < .9 else (min(1, .35 + vx / 12), max(-1, min(1, vy / 10)))
             self.balls.draw(c, cc, X, Y, r, an, lk, fear, t)
             if named:
                 text(c, X, Y - r - 26, NAME[cc].upper() if len(z["start"]) <= 5 else LABEL[cc], 30)

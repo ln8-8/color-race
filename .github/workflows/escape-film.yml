@@ -1,0 +1,86 @@
+name: escape-film
+
+# Draws an escape video from films/<name>/ (race.pkl.xz, sound.m4a, thumb.jpg, youtube.json) on several machines,
+# joins it and uploads it to YouTube once. Actions -> escape-film -> Run workflow -> film name.
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "folder name under films/"
+        required: true
+      upload:
+        description: "upload to YouTube when finished"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  FILM: ${{ inputs.film }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1
+          pip install -r requirements.txt skia-python==144.1
+      - run: python escape_make.py out --race "films/$FILM/race.pkl.xz" --only video --shard ${{ matrix.shard }}/8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: out/part_*.mp4
+          retention-days: 2
+          compression-level: 0
+
+  upload:
+    needs: draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: agent-memory
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1
+          pip install -r requirements.txt skia-python==144.1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: out
+          merge-multiple: true
+      - name: Join and check
+        run: |
+          python escape_make.py out --race "films/$FILM/race.pkl.xz" --only video --join "films/$FILM/sound.m4a"
+          mv out/escape.mp4 "films/$FILM/escape.mp4"
+      - name: Upload the film
+        if: ${{ inputs.upload }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python upload_film.py "$FILM"
+      - name: Save agent memory
+        if: ${{ always() && inputs.upload }}
+        run: |
+          git config user.name "color-race-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add data || true
+          git commit -m "agent memory: escape film $FILM" || echo "nothing to save"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"

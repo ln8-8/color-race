@@ -4,6 +4,7 @@ python escape_make.py out_dir [--seed 4] [--res 1440] [--only audio|thumb|video]
 The narrator needs LEMO_DIR (a copy of lemo-opuscar with its voice model); without it the video has music and effects only."""
 import argparse
 import json
+import lzma
 import math
 import os
 import pickle
@@ -417,6 +418,20 @@ def loud(wav, target=-14.0):
     return LOUD % round(target - now + 0.3, 1)
 
 
+def join(out, names, sound, total):
+    """Puts the parts and the sound together and checks that nothing is missing."""
+    with open(os.path.join(out, "parts.txt"), "w") as f:
+        f.writelines(f"file '{os.path.abspath(n)}'\n" for n in names)
+    film = os.path.join(out, "escape.mp4")
+    af = ["-c:a", "copy"] if sound.endswith(".m4a") else ["-af", loud(sound), "-ar", "48000", "-c:a", "aac", "-b:a", "256k"]
+    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(out, "parts.txt"), "-i", sound,
+                           "-map", "0:v", "-map", "1:a", "-c:v", "copy", *af, "-movflags", "+faststart", film])
+    n = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", film], text=True)
+    if int(n.strip().strip(",")) != total:
+        raise RuntimeError(f"the film has {n.strip()} frames, not {total}")
+    print("film ready:", film, total, "frames", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -424,10 +439,15 @@ def main():
     ap.add_argument("--res", type=int, default=1440)
     ap.add_argument("--only")
     ap.add_argument("--frames")
+    ap.add_argument("--race", help="use this saved race (.pkl.xz) instead of simulating")
+    ap.add_argument("--shard", help="i/n: render only this share of the parts (several machines)")
+    ap.add_argument("--join", help="finished sound file: only put the parts in out_dir together")
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     o = ap.parse_args()
     os.makedirs(o.out, exist_ok=True)
     pk = os.path.join(o.out, f"race{o.seed}.pkl")
+    if o.race and not os.path.exists(pk):
+        open(pk, "wb").write(lzma.open(o.race).read())
     if not os.path.exists(pk):
         pickle.dump(sim.run_show(o.seed, roster()), open(pk, "wb"))
     X.SCALE = o.res / 1080
@@ -446,6 +466,11 @@ def main():
         step = 20 * X.FPS                                                   # short parts, so a stopped render can go on
         todo = [(a, min(show.total, a + step)) for a in range(0, show.total, step)]
         names = [os.path.join(o.out, f"part_{a:06d}.mp4") for a, _ in todo]
+        if o.join:
+            return join(o.out, names, o.join, show.total)
+        if o.shard:
+            i, n = map(int, o.shard.split("/"))
+            todo, names = todo[i::n], names[i::n]
         todo = [q for q, n in zip(todo, names) if not os.path.exists(n + ".ok")]
         run = []
         while todo or run:
@@ -458,11 +483,8 @@ def main():
                 raise RuntimeError(f"part {a} failed")
             open(os.path.join(o.out, f"part_{a:06d}.mp4.ok"), "w").close()
             print("part", a, "of", show.total, flush=True)
-        with open(os.path.join(o.out, "parts.txt"), "w") as f:
-            f.writelines(f"file '{os.path.abspath(n)}'\n" for n in names)
-        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(o.out, "parts.txt"),
-                               "-i", os.path.join(o.out, "sound.wav"), "-c:v", "copy", "-af", loud(os.path.join(o.out, "sound.wav")), "-ar", "48000",
-                               "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", os.path.join(o.out, "escape.mp4")])
+        if not o.shard:
+            join(o.out, names, os.path.join(o.out, "sound.wav"), show.total)
 
 
 if __name__ == "__main__":
