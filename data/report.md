@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 67 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 91,291 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 92,504 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 1 days: +0
 
-**100 Shorts + 56 long videos tracked · 97,751 total views**
+**100 Shorts + 56 long videos tracked · 99,057 total views**
 
 ## Character
 
@@ -20,7 +20,7 @@ Subscribers in the last 1 days: +0
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 77 | 965 | 2,587 |
+| flags | 77 | 977 | 2,587 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -29,30 +29,30 @@ Subscribers in the last 1 days: +0
 | option | videos | avg views | best |
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
-| ice | 8 | 1,135 | 1,595 |
+| ice | 8 | 1,136 | 1,595 |
 | sea | 15 | 1,115 | 2,587 |
 | stadium | 2 | 1,076 | 1,244 |
-| candy | 11 | 1,067 | 1,225 |
+| candy | 11 | 1,068 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
 | factory | 13 | 955 | 1,492 |
-| neon | 8 | 904 | 1,126 |
-| jungle | 7 | 897 | 1,189 |
+| neon | 8 | 905 | 1,126 |
+| jungle | 7 | 897 | 1,190 |
 | desert | 2 | 869 | 1,059 |
-| space | 7 | 843 | 1,174 |
-| data | 1 | 803 | 803 |
+| data | 1 | 855 | 855 |
+| space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
 | city | 2 | 618 | 1,212 |
-| xmas | 6 | 439 | 1,044 |
+| xmas | 6 | 582 | 1,049 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 76 | 981 | 2,587 |
+| 2d | 76 | 993 | 2,587 |
 | 3d | 7 | 858 | 1,244 |
-| data | 1 | 803 | 803 |
+| data | 1 | 855 | 855 |
 | factory | 4 | 538 | 1,096 |
-| film | 3 | 118 | 194 |
+| film | 3 | 207 | 357 |
 
 ## 3D camera
 
@@ -69,7 +69,7 @@ Subscribers in the last 1 days: +0
 | 1,595 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
 | 1,492 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,324 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
-| 1,316 | 4 | - | [32 Countries Penalty Shootout — Miss and You're OU](https://youtu.be/7oKnh_szx20) |
+| 1,317 | 4 | - | [32 Countries Penalty Shootout — Miss and You're OU](https://youtu.be/7oKnh_szx20) |
 | 1,290 | 7 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
 | 1,272 | 4 | - | [Country Ball Elimination — Who Wins? 🏆 #shorts](https://youtu.be/ASwL97Bgx5Q) |
 | 1,253 | 11 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/1rC3YhM4gws) |
