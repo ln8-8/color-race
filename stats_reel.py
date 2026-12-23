@@ -26,7 +26,7 @@ SAY = {"sizes0": "What if countries were balls, and more people meant a bigger b
        "hundred0": "What if the whole world was just one hundred people?", "hundred1": "Eighteen would be from India. Seventeen, from China.",
        "hundred2": "Only four, from the U.S.A.!", "hundred3": "Is your country in the jar? Tell me in the comments!",
        **{f"quiz{k}": q[4] for k, q in enumerate(QUIZ)}, "quiz9": "How many did you get right? Tell me in the comments!"}
-BG = {"sizes": (0xFF2B6CFF, 0xFF0D1F66), "hundred": (0xFFFF7A3C, 0xFF7A1450), "quiz": (0xFF8A3CFF, 0xFF1C0C5A)}
+BG = {"santa": (0xFF12805A, 0xFF07382B), "sizes": (0xFF2B6CFF, 0xFF0D1F66), "hundred": (0xFFFF7A3C, 0xFF7A1450), "quiz": (0xFF8A3CFF, 0xFF1C0C5A)}
 CARD = 4.0
 
 
@@ -83,7 +83,8 @@ class Base:
                 c.restore()
             c.scale(1 / .84, 1 / .84)
             c.translate(-30, -30)
-        X.text(c, 540, 1880, "DATA: WORLD BANK", 26, 0xB0FFFFFF, stroke=0)
+        if self.name != "santa":
+            X.text(c, 540, 1880, "DATA: WORLD BANK", 26, 0xB0FFFFFF, stroke=0)
 
 
 class Sizes(Base):
@@ -267,6 +268,9 @@ def wav(path):
 def make(kind, voice):
     if kind == "quiz":
         return Quiz([len(wav(f"{voice}/quiz{k}.wav")) / M.SR for k in range(4)])
+    if kind == "santa":
+        import santa_reel
+        return santa_reel.Santa({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in santa_reel.SAY})
     return {"sizes": Sizes, "hundred": Hundred}[kind]()
 
 
@@ -277,6 +281,8 @@ def sound(s, voice, out):
     beat = 60 / 122
     note = lambda n: 220 * 2 ** (n / 12)                                          # noqa: E731
     chords = [(0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14)]
+    xmas = s.name == "santa"
+    sleigh = sum(M.bell(f, .12) for f in (3100, 3730, 4410)) * np.exp(-M.T(.12) * 22)
     kick, hat, clap = M.drum(150, 48, .3, 12, .3), M.noise(.05, 6000) * np.exp(-M.T(.05) * 70), M.noise(.16, 900, 5000) * np.exp(-M.T(.16) * 26)
     n = 0
     while n * beat / 2 < secs - .4:
@@ -287,6 +293,8 @@ def sound(s, voice, out):
             mu.add(t, clap, .22)
         if n % 2:
             mu.add(t, hat, .10, .2)
+        if xmas:
+            mu.add(t, sleigh, .10 if n % 2 else .17, .25)
         if n % 8 in (0, 3, 6):
             mu.add(t, M.bell(note(bar[0] - 12), .4), .34)
         mu.add(t, M.bell(note(bar[(n * 2 + n // 3) % 3] + (12 if n % 3 == 0 else 0)), .3), .15, -.3 if n % 2 else .3)
@@ -297,6 +305,10 @@ def sound(s, voice, out):
             fx.add(t, M.drum(210 / (1 + k * .22), 80 / (1 + k * .16), .35 + k * .06, 9 - k * .5, .4), .4 + .05 * k)
         elif e == "tick":
             fx.add(t, M.bell(note(12 + [0, 2, 4, 7, 9][k % 5]), .18), .16, ((k * 7) % 11 - 5) / 9)
+        elif e == "fail":                                          # wah, wah, waah
+            for j, q in enumerate((3, 2, 1, 0)):
+                d = .24 if j < 3 else .75
+                fx.add(t + j * .25, M.organ(note(q) * .5, d), .5)
         elif e == "tock":
             fx.add(t, M.bell(660 if k < 2 else 990, .2), .5)
         elif e == "win":
@@ -339,19 +351,24 @@ def part(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "lines"])
+    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "lines"])
     ap.add_argument("out")
     ap.add_argument("--voice")
     ap.add_argument("--cover", help="only the cover, e.g. \"100|PEOPLE\"")
     ap.add_argument("--still", type=float, nargs="*")
     a = ap.parse_args()
     if a.kind == "lines":
-        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in SAY.items()], open(a.out, "w"))
+        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY}.items()], open(a.out, "w"))
         return
     show = make(a.kind, a.voice)
     if a.cover:
         import reel
         s = skia.Surface(W, H)
+        if a.kind == "santa":
+            import santa_reel
+            santa_reel.cover(s.getCanvas(), show)
+            s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
+            return
         show.back(s.getCanvas(), 1)
         reel.cover(s.getCanvas(), show.balls, a.cover.split("|"), {"sizes": ["AM", "IN"], "hundred": ["CN", "BR"], "quiz": ["JP", "ET"]}[a.kind])
         s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
