@@ -56538,5 +56538,178 @@
    "likes": 0,
    "comments": 0
   }
+ },
+ {
+  "video_id": "-o7ZCsVoXR8",
+  "kind": "short",
+  "title": "32 Countries Enter the Christmas Village, Only ONE Survives! 🌍 #shorts",
+  "published": "2026-12-23T11:00:00Z",
+  "style": "2d",
+  "world": "xmas",
+  "character": "flags",
+  "winner": "VATICAN",
+  "eliminated": [
+   [
+    "NORWAY",
+    "LEVEL 1"
+   ],
+   [
+    "IRAQ",
+    "LEVEL 1"
+   ],
+   [
+    "MALAYSIA",
+    "LEVEL 1"
+   ],
+   [
+    "JAPAN",
+    "LEVEL 1"
+   ],
+   [
+    "BOSNIA",
+    "LEVEL 1"
+   ],
+   [
+    "RUSSIA",
+    "LEVEL 1"
+   ],
+   [
+    "BANGLADESH",
+    "LEVEL 1"
+   ],
+   [
+    "NETHERLANDS",
+    "LEVEL 1"
+   ],
+   [
+    "GHANA",
+    "LEVEL 1"
+   ],
+   [
+    "SIERRA LEONE",
+    "LEVEL 1"
+   ],
+   [
+    "KENYA",
+    "LEVEL 1"
+   ],
+   [
+    "EGYPT",
+    "LEVEL 1"
+   ],
+   [
+    "TURKEY",
+    "LEVEL 1"
+   ],
+   [
+    "SAUDI ARABIA",
+    "LEVEL 1"
+   ],
+   [
+    "BRAZIL",
+    "LEVEL 1"
+   ],
+   [
+    "USA",
+    "LEVEL 1"
+   ],
+   [
+    "KAZAKHSTAN",
+    "LEVEL 2"
+   ],
+   [
+    "POLAND",
+    "LEVEL 2"
+   ],
+   [
+    "IRELAND",
+    "LEVEL 2"
+   ],
+   [
+    "LITHUANIA",
+    "LEVEL 2"
+   ],
+   [
+    "CHINA",
+    "LEVEL 2"
+   ],
+   [
+    "SOUTH KOREA",
+    "LEVEL 2"
+   ],
+   [
+    "UK",
+    "LEVEL 2"
+   ],
+   [
+    "THAILAND",
+    "LEVEL 2"
+   ],
+   [
+    "MEXICO",
+    "LEVEL 3"
+   ],
+   [
+    "PANAMA",
+    "LEVEL 3"
+   ],
+   [
+    "PHILIPPINES",
+    "LEVEL 3"
+   ],
+   [
+    "ARGENTINA",
+    "LEVEL 3"
+   ],
+   [
+    "CANADA",
+    "LEVEL 4"
+   ],
+   [
+    "ECUADOR",
+    "LEVEL 4"
+   ],
+   [
+    "ITALY",
+    "LEVEL 5"
+   ]
+  ],
+  "runners": [
+   "NETHERLANDS",
+   "CHINA",
+   "KENYA",
+   "BRAZIL",
+   "MALAYSIA",
+   "VATICAN",
+   "TURKEY",
+   "BOSNIA",
+   "JAPAN",
+   "IRAQ",
+   "IRELAND",
+   "PANAMA",
+   "LITHUANIA",
+   "POLAND",
+   "THAILAND",
+   "EGYPT",
+   "SIERRA LEONE",
+   "PHILIPPINES",
+   "USA",
+   "ECUADOR",
+   "RUSSIA",
+   "ARGENTINA",
+   "SOUTH KOREA",
+   "GHANA",
+   "MEXICO",
+   "UK",
+   "ITALY",
+   "CANADA",
+   "KAZAKHSTAN",
+   "NORWAY",
+   "BANGLADESH",
+   "SAUDI ARABIA"
+  ],
+  "format": "factory",
+  "variant": "control",
+  "playlist": true
  }
 ]
