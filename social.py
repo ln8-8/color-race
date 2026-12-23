@@ -1,12 +1,12 @@
 """Posts the day's Short to Instagram Reels, with an end card that sends people to YouTube.
 
-Uses "Instagram API with Instagram Login": no Facebook Page. Instagram fetches the video from a public link, so the
+Uses the Instagram API with Unified Login (key starts with EAA) or the older Instagram Login (key starts with IG): no Facebook Page. Instagram fetches the video from a public link, so the
 social workflow puts the file on the temporary branch `reels` first and removes it afterwards.
   python social.py prepare social reels      -> makes reels/<name>.mp4 for every Short that is due and not posted yet
   python social.py post reels                -> posts them (each one once; remembered in data/state.json "instagram")
   python social.py check                     -> only tests the key and prints the account name
-Secret (GitHub -> Settings -> Secrets and variables -> Actions): IG_TOKEN = long-lived Instagram user access token
-(instagram_business_basic + instagram_business_content_publish)."""
+Secret (GitHub -> Settings -> Secrets and variables -> Actions): IG_TOKEN = the key from the Meta app, use case Instagram,
+"API setup with Unified login" -> Generate access tokens (instagram_basic + instagram_content_publish)."""
 import datetime as dt
 import glob
 import json
@@ -20,17 +20,20 @@ import urllib.request
 
 import brain
 
-API = "https://graph.instagram.com"
 VER = "v23.0"
 TAGS = "#countryballs #marblerace #countries #flags #reels"
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def unified():
+    return os.environ["IG_TOKEN"].strip().startswith("EAA")
 
 
 def call(method, path, **params):
     """One API call. Error texts never contain the key (this log is public)."""
     token = os.environ["IG_TOKEN"].strip()
     data = urllib.parse.urlencode({**params, "access_token": token})
-    url = f"{API}/{path}" + (f"?{data}" if method == "GET" else "")
+    url = f"https://graph.{'facebook' if unified() else 'instagram'}.com/{path}" + (f"?{data}" if method == "GET" else "")
     try:
         with urllib.request.urlopen(urllib.request.Request(url, data.encode() if method == "POST" else None, method=method), timeout=90) as r:
             return json.load(r)
@@ -46,6 +49,11 @@ def call(method, path, **params):
 
 
 def account():
+    if unified():                                           # here /me is the app's own user, not the Instagram account
+        got = call("GET", f"{VER}/me/assigned_instagram_accounts", fields="id,username").get("data", [])
+        if len(got) != 1:
+            raise RuntimeError(f"the key must belong to exactly one Instagram account, it has {len(got)}")
+        return str(got[0]["id"]), got[0].get("username", "?")
     me = call("GET", f"{VER}/me", fields="user_id,username")
     me = me["data"][0] if isinstance(me.get("data"), list) else me
     return str(me.get("user_id") or me["id"]), me.get("username", "?")
@@ -150,6 +158,8 @@ def post(folder):
 
 def keep_alive():
     """The key lasts 60 days; asking for a refresh prolongs it. If Instagram hands out a different key, the owner must save it."""
+    if unified():
+        return                                              # its lifetime is chosen when the key is made (never expires)
     try:
         r = call("GET", "refresh_access_token", grant_type="ig_refresh_token")
         same = r.get("access_token") == os.environ["IG_TOKEN"].strip()
