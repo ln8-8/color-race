@@ -46,7 +46,7 @@ def pop(t, a, d=.3):
 
 
 class Base:
-    word = ""
+    sub = "COMMENT BELOW"
 
     def __init__(self):
         self.balls, self.ev = X.Balls(), []
@@ -67,7 +67,7 @@ class Base:
             c.drawRect(skia.Rect.MakeWH(W, H), X.P(0xFF0C0620, alpha=.86 * ease(v / .25)))
             c.translate(30, 30)                                     # clear of Instagram's own buttons and caption
             c.scale(.84, .84)
-            for at, y, s, z, col in ((.05, 470, self.ask, 104, 0xFFFFE04A), (.25, 610, "COMMENT BELOW", 88, 0xFFFFFFFF), (1.0, 1180, "MORE ON YOUTUBE", 104, 0xFFFFFFFF),
+            for at, y, s, z, col in ((.05, 470, self.ask, 104, 0xFFFFE04A), (.25, 610, self.sub, 88, 0xFFFFFFFF), (1.0, 1180, "MORE ON YOUTUBE", 104, 0xFFFFFFFF),
                                      (1.0, 1300, "LAST ONE WINS", 80, 0xFF78F0FF), (1.4, 1440, "LINK IN BIO", 112, 0xFFFFE04A)):
                 if pop(v, at):
                     X.text(c, 540, y, s, z * pop(v, at), col, max_w=980)

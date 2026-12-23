@@ -13,7 +13,7 @@ ROUNDS = [("CA", "EG", "A SNOW SHOVEL", "SNOW? WHERE?!"), ("EG", "GB", "SUNGLASS
 SAY = {"santa": "Five countries play Secret Santa. Nobody knows who the gift is from!",
        "santa0a": "Canada picks Egypt.", "santa0b": "A snow shovel!", "santa1a": "Egypt picks the U.K.", "santa1b": "Sunglasses!",
        "santa2a": "The U.K. has to surprise Italy. Oh no!", "santa2b": "Pineapple pizza!", "santa3a": "Now the Italians pick the U.S.A.", "santa3b": "One tiny coffee!",
-       "santa4a": "And America picks Canada!", "santa4b": "What should the gift be?", "santa9": "Tell me in the comments! The funniest gift wins!"}
+       "santa4a": "And America picks Canada!", "santa4b": "What should the gift be?", "santa9": "Comment your country, to be in the next video!"}
 P, OL = X.P, X.OL
 RED, WHITE, YEL = 0xFFE0262E, 0xFFFFFFFF, 0xFFFFE04A
 GROUND = 1400
@@ -244,7 +244,7 @@ def rain(c, t):
 
 
 class Santa(Base):
-    name, ask = "santa", "BEST GIFT FOR CANADA?"
+    name, ask, sub = "santa", "COMMENT YOUR COUNTRY", "TO BE IN THE NEXT VIDEO"
 
     def __init__(self, dur):
         super().__init__()
