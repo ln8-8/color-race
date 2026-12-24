@@ -47,6 +47,7 @@ def pop(t, a, d=.3):
 
 class Base:
     sub = "COMMENT BELOW"
+    youtube = False                                                 # True: the ending for a YouTube Short, with no "more on YouTube"
 
     def __init__(self):
         self.balls, self.ev = X.Balls(), []
@@ -67,12 +68,18 @@ class Base:
             c.drawRect(skia.Rect.MakeWH(W, H), X.P(0xFF0C0620, alpha=.86 * ease(v / .25)))
             c.translate(30, 30)                                     # clear of Instagram's own buttons and caption
             c.scale(.84, .84)
-            for at, y, s, z, col in ((.05, 470, self.ask, 104, 0xFFFFE04A), (.25, 610, self.sub, 88, 0xFFFFFFFF), (1.0, 1180, "MORE ON YOUTUBE", 104, 0xFFFFFFFF),
-                                     (1.0, 1300, "LAST ONE WINS", 80, 0xFF78F0FF), (1.4, 1440, "LINK IN BIO", 112, 0xFFFFE04A)):
+            up = 300 if self.youtube else 0
+            card = ((.05, 470 + up, self.ask, 104, 0xFFFFE04A), (.25, 610 + up, self.sub, 88, 0xFFFFFFFF))
+            if not self.youtube:
+                card += (1.0, 1180, "MORE ON YOUTUBE", 104, 0xFFFFFFFF), (1.0, 1300, "LAST ONE WINS", 80, 0xFF78F0FF), (1.4, 1440, "LINK IN BIO", 112, 0xFFFFE04A)
+            for at, y, s, z, col in card:
                 if pop(v, at):
                     X.text(c, 540, y, s, z * pop(v, at), col, max_w=980)
             q = pop(v, .85) * (1 + .03 * math.sin(v * 7))
-            if q:
+            if q and self.youtube:                                  # a speech bubble
+                import santa_reel
+                santa_reel.bubble(c, 540, 1140, "MY COUNTRY!", q, (0, 150), 104)
+            elif q:
                 c.save()
                 c.translate(540, 930)
                 c.scale(q * 1.2, q * 1.2)
@@ -266,6 +273,12 @@ def wav(path):
 
 
 def make(kind, voice):
+    show = _make(kind.removesuffix("-youtube"), voice)
+    show.youtube = kind.endswith("-youtube")
+    return show
+
+
+def _make(kind, voice):
     if kind == "quiz":
         return Quiz([len(wav(f"{voice}/quiz{k}.wav")) / M.SR for k in range(4)])
     if kind == "santa":
@@ -354,7 +367,7 @@ def part(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "lines"])
+    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "santa-youtube", "santa2-youtube", "lines"])
     ap.add_argument("out")
     ap.add_argument("--voice")
     ap.add_argument("--cover", help="only the cover, e.g. \"100|PEOPLE\"")
@@ -368,7 +381,7 @@ def main():
         import reel
         s = skia.Surface(W, H)
         if a.kind.startswith("santa"):
-            __import__(a.kind + "_reel").cover(s.getCanvas(), show)
+            __import__(a.kind.removesuffix("-youtube") + "_reel").cover(s.getCanvas(), show)
             s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
             return
         show.back(s.getCanvas(), 1)
