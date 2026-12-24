@@ -56716,5 +56716,178 @@
    "likes": 1,
    "comments": 0
   }
+ },
+ {
+  "video_id": "3Vv47565PtY",
+  "kind": "short",
+  "title": "Country Marble Race in the Christmas Village! 🎄 #shorts",
+  "published": "2026-12-24T11:00:00Z",
+  "style": "2d",
+  "world": "xmas",
+  "character": "flags",
+  "winner": "TAIWAN",
+  "eliminated": [
+   [
+    "TURKEY",
+    "LEVEL 1"
+   ],
+   [
+    "VIETNAM",
+    "LEVEL 1"
+   ],
+   [
+    "PERU",
+    "LEVEL 1"
+   ],
+   [
+    "JAMAICA",
+    "LEVEL 1"
+   ],
+   [
+    "NIGERIA",
+    "LEVEL 1"
+   ],
+   [
+    "SINGAPORE",
+    "LEVEL 1"
+   ],
+   [
+    "BARBADOS",
+    "LEVEL 1"
+   ],
+   [
+    "MOROCCO",
+    "LEVEL 1"
+   ],
+   [
+    "EGYPT",
+    "LEVEL 1"
+   ],
+   [
+    "KENYA",
+    "LEVEL 1"
+   ],
+   [
+    "THAILAND",
+    "LEVEL 1"
+   ],
+   [
+    "NETHERLANDS",
+    "LEVEL 1"
+   ],
+   [
+    "CHINA",
+    "LEVEL 1"
+   ],
+   [
+    "UK",
+    "LEVEL 1"
+   ],
+   [
+    "JAPAN",
+    "LEVEL 1"
+   ],
+   [
+    "NEPAL",
+    "LEVEL 1"
+   ],
+   [
+    "OMAN",
+    "LEVEL 2"
+   ],
+   [
+    "MALAYSIA",
+    "LEVEL 2"
+   ],
+   [
+    "PHILIPPINES",
+    "LEVEL 2"
+   ],
+   [
+    "SOUTH KOREA",
+    "LEVEL 2"
+   ],
+   [
+    "ANGOLA",
+    "LEVEL 2"
+   ],
+   [
+    "SAUDI ARABIA",
+    "LEVEL 2"
+   ],
+   [
+    "FRANCE",
+    "LEVEL 2"
+   ],
+   [
+    "IRAQ",
+    "LEVEL 2"
+   ],
+   [
+    "ARGENTINA",
+    "LEVEL 3"
+   ],
+   [
+    "POLAND",
+    "LEVEL 3"
+   ],
+   [
+    "AUSTRALIA",
+    "LEVEL 3"
+   ],
+   [
+    "VANUATU",
+    "LEVEL 3"
+   ],
+   [
+    "MEXICO",
+    "LEVEL 4"
+   ],
+   [
+    "CANADA",
+    "LEVEL 4"
+   ],
+   [
+    "BURUNDI",
+    "LEVEL 5"
+   ]
+  ],
+  "runners": [
+   "TAIWAN",
+   "FRANCE",
+   "CANADA",
+   "SINGAPORE",
+   "VIETNAM",
+   "JAMAICA",
+   "NEPAL",
+   "THAILAND",
+   "ARGENTINA",
+   "NETHERLANDS",
+   "MOROCCO",
+   "ANGOLA",
+   "BARBADOS",
+   "IRAQ",
+   "SOUTH KOREA",
+   "SAUDI ARABIA",
+   "VANUATU",
+   "NIGERIA",
+   "JAPAN",
+   "KENYA",
+   "UK",
+   "OMAN",
+   "CHINA",
+   "POLAND",
+   "PHILIPPINES",
+   "AUSTRALIA",
+   "EGYPT",
+   "TURKEY",
+   "MALAYSIA",
+   "BURUNDI",
+   "PERU",
+   "MEXICO"
+  ],
+  "format": "factory",
+  "variant": "control",
+  "playlist": true
  }
 ]
