@@ -16959,7 +16959,7 @@
    "CHINA"
   ],
   "stats": {
-   "views": 61,
+   "views": 63,
    "likes": 0,
    "comments": 0
   }
@@ -31817,7 +31817,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 100,
+   "views": 102,
    "likes": 0,
    "comments": 0
   }
@@ -32818,7 +32818,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 252,
+   "views": 254,
    "likes": 1,
    "comments": 0
   }
@@ -35366,7 +35366,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 107,
+   "views": 109,
    "likes": 1,
    "comments": 0
   }
@@ -36913,7 +36913,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 224,
+   "views": 226,
    "likes": 0,
    "comments": 0
   }
@@ -42009,7 +42009,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 216,
+   "views": 218,
    "likes": 3,
    "comments": 0
   }
@@ -43010,7 +43010,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 139,
+   "views": 141,
    "likes": 0,
    "comments": 0
   }
@@ -45927,7 +45927,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 96,
+   "views": 99,
    "likes": 1,
    "comments": 0
   }
@@ -51239,7 +51239,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 49,
+   "views": 51,
    "likes": 1,
    "comments": 0
   }
@@ -51762,7 +51762,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1317,
+   "views": 1318,
    "likes": 4,
    "comments": 0
   }
@@ -52814,7 +52814,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 135,
+   "views": 137,
    "likes": 1,
    "comments": 0
   }
@@ -54122,7 +54122,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 89,
+   "views": 91,
    "likes": 0,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 153,
+   "views": 158,
    "likes": 1,
    "comments": 0
   }
@@ -54357,7 +54357,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1055,
+   "views": 1062,
    "likes": 6,
    "comments": 0
   }
@@ -54461,7 +54461,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1010,
+   "views": 1011,
    "likes": 8,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 69,
+   "views": 74,
    "likes": 1,
    "comments": 0
   }
@@ -55591,8 +55591,8 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 226,
-   "likes": 2,
+   "views": 234,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -56051,7 +56051,7 @@
   "published": "2026-12-22T16:00:03Z",
   "source_file": "films/auto-2026-12-22-teardown",
   "stats": {
-   "views": 420,
+   "views": 454,
    "likes": 4,
    "comments": 0
   }
@@ -56069,7 +56069,7 @@
   "runners": [],
   "playlist": true,
   "stats": {
-   "views": 16,
+   "views": 34,
    "likes": 1,
    "comments": 0
   }
@@ -56136,7 +56136,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 858,
+   "views": 859,
    "likes": 5,
    "comments": 0
   }
@@ -56321,7 +56321,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 998,
+   "views": 1006,
    "likes": 8,
    "comments": 0
   }
@@ -56520,8 +56520,8 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 137,
-   "likes": 7,
+   "views": 160,
+   "likes": 9,
    "comments": 0
   }
  },
@@ -56712,7 +56712,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 878,
+   "views": 897,
    "likes": 1,
    "comments": 0
   }
@@ -56721,7 +56721,7 @@
   "video_id": "3Vv47565PtY",
   "kind": "short",
   "title": "Country Marble Race in the Christmas Village! 🎄 #shorts",
-  "published": "2026-12-24T11:00:00Z",
+  "published": "2026-12-24T07:01:43Z",
   "style": "2d",
   "world": "xmas",
   "character": "flags",
@@ -56888,6 +56888,11 @@
   ],
   "format": "factory",
   "variant": "control",
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]

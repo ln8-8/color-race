@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 67 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 92,668 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 92,739 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 2 days: +0
 
-**100 Shorts + 56 long videos tracked · 99,297 total views**
+**101 Shorts + 56 long videos tracked · 99,450 total views**
 
 ## Character
 
@@ -20,7 +20,7 @@ Subscribers in the last 2 days: +0
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 77 | 978 | 2,587 |
+| flags | 78 | 966 | 2,587 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -35,24 +35,24 @@ Subscribers in the last 2 days: +0
 | candy | 11 | 1,068 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
 | factory | 13 | 955 | 1,492 |
-| neon | 8 | 905 | 1,126 |
+| neon | 8 | 906 | 1,126 |
 | jungle | 7 | 897 | 1,190 |
 | desert | 2 | 869 | 1,059 |
-| data | 1 | 858 | 858 |
+| data | 1 | 859 | 859 |
 | space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
 | city | 2 | 618 | 1,212 |
-| xmas | 6 | 596 | 1,052 |
+| xmas | 7 | 515 | 1,052 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 76 | 994 | 2,587 |
+| 2d | 77 | 982 | 2,587 |
+| data | 1 | 859 | 859 |
 | 3d | 7 | 858 | 1,244 |
-| data | 1 | 858 | 858 |
 | factory | 4 | 538 | 1,096 |
-| film | 3 | 228 | 420 |
+| film | 3 | 240 | 454 |
 
 ## 3D camera
 
@@ -69,7 +69,7 @@ Subscribers in the last 2 days: +0
 | 1,595 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
 | 1,492 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,324 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
-| 1,317 | 4 | - | [32 Countries Penalty Shootout — Miss and You're OU](https://youtu.be/7oKnh_szx20) |
+| 1,318 | 4 | - | [32 Countries Penalty Shootout — Miss and You're OU](https://youtu.be/7oKnh_szx20) |
 | 1,290 | 7 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
 | 1,272 | 4 | - | [Country Ball Elimination — Who Wins? 🏆 #shorts](https://youtu.be/ASwL97Bgx5Q) |
 | 1,253 | 11 | - | [Pick a Color! Only ONE Survives 🏁 #shorts](https://youtu.be/1rC3YhM4gws) |
