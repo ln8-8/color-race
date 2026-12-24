@@ -1,17 +1,17 @@
-# Channel report — 2026-12-23
+# Channel report — 2026-12-24
 
 ## Monetization progress
 
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 67 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 92,504 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 92,668 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
-Subscribers in the last 1 days: +0
+Subscribers in the last 2 days: +0
 
-**100 Shorts + 56 long videos tracked · 99,057 total views**
+**100 Shorts + 56 long videos tracked · 99,297 total views**
 
 ## Character
 
@@ -20,7 +20,7 @@ Subscribers in the last 1 days: +0
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 77 | 977 | 2,587 |
+| flags | 77 | 978 | 2,587 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -30,7 +30,7 @@ Subscribers in the last 1 days: +0
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
 | ice | 8 | 1,136 | 1,595 |
-| sea | 15 | 1,115 | 2,587 |
+| sea | 15 | 1,116 | 2,587 |
 | stadium | 2 | 1,076 | 1,244 |
 | candy | 11 | 1,068 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
@@ -38,21 +38,21 @@ Subscribers in the last 1 days: +0
 | neon | 8 | 905 | 1,126 |
 | jungle | 7 | 897 | 1,190 |
 | desert | 2 | 869 | 1,059 |
-| data | 1 | 855 | 855 |
+| data | 1 | 858 | 858 |
 | space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
 | city | 2 | 618 | 1,212 |
-| xmas | 6 | 582 | 1,049 |
+| xmas | 6 | 596 | 1,052 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 76 | 993 | 2,587 |
+| 2d | 76 | 994 | 2,587 |
 | 3d | 7 | 858 | 1,244 |
-| data | 1 | 855 | 855 |
+| data | 1 | 858 | 858 |
 | factory | 4 | 538 | 1,096 |
-| film | 3 | 207 | 357 |
+| film | 3 | 228 | 420 |
 
 ## 3D camera
 
