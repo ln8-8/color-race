@@ -1,0 +1,31 @@
+{
+ "skill": "e73a1e9e.4be40f42",
+ "harness": "1.1",
+ "name": "Next Instagram post",
+ "prompt": "Make widget for my phone. It will remind me to post on Instagram: the next Reel of my 14-day plan, its day and time (20:00 Yerevan), a button for posted, and the coming posts.",
+ "look": {
+  "level": 4,
+  "style": "Flag ball of the day",
+  "idea": "Which Reel to post next, and when",
+  "hero": "The time of the next post",
+  "archetype": "picture",
+  "palette": "royal blue, white, yellow; yellow ground when it is time",
+  "type": "rounded, 28 hero, 15 and 13"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

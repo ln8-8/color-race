@@ -271,6 +271,9 @@ def make(kind, voice):
     if kind == "santa":
         import santa_reel
         return santa_reel.Santa({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in santa_reel.SAY})
+    if kind == "santa2":
+        import santa2_reel
+        return santa2_reel.Santa2({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in santa2_reel.SAY})
     return {"sizes": Sizes, "hundred": Hundred}[kind]()
 
 
@@ -351,22 +354,21 @@ def part(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "lines"])
+    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "lines"])
     ap.add_argument("out")
     ap.add_argument("--voice")
     ap.add_argument("--cover", help="only the cover, e.g. \"100|PEOPLE\"")
     ap.add_argument("--still", type=float, nargs="*")
     a = ap.parse_args()
     if a.kind == "lines":
-        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY}.items()], open(a.out, "w"))
+        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY, **__import__("santa2_reel").SAY}.items()], open(a.out, "w"))
         return
     show = make(a.kind, a.voice)
     if a.cover:
         import reel
         s = skia.Surface(W, H)
-        if a.kind == "santa":
-            import santa_reel
-            santa_reel.cover(s.getCanvas(), show)
+        if a.kind.startswith("santa"):
+            __import__(a.kind + "_reel").cover(s.getCanvas(), show)
             s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
             return
         show.back(s.getCanvas(), 1)
