@@ -26,7 +26,7 @@ SAY = {"sizes0": "What if countries were balls, and more people meant a bigger b
        "hundred0": "What if the whole world was just one hundred people?", "hundred1": "Eighteen would be from India. Seventeen, from China.",
        "hundred2": "Only four, from the U.S.A.!", "hundred3": "Is your country in the jar? Tell me in the comments!",
        **{f"quiz{k}": q[4] for k, q in enumerate(QUIZ)}, "quiz9": "How many did you get right? Tell me in the comments!"}
-BG = {"santa": (0xFF12805A, 0xFF07382B), "sizes": (0xFF2B6CFF, 0xFF0D1F66), "hundred": (0xFFFF7A3C, 0xFF7A1450), "quiz": (0xFF8A3CFF, 0xFF1C0C5A)}
+BG = {"dark": (0xFF101436, 0xFF04061A), "santa": (0xFF12805A, 0xFF07382B), "sizes": (0xFF2B6CFF, 0xFF0D1F66), "hundred": (0xFFFF7A3C, 0xFF7A1450), "quiz": (0xFF8A3CFF, 0xFF1C0C5A)}
 CARD = 4.0
 
 
@@ -90,7 +90,7 @@ class Base:
                 c.restore()
             c.scale(1 / .84, 1 / .84)
             c.translate(-30, -30)
-        if self.name != "santa":
+        if self.name in ("sizes", "hundred", "quiz"):
             X.text(c, 540, 1880, "DATA: WORLD BANK", 26, 0xB0FFFFFF, stroke=0)
 
 
@@ -284,6 +284,9 @@ def _make(kind, voice):
     if kind == "santa":
         import santa_reel
         return santa_reel.Santa({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in santa_reel.SAY})
+    if kind == "dark":
+        import dark_reel
+        return dark_reel.Dark({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in dark_reel.SAY})
     if kind == "santa2":
         import santa2_reel
         return santa2_reel.Santa2({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in santa2_reel.SAY})
@@ -297,7 +300,7 @@ def sound(s, voice, out):
     beat = 60 / 122
     note = lambda n: 220 * 2 ** (n / 12)                                          # noqa: E731
     chords = [(0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14)]
-    xmas = s.name == "santa"
+    xmas = s.name in ("santa", "dark")
     sleigh = sum(M.bell(f, .12) for f in (3100, 3730, 4410)) * np.exp(-M.T(.12) * 22)
     kick, hat, clap = M.drum(150, 48, .3, 12, .3), M.noise(.05, 6000) * np.exp(-M.T(.05) * 70), M.noise(.16, 900, 5000) * np.exp(-M.T(.16) * 26)
     n = 0
@@ -325,6 +328,11 @@ def sound(s, voice, out):
             for j, q in enumerate((3, 2, 1, 0)):
                 d = .24 if j < 3 else .75
                 fx.add(t + j * .25, M.organ(note(q) * .5, d), .5)
+        elif e == "click":                                         # the light switch
+            fx.add(t, M.noise(.03, 1500, 9000) * np.exp(-M.T(.03) * 160), .9)
+            fx.add(t + .012, M.drum(900, 300, .05, 60, .2), .5)
+        elif e == "munch":
+            fx.add(t, M.noise(.11, 700, 4200) * np.exp(-M.T(.11) * 30) * (1 + np.sign(np.sin(M.T(.11) * 420))), .30, .15 * (-1) ** k)
         elif e == "tock":
             fx.add(t, M.bell(660 if k < 2 else 990, .2), .5)
         elif e == "win":
@@ -341,6 +349,8 @@ def sound(s, voice, out):
     vo *= .19 / np.sqrt(np.mean(vo[np.abs(vo) > .02] ** 2))
     env = np.convolve(np.abs(vo[::441]) > .01, np.ones(24) / 24, "same")
     duck = 1 - .55 * np.minimum(1, np.interp(np.arange(mu.n) / 441, np.arange(len(env)), env) * 2)[:, None]
+    for a, b in getattr(s, "hush", []):                             # the music holds its breath before the light
+        mu.a[int(a * M.SR):int(b * M.SR)] *= .12
     x = np.tanh((mu.a[:mu.n] * duck * .8 + fx.a[:mu.n] * (1 - (1 - duck) * .5) + vo[:, None]) * 1.05)
     x[-M.SR // 2:] *= np.linspace(1, 0, M.SR // 2)[:, None]
     w = wave.open(out, "wb")
@@ -367,20 +377,20 @@ def part(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "santa-youtube", "santa2-youtube", "lines"])
+    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "santa-youtube", "santa2-youtube", "dark", "dark-youtube", "lines"])
     ap.add_argument("out")
     ap.add_argument("--voice")
     ap.add_argument("--cover", help="only the cover, e.g. \"100|PEOPLE\"")
     ap.add_argument("--still", type=float, nargs="*")
     a = ap.parse_args()
     if a.kind == "lines":
-        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY, **__import__("santa2_reel").SAY}.items()], open(a.out, "w"))
+        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY, **__import__("santa2_reel").SAY, **__import__("dark_reel").SAY}.items()], open(a.out, "w"))
         return
     show = make(a.kind, a.voice)
     if a.cover:
         import reel
         s = skia.Surface(W, H)
-        if a.kind.startswith("santa"):
+        if a.kind.startswith(("santa", "dark")):
             __import__(a.kind.removesuffix("-youtube") + "_reel").cover(s.getCanvas(), show)
             s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
             return
