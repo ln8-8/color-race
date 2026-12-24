@@ -17,10 +17,21 @@ const sayDay = (day, locale, options = { weekday: "short", month: "short", day: 
 // THE PLAN: 15 days from Dec 22, each at 20:00 in Yerevan (16:00 UTC). Name, short name, ball.
 const FIRST = dayAt(2026, 12, 22), CAPTIONS = "https://claude.ai/artifact/VKmTp4VDPJK9aZjQDJ8DM5";
 const POSTS = [
-  ["Mummy King final", "Mummy King", "pt"], ["Secret Santa", "Secret Santa", "it"], ["Secret Santa 2", "Secret Santa 2", "sk"], ["Kraken", "Kraken", "gb"], ["Country quiz", "Country quiz", "jp"],
-  ["Spikes, Armenia", "Armenia", "am"], ["Stories only", "Stories only", ""], ["Fire, Argentina", "Argentina", "ar"], ["Country sizes", "Country sizes", "in"],
-  ["Shark, Ghana", "Ghana", "gh"], ["Stories only", "Stories only", ""], ["Sand, India", "India", "in"], ["Boulder, Morocco", "Morocco", "ma"],
-  ["Stories only", "Stories only", ""], ["Poison, USA", "USA", "us"],
+  ["Mummy King final", "Mummy King", "pt"],
+  ["Secret Santa", "Secret Santa", "it"],
+  ["Secret Santa 2", "Secret Santa 2", "sk"],
+  ["Pause the light", "Pause game", "gb"],
+  ["Mystery boxes", "Mystery boxes", "am"],
+  ["Secret Santa 3", "Secret Santa 3", "jp"],
+  ["Stories only", "Stories only", ""],
+  ["Pause the light 2", "Pause game 2", "ar"],
+  ["Mystery boxes 2", "Boxes 2", "in"],
+  ["New Year gifts", "New Year gifts", "us"],
+  ["Stories only", "Stories only", ""],
+  ["Pause the light 3", "Pause game 3", "gh"],
+  ["Mystery boxes 3", "Boxes 3", "ma"],
+  ["Stories only", "Stories only", ""],
+  ["The favourite one", "Favourite one", "sk"],
 ].map(([name, short, flag], i) => ({ i: i === 1 ? 14 : i ? i - 1 : 0, name,   // i is the key in the state: Secret Santa came later
    short, flag, day: FIRST + i, at: (FIRST + i) * DAY + 16 * 3600000 }));
 const N = POSTS.length;

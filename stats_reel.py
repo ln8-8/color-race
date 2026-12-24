@@ -26,7 +26,7 @@ SAY = {"sizes0": "What if countries were balls, and more people meant a bigger b
        "hundred0": "What if the whole world was just one hundred people?", "hundred1": "Eighteen would be from India. Seventeen, from China.",
        "hundred2": "Only four, from the U.S.A.!", "hundred3": "Is your country in the jar? Tell me in the comments!",
        **{f"quiz{k}": q[4] for k, q in enumerate(QUIZ)}, "quiz9": "How many did you get right? Tell me in the comments!"}
-BG = {"dark": (0xFF101436, 0xFF04061A), "santa": (0xFF12805A, 0xFF07382B), "sizes": (0xFF2B6CFF, 0xFF0D1F66), "hundred": (0xFFFF7A3C, 0xFF7A1450), "quiz": (0xFF8A3CFF, 0xFF1C0C5A)}
+BG = {"boxes": (0xFF140A44, 0xFF5B2BC4), "dark": (0xFF101436, 0xFF04061A), "santa": (0xFF12805A, 0xFF07382B), "sizes": (0xFF2B6CFF, 0xFF0D1F66), "hundred": (0xFFFF7A3C, 0xFF7A1450), "quiz": (0xFF8A3CFF, 0xFF1C0C5A)}
 CARD = 4.0
 
 
@@ -284,6 +284,9 @@ def _make(kind, voice):
     if kind == "santa":
         import santa_reel
         return santa_reel.Santa({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in santa_reel.SAY})
+    if kind == "boxes":
+        import boxes_reel
+        return boxes_reel.Boxes({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in boxes_reel.SAY})
     if kind == "dark":
         import dark_reel
         return dark_reel.Dark({k: len(wav(f"{voice}/{k}.wav")) / M.SR for k in dark_reel.SAY})
@@ -331,6 +334,9 @@ def sound(s, voice, out):
         elif e == "click":                                         # the light switch
             fx.add(t, M.noise(.03, 1500, 9000) * np.exp(-M.T(.03) * 160), .9)
             fx.add(t + .012, M.drum(900, 300, .05, 60, .2), .5)
+        elif e == "cash":                                          # a cash register
+            for j, q in enumerate((2093, 2637, 3136)):
+                fx.add(t + j * .06, M.bell(q, .35), .2)
         elif e == "munch":
             fx.add(t, M.noise(.11, 700, 4200) * np.exp(-M.T(.11) * 30) * (1 + np.sign(np.sin(M.T(.11) * 420))), .30, .15 * (-1) ** k)
         elif e == "tock":
@@ -377,20 +383,20 @@ def part(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "santa-youtube", "santa2-youtube", "dark", "dark-youtube", "lines"])
+    ap.add_argument("kind", choices=["sizes", "hundred", "quiz", "santa", "santa2", "santa-youtube", "santa2-youtube", "dark", "dark-youtube", "boxes", "boxes-youtube", "lines"])
     ap.add_argument("out")
     ap.add_argument("--voice")
     ap.add_argument("--cover", help="only the cover, e.g. \"100|PEOPLE\"")
     ap.add_argument("--still", type=float, nargs="*")
     a = ap.parse_args()
     if a.kind == "lines":
-        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY, **__import__("santa2_reel").SAY, **__import__("dark_reel").SAY}.items()], open(a.out, "w"))
+        json.dump([{"id": k, "text": v, "voice": "am_puck", "speed": 1.08, "lang": "en-us"} for k, v in {**SAY, **__import__("santa_reel").SAY, **__import__("santa2_reel").SAY, **__import__("dark_reel").SAY, **__import__("boxes_reel").SAY}.items()], open(a.out, "w"))
         return
     show = make(a.kind, a.voice)
     if a.cover:
         import reel
         s = skia.Surface(W, H)
-        if a.kind.startswith(("santa", "dark")):
+        if a.kind.startswith(("santa", "dark", "boxes")):
             __import__(a.kind.removesuffix("-youtube") + "_reel").cover(s.getCanvas(), show)
             s.makeImageSnapshot().save(a.out, skia.kJPEG, 92)
             return
