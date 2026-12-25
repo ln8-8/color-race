@@ -39,6 +39,28 @@ def board(c, s, t):
             X.text(c, x, 422, result(k), 40, 0xFF5CF08E if up else 0xFFFF8A8A, max_w=150)
 
 
+def ending(c, s, v):
+    shade(c, 1250, .8 * ease(v / .25))
+    card = [(.05, 250, s.ask, 104, YEL), (.25, 380, s.sub, 88, WHITE)]
+    if not s.youtube:
+        card += [(1.0, 800, "MORE ON YOUTUBE", 104, WHITE), (1.0, 915, "LAST ONE WINS", 80, 0xFF78F0FF), (1.4, 1035, "LINK IN BIO", 104, YEL)]
+    for at, y, words_, size, col in card:
+        if pop(v, at):
+            X.text(c, 540, y, words_, size * pop(v, at), col, max_w=960)
+    q = pop(v, .85) * (1 + .03 * math.sin(v * 7))
+    if q > 0 and s.youtube:
+        bubble(c, 540, 900, "MY COUNTRY!", q, (0, 150), 104)
+    elif q > 0:
+        c.save()
+        c.translate(540, 600)
+        c.scale(q, q)
+        b = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-125, -88, 250, 176), 50, 50)
+        c.drawRRect(b, X.P(X.OL, stroke=20))
+        c.drawRRect(b, X.P(0xFFF02020))
+        c.drawPath(X.path([(-36, -50), (-36, 50), (54, 0)]), X.P(WHITE))
+        c.restore()
+
+
 def words(c, s, t):
     if t < s.t0:
         shade(c, 640)
@@ -73,26 +95,7 @@ def words(c, s, t):
             c.restore()
             bubble(c, 770, 775, says, pop(t, cash + .15, .25), (20, 110), 58)
     else:
-        v = t - s.run
-        shade(c, 1250, .8 * ease(v / .25))
-        card = [(.05, 250, s.ask, 104, YEL), (.25, 380, s.sub, 88, WHITE)]
-        if not s.youtube:
-            card += [(1.0, 800, "MORE ON YOUTUBE", 104, WHITE), (1.0, 915, "LAST ONE WINS", 80, 0xFF78F0FF), (1.4, 1035, "LINK IN BIO", 104, YEL)]
-        for at, y, words_, size, col in card:
-            if pop(v, at):
-                X.text(c, 540, y, words_, size * pop(v, at), col, max_w=960)
-        q = pop(v, .85) * (1 + .03 * math.sin(v * 7))
-        if q > 0 and s.youtube:
-            bubble(c, 540, 900, "MY COUNTRY!", q, (0, 150), 104)
-        elif q > 0:
-            c.save()
-            c.translate(540, 600)
-            c.scale(q, q)
-            b = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-125, -88, 250, 176), 50, 50)
-            c.drawRRect(b, X.P(X.OL, stroke=20))
-            c.drawRRect(b, X.P(0xFFF02020))
-            c.drawPath(X.path([(-36, -50), (-36, 50), (54, 0)]), X.P(WHITE))
-            c.restore()
+        ending(c, s, t - s.run)
 
 
 def picture(src):
@@ -109,6 +112,20 @@ def frame(s, src, n):
     return f
 
 
+def encode(s, voice, out, fps, draw):
+    """draw(n) gives the finished picture number n."""
+    R.sound(s, voice, out + ".wav")
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", out + ".wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+                          "-af", M.loud(out + ".wav"), "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
+    total = int((s.run + CARD) * fps)
+    for n in range(total):
+        p.stdin.write(np.ascontiguousarray(draw(n).toarray(colorType=skia.kRGBA_8888_ColorType)).tobytes())
+    p.stdin.close()
+    p.wait()
+    os.remove(out + ".wav")
+    print(total, "frames")
+
+
 def main():
     if sys.argv[1] == "--cover":
         f = picture(sys.argv[2])
@@ -123,16 +140,7 @@ def main():
         for n in map(int, sys.argv[sys.argv.index("--still") + 1:]):
             frame(s, src, n).makeImageSnapshot().save(os.path.join(out, f"s{n:05d}.jpg"), skia.kJPEG, 92)
         return
-    R.sound(s, voice, out + ".wav")
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", out + ".wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
-                          "-af", M.loud(out + ".wav"), "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
-    total = int((s.run + CARD) * FPS)
-    for n in range(total):
-        p.stdin.write(np.ascontiguousarray(frame(s, src, n).toarray(colorType=skia.kRGBA_8888_ColorType)).tobytes())
-    p.stdin.close()
-    p.wait()
-    os.remove(out + ".wav")
-    print(total, "frames")
+    encode(s, voice, out, FPS, lambda n: frame(s, src, n))
 
 
 if __name__ == "__main__":

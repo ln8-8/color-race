@@ -200,3 +200,54 @@ def hopping(t, speed, high):
     """Height and squash: flat on the floor, long in the air."""
     q = abs(math.sin(t * speed))
     return high * q, .11 * max(0, 1 - q * 4) - .05 * q
+
+
+FONT = bpy.data.fonts.load(os.path.join(HERE, "assets", "font.otf"))
+PI = math.pi
+
+
+def words(s, size, m, depth=.03):
+    cu = bpy.data.curves.new("w", "FONT")
+    cu.body, cu.font, cu.size, cu.extrude, cu.bevel_depth, cu.bevel_resolution = s, FONT, size, depth, .012, 3
+    cu.align_x, cu.align_y = "CENTER", "CENTER"
+    cu.materials.append(m)
+    o = bpy.data.objects.new("w", cu)
+    sc.collection.objects.link(o)
+    o.rotation_euler = PI / 2, 0, 0
+    return o
+
+
+def cyl(loc, r, h, m, rot=(0, 0, 0), bev=.02):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=loc, rotation=rot, vertices=64)
+    o = bpy.context.object
+    b = o.modifiers.new("b", "BEVEL")
+    b.width, b.segments = bev, 4
+    return put(o, m)
+
+
+def group(*parts):
+    e = empty()
+    for p in parts:
+        p.parent = e
+    return e
+
+
+def show(root, on):
+    for o in (root, *root.children_recursive):
+        o.hide_render = not on
+
+
+def profile(pts, half, bevel, m):
+    cu = bpy.data.curves.new("p", "CURVE")
+    cu.dimensions, cu.fill_mode, cu.extrude, cu.bevel_depth, cu.bevel_resolution = "2D", "BOTH", half, bevel, 6
+    s = cu.splines.new("BEZIER")
+    s.bezier_points.add(len(pts) - 1)
+    s.use_cyclic_u = True
+    for p, (x, y) in zip(s.bezier_points, pts):
+        p.co, p.handle_left_type, p.handle_right_type = (x, y, 0), "AUTO", "AUTO"
+    s.resolution_u = 12
+    cu.materials.append(m)
+    o = bpy.data.objects.new("p", cu)
+    sc.collection.objects.link(o)
+    o.rotation_euler = PI / 2, 0, 0
+    return o

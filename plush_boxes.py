@@ -12,7 +12,7 @@ import bpy
 from mathutils import Vector
 
 import plush_kit as K
-from plush_kit import Ball, aim, back, cube, ease, empty, hopping, mat, put, rgb, sc, sphere, tube
+from plush_kit import Ball, aim, back, cube, cyl, ease, empty, group, hopping, mat, profile, put, rgb, sc, show, sphere, tube, words
 
 OUT, WIDTH, SAMPLES, WHICH = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
 FPS, LOOP = 24, 24
@@ -24,39 +24,7 @@ WIN = [False, True, False, False, True, True]
 COLS = ["e0262e", "2f7bff", "8a4bff", "16a36a", "e84aa8", "19b5c9"]
 SIZE = [.97, 1.02, 1.04, 1.0, .92, .40]
 BX, BY, MX = -1.12, .45, 1.22                                       # the box; the country
-FONT = bpy.data.fonts.load(os.path.join(K.HERE, "assets", "font.otf"))
 PI = math.pi
-
-
-def words(s, size, m, depth=.03):
-    cu = bpy.data.curves.new("w", "FONT")
-    cu.body, cu.font, cu.size, cu.extrude, cu.bevel_depth, cu.bevel_resolution = s, FONT, size, depth, .012, 3
-    cu.align_x, cu.align_y = "CENTER", "CENTER"
-    cu.materials.append(m)
-    o = bpy.data.objects.new("w", cu)
-    sc.collection.objects.link(o)
-    o.rotation_euler = PI / 2, 0, 0
-    return o
-
-
-def cyl(loc, r, h, m, rot=(0, 0, 0), bev=.02):
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=loc, rotation=rot, vertices=64)
-    o = bpy.context.object
-    b = o.modifiers.new("b", "BEVEL")
-    b.width, b.segments = bev, 4
-    return put(o, m)
-
-
-def group(*parts):
-    e = empty()
-    for p in parts:
-        p.parent = e
-    return e
-
-
-def show(root, on):
-    for o in (root, *root.children_recursive):
-        o.hide_render = not on
 
 
 # ---------------------------------------------------------------- boxes
@@ -186,22 +154,6 @@ def make_ring():
     o.location, o.rotation_euler = (0, 0, .62), (.12, 0, .2)
     claws = [tube([(x, y, .22), (x, y, .22), (x * 1.9, y * 1.9, .5), (x * 2.35, y * 2.35, .68), (x * 2.35, y * 2.35, .68)], .035, g) for x, y in ((.2, -.18), (-.2, -.18), (.2, .18), (-.2, .18))]
     return group(t, o, *claws)
-
-
-def profile(pts, half, bevel, m):
-    cu = bpy.data.curves.new("p", "CURVE")
-    cu.dimensions, cu.fill_mode, cu.extrude, cu.bevel_depth, cu.bevel_resolution = "2D", "BOTH", half, bevel, 6
-    s = cu.splines.new("BEZIER")
-    s.bezier_points.add(len(pts) - 1)
-    s.use_cyclic_u = True
-    for p, (x, y) in zip(s.bezier_points, pts):
-        p.co, p.handle_left_type, p.handle_right_type = (x, y, 0), "AUTO", "AUTO"
-    s.resolution_u = 12
-    cu.materials.append(m)
-    o = bpy.data.objects.new("p", cu)
-    sc.collection.objects.link(o)
-    o.rotation_euler = PI / 2, 0, 0
-    return o
 
 
 wheels = []
