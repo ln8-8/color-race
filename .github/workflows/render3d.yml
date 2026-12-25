@@ -1,6 +1,7 @@
 name: render3d
 
-# Renders a 3D scene on 20 free runners: push the code to a branch render/<name>, the video comes back on branch rendered/<name>.
+# Renders plush_<name>.py on free runners: push the code to a branch render/<name>, the picture comes back on branch rendered/<name>.
+# 18 at a time, so that the daily video still finds a free runner.
 on:
   push:
     branches: ["render/**"]
@@ -14,8 +15,9 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 18
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +26,7 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libegl1 libgl1
           pip install -q bpy==5.3.1
-          python plush3d.py frames 1080 40 ${{ matrix.shard }}/20
+          python "plush_${GITHUB_REF_NAME#render/}.py" frames 1080 40 ${{ matrix.shard }}/36
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.shard }}
@@ -43,7 +45,7 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           ls frames | wc -l
-          ffmpeg -nostdin -v error -framerate 24 -i frames/%05d.jpg -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p picture.mp4
+          ffmpeg -nostdin -v error -framerate 24 -i frames/%05d.jpg -c:v libx264 -crf 12 -preset medium -pix_fmt yuv420p picture.mp4
           name="${GITHUB_REF_NAME#render/}"
           git config user.name "color-race-agent"
           git config user.email "agent@users.noreply.github.com"

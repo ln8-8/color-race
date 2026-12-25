@@ -1,19 +1,14 @@
-"""Plush 3D countryballs with Blender (pip install bpy, Python 3.13).
-  python plush3d.py OUT_DIR WIDTH SAMPLES FRAMES      FRAMES = "all", "3,40,70" or "SHARD/SHARDS" (e.g. 0/20)"""
+"""Plush 3D countryballs with Blender (pip install bpy, Python 3.13): materials, the furry Ball, the Christmas room, light, camera."""
 import math
 import os
 import random
-import sys
-import time
 
 import bpy
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FL = os.path.join(HERE, "assets", "flags", "")
-OUT, WIDTH, SAMPLES, WHICH = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-FPS, SECS, PLUSH = 24, 4.0, True
-OPEN, SAD = .95, 1.95                                                # the box opens; Germany understands
+PLUSH = True
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 random.seed(3)
@@ -144,18 +139,22 @@ l.new(tc.outputs['Object'],mp.inputs[0]); l.new(mp.outputs[0],br.inputs[0]); l.n
 cr=n.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(.35,.3,.28,1); cr.color_ramp.elements[1].color=(1.2,1.15,1.1,1); l.new(no.outputs['Fac'],cr.inputs[0])
 l.new(br.outputs['Color'],mx.inputs[6]); l.new(cr.outputs[0],mx.inputs[7]); l.new(mx.outputs[2],b.inputs['Base Color'])
 bpy.ops.mesh.primitive_plane_add(size=40); put(bpy.context.object,wood)
-bpy.ops.mesh.primitive_plane_add(size=40,location=(0,5.2,0),rotation=(math.pi/2,0,0)); put(bpy.context.object,mat('wall','2f7a78',.85,bump=.15,scale=14)[0])
+bpy.ops.mesh.primitive_plane_add(size=40,location=(0,5.2,0),rotation=(math.pi/2,0,0)); put(bpy.context.object,mat('wall','3f9a90',.85,bump=.15,scale=14)[0])
 cube((0,5.1,.35),(40,.2,.7),mat('skirt','f0e2c8',.5)[0],.04)
 # rug
-bpy.ops.mesh.primitive_cylinder_add(radius=3.3,depth=.10,location=(0,.4,.05),vertices=128); rug=put(bpy.context.object,mat('rug','d8503f',.95,sheen=.8,bump=.9,scale=30)[0]); rug.modifiers.new('b','BEVEL').width=.04
+bpy.ops.mesh.primitive_cylinder_add(radius=3.3,depth=.10,location=(0,.4,.05),vertices=128); rug=put(bpy.context.object,mat('rug','d23f38',.95,sheen=.5,bump=1,scale=26)[0]); rug.modifiers.new('b','BEVEL').width=.04
 bpy.ops.mesh.primitive_torus_add(major_radius=2.75,minor_radius=.05,location=(0,.4,.10),major_segments=128); put(bpy.context.object,mat('rugl','ffd98a',.95,sheen=.6)[0])
-if PLUSH: fur(rug,.12,9000)
-# window with cold evening light
-cube((-2.55,5.05,5.1),(2.5,.12,3.1),mat('sky','1b2f78',.4,emit=.55)[0],.02)
-fr=mat('frame','f3e6cf',.5)[0]
-for x in (-3.85,-2.55,-1.25): cube((x,4.95,5.1),(.14,.2,3.3),fr,.03)
-for z in (3.5,5.1,6.7): cube((-2.55,4.94,z),(2.75,.2,.14),fr,.03)
-sphere((-1.95,4.96,6.0),(.32,.03,.32),mat('moon','fff3c8',.5,emit=2.2)[0])
+# window: night, snow on the sill, falling snow
+WX,WZ=-2.35,3.55
+cube((WX,5.05,WZ),(2.3,.12,2.3),mat('sky','2a4aa8',.4,emit=.7)[0],.02)
+fr=mat('frame','fff4e0',.5)[0]
+for x in (-1.15,0,1.15): cube((WX+x,4.95,WZ),(.14,.2,2.4),fr,.03)
+for z in (-1.15,0,1.15): cube((WX,4.94,WZ+z),(2.45,.2,.14),fr,.03)
+snowm=mat('snow','ffffff',.8,sss=.2,emit=.35)[0]
+for x,w in ((-.85,.42),(-.2,.55),(.55,.6)): sphere((WX+x,4.9,WZ-1.03),(w,.12,.20),snowm,32)
+flakes=[sphere((0,0,0),.045,snowm,12) for _ in range(16)]
+def snowfall(t):
+    for k,o in enumerate(flakes): o.location=(WX-1.0+2.0*((k*.381)%1)+.07*math.sin(t*2+k),4.93,WZ+1.05-2.1*((k*.277+t*.22)%1))
 # tree: soft cones and glowing balls
 tr=mat('tree','1d7a45',.9,sheen=.4,bump=1,scale=7)[0]
 for k in range(5):
@@ -168,54 +167,23 @@ for k in range(34):
 pts=[(-6+i*.6,4.7,8.1-.55*math.sin(math.pi*((i%5)/5))) for i in range(21)]
 tube(pts,.02,black)
 for i,p in enumerate(pts): sphere((p[0],p[1],p[2]-.12),.10,mat('l%d'%i,'ffcf7a',.3,emit=14)[0],16)
-# ---- the box
-paper=mat('paper','d92535',.34,coat=.5)[0]; gold=mat('gold','ffc93a',.3,coat=.6,sheen=.3)[0]; inside=mat('in','7a1420',.8)[0]
-boxparts=[]
-bx,by,s=-1.12,.45,1.55; t=.07
-for dx,dy,sx,sy in ((0,-s/2,s,t),(0,s/2,s,t),(-s/2,0,t,s),(s/2,0,t,s)): boxparts.append(cube((bx+dx,by+dy,.78+.1),(sx+t,sy+t if sy==t else sy,1.5),paper,.025))
-boxparts.append(cube((bx,by,.2),(s,s,.08),inside,.01))
-boxparts+=[cube((bx,by-s/2-.045,.88),(.34,.05,1.52),gold,.015),cube((bx+s/2+.045,by,.88),(.05,.34,1.52),gold,.015)]
-lidparts=[cube((0,0,0),(s+.24,s+.24,.34),paper,.04),cube((0,0,0),(.36,s+.29,.37),gold,.02),cube((0,0,0),(s+.29,.36,.37),gold,.02)]
-for sg in (-1,1): lidparts.append(tube([(0,0,.18),(sg*.25,0,.62),(sg*.72,0,.72),(sg*.78,0,.36),(sg*.3,0,.2),(0,0,.18)],.085,gold))
-lidparts.append(sphere((0,0,.24),(.17,.15,.13),gold,32))
-e=bpy.data.objects.new('lid',None); sc.collection.objects.link(e)
-for o in lidparts: o.parent=e
-lid=e
-e.location=(bx-.62,by+1.25,1.15); e.rotation_euler=(.95,-.18,.12)
-# ---- the sock: knitted, with stripes
-sm,b,n,l=mat('sock',None,.95,sheen=.7)
-tc=n.new('ShaderNodeTexCoord'); w=n.new('ShaderNodeTexWave'); w.bands_direction='Z'; w.inputs['Scale'].default_value=.62; w.inputs['Phase Offset'].default_value=1.2
-r=n.new('ShaderNodeValToRGB'); r.color_ramp.interpolation='CONSTANT'; r.color_ramp.elements[0].color=rgb('f6efe0'); r.color_ramp.elements[1].position=.55; r.color_ramp.elements[1].color=rgb('2f6fe0')
-l.new(tc.outputs['Object'],w.inputs[0]); l.new(w.outputs['Fac'],r.inputs[0]); l.new(r.outputs[0],b.inputs['Base Color'])
-kn=n.new('ShaderNodeTexWave'); kn.bands_direction='Z'; kn.inputs['Scale'].default_value=9; kn.inputs['Distortion'].default_value=2; kn.inputs['Detail Scale'].default_value=6; u=n.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.6; u.inputs['Distance'].default_value=.04; l.new(tc.outputs['Object'],kn.inputs[0]); l.new(kn.outputs['Fac'],u.inputs['Height']); l.new(u.outputs['Normal'],b.inputs['Normal'])
-z0=2.75
-so=[tube([(0,0,1.25),(0,0,1.2),(0,0,.75),(.0,0,.3),(.02,0,-.08),(.2,0,-.34),(.52,0,-.42),(.84,0,-.42),(.92,0,-.42)],.34,sm,[1,1,.94,.9,.98,1.05,1,.86,.45])]
-so.append(tube([(0,0,1.18),(0,0,1.2),(0,0,1.42),(0,0,1.44)],.39,mat('cuff','f6efe0',.95,sheen=.7,bump=.8,scale=20)[0])); so.append(sphere((.86,0,-.42),(.33,.32,.32),mat('toe','2f6fe0',.95,sheen=.7,bump=.8,scale=20)[0],48))
-so.append(sphere((.02,-.335,.02),(.1,.03,.1),mat('hole','f0b48c',.6,sss=.3)[0],24))
-e=bpy.data.objects.new('sock',None); sc.collection.objects.link(e)
-for o in so: o.parent=e
-sock=e
-e.location=(bx-.1,by-.15,z0); e.rotation_euler=(0,.18,-.25)
+sphere((2.95,3.7,6.1),.24,mat('star','ffd23a',.3,emit=5)[0],24)
+for x,y,q,c in ((1.75,3.1,.62,'2f7bff'),(2.45,2.55,.78,'ffb52e'),(3.1,2.2,.6,'e84aa8')):     # gifts under the tree
+    cube((x,y,q/2),(q,q,q),mat('g'+c,c,.4,coat=.4)[0],.03); cube((x,y,q/2),(q*.2,q*1.03,q*1.03),mat('gw'+c,'fff4e0',.4)[0],.01)
 # ---- light
 def area(loc,target,size,power,col):
     d=bpy.data.lights.new('a','AREA'); d.size=size; d.energy=power; d.color=rgb(col)[:3]; o=bpy.data.objects.new('a',d); sc.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-area((3.8,-4.6,7.2),(0,0,1),2.6,620,'ffd2a0'); area((-5.5,-3.5,3.6),(0,0,1.2),4,150,'8fb8ff'); area((-3,3.8,7),(1,0,1),1.6,330,'9fc0ff'); area((3.5,3.2,3),(1,0,1.6),1.2,130,'ffb060')
-d=bpy.data.lights.new('p','POINT'); d.energy=70; d.color=(1,.72,.3); d.shadow_soft_size=.3; o=bpy.data.objects.new('p',d); sc.collection.objects.link(o); o.location=(bx,by,1.2); glowlamp=o
-wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; bg=next(x for x in wd.node_tree.nodes if x.type=='BACKGROUND'); bg.inputs[0].default_value=(.10,.12,.2,1); bg.inputs[1].default_value=.5
-cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); co.location=(.26,-13.6,3.7); co.rotation_euler=(Vector((0.2,.3,2.75))-Vector(co.location)).to_track_quat('-Z','Y').to_euler()
-cam.lens=52; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.dof.use_dof=True; cam.dof.focus_distance=13.2; cam.dof.aperture_fstop=.75; sc.camera=co
-# ---- the characters
-bpy.ops.mesh.primitive_cube_add(size=1)
-bpy.data.objects.remove(bpy.context.object)
-cube((.72, 4.55, 1.95), (2.5, 1.1, .16), mat("shelf", "b9773f", .45, coat=.3, bump=.3, scale=5)[0], .04)
-for x in (-.2, 1.64):
-    cube((x, 4.75, 1.62), (.12, .7, .5), mat("sh2", "8a5028", .5)[0], .03)
-de = Ball("de", 1.16, -.1, .1, 1.08, -.22)
-us, jp = Ball("us", 1.36, 4.35, 2.03, .52, -.1), Ball("jp", .12, 4.35, 2.03, .52, .1)
-paperbox = empty(None, (bx, by, .1))
-for o in boxparts:
-    o.location = o.location - Vector((bx, by, .1))
-    o.parent = paperbox
+area((3.8,-4.6,7.2),(0,0,1),2.8,820,'ffd2a0'); area((-5.5,-3.5,3.6),(0,0,1.2),4,330,'c8dcff'); area((-3,3.8,7),(1,0,1),1.6,330,'9fc0ff'); area((3.5,3.2,3),(1,0,1.6),1.2,130,'ffb060')
+d=bpy.data.lights.new('p','POINT'); d.energy=70; d.color=(1,.72,.3); d.shadow_soft_size=.3; o=bpy.data.objects.new('p',d); sc.collection.objects.link(o); o.location=(-1.1,.45,1.2); glowlamp=o
+wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; bg=next(x for x in wd.node_tree.nodes if x.type=='BACKGROUND'); bg.inputs[0].default_value=(.10,.12,.2,1); bg.inputs[1].default_value=1.5
+cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); cam.lens=52; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.dof.use_dof=True; cam.dof.aperture_fstop=.9; sc.camera=co
+
+
+def aim(pos, at, focus=0.0):
+    """The camera: where it stands and what it looks at."""
+    co.location = pos
+    co.rotation_euler = (Vector(at) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+    cam.dof.focus_distance = focus or abs(pos[1])
 
 
 def ease(u):
@@ -232,80 +200,3 @@ def hopping(t, speed, high):
     """Height and squash: flat on the floor, long in the air."""
     q = abs(math.sin(t * speed))
     return high * q, .11 * max(0, 1 - q * 4) - .05 * q
-
-
-def pose(t):
-    o, v = t - OPEN, t - SAD
-    near = ease(t / OPEN) if o < 0 else 0
-    shake = near * math.sin(t * 46)
-    jump = .16 * near * abs(math.sin(t * 23))
-    puff = .16 * math.exp(-max(0, o) * 7) * math.cos(max(0, o) * 20) if o > 0 else 0
-    paperbox.location = bx + .03 * shake, by, .1 + jump
-    paperbox.rotation_euler = 0, .07 * shake, .03 * shake
-    paperbox.scale = 1 + puff * .5, 1 + puff * .5, 1 - puff
-    if o < 0:
-        lid.location = bx + .03 * shake + .05 * shake, by, 1.74 + jump + .06 * near * abs(math.sin(t * 23 + .5))
-        lid.rotation_euler = .03 * shake, .10 * shake, .03 * shake
-    else:                                                           # flies up and behind the box
-        u = min(1, o / .62)
-        lid.location = bx - .62 * ease(u), by + 1.35 * ease(u), 1.74 + 4.6 * u * (1 - u) + (1.15 - 1.74) * u + .10 * math.exp(-max(0, o - .62) * 9) * abs(math.sin(max(0, o - .62) * 16))
-        lid.rotation_euler = .95 * u + 6.283 * ease(u) - 6.283 * (u >= 1), -.18 * u, .12 * u
-    z = back(o / .45) if o > 0 else 0
-    sock.location = bx - .1, by - .15, .9 + 1.95 * z + .05 * math.sin(t * 3.4) * (o > .5)
-    sock.scale = (max(.001, .35 + .65 * z),) * 3 if o > 0 else (.001,) * 3
-    sock.rotation_euler = 0, .18 + .5 * math.exp(-max(0, o) * 3) * math.sin(max(0, o) * 13), -.25 + .12 * math.sin(t * 2.1)
-    blink = max(0, 1 - abs(t - .35) / .07, 1 - abs(v + .06) / .08)
-    if o < 0:                                                       # waits, cannot stand still
-        h, q = hopping(t, 7.2, .20)
-        de.pose(h, q, (-.75, -.1), blink=blink, talk=.3, lean=-.05 + .04 * math.sin(t * 7.2))
-    elif v < 0:                                                     # jumps back, then looks up at the sock
-        h = 1.0 * 4 * min(1, o / .5) * (1 - min(1, o / .5)) * .55
-        q = -.10 * math.sin(math.pi * min(1, o / .5)) + .20 * math.exp(-max(0, o - .5) * 9) * math.cos(max(0, o - .5) * 24) * (o > .5)
-        de.pose(h, q, (-.8 * ease(o / .2), .85 * ease(o / .25)), wide=ease(o / .15) * (1 - .4 * ease(o - .5)), blink=blink, talk=1, lean=-.10 * ease(o / .3))
-    else:                                                           # one sock. Only one sock.
-        s = ease(v / .45)
-        sob = abs(math.sin(v * 8.5)) * s
-        de.pose(0, .13 * s + .05 * sob, (-.75 + .75 * ease((v - .9) / .25), .8 - .9 * ease((v - .9) / .25)), sad=s, wide=.5 * s, blink=blink, talk=.5 * sob, tears=max(0, v - .25) * .95 if v > .25 else None,
-                lean=-.10 + .10 * s, dx=.012 * math.sin(v * 50) * s)
-    for b, p in ((us, .0), (jp, .9)):                               # the others watch, then laugh
-        h, q = hopping(t + p, 5.2 if v < .4 else 11, .06 if v < .4 else .13)
-        b.pose(h, q, (-.55, -.55) if v < .4 else ((.3 if b is jp else -.1), -.7), blink=max(0, 1 - abs((t + p) % 1.7 - .8) / .07), talk=.3 if v < .4 else abs(math.sin(t * 13 + p)))
-    co.location = CAM + Vector((-.12 + .2 * ease(t / SECS), 1.1 * ease(t / SECS), -.25 * ease(t / SECS)))    # slow push in
-    k = .05 * math.exp(-max(0, o) * 8) * (o > 0)
-    co.location += Vector((k * math.sin(o * 70), 0, k * math.cos(o * 60)))
-    glowlamp.data.energy = 40 + 260 * math.exp(-max(0, o) * 2.5) * (o > 0) + (30 * near if o < 0 else 60)
-
-
-CAM = co.location.copy()
-total = int(FPS * SECS)
-moving = [paperbox, lid, sock, co] + [m for b in (de, us, jp) for m in b.moving]
-for f in range(-1, total + 1):                                      # real keyframes, so that Blender can blur fast moves
-    pose(max(0, f) / FPS)
-    for m in moving:
-        for ch in ("location", "rotation_euler", "scale"):
-            m.keyframe_insert(ch, frame=f)
-    glowlamp.data.keyframe_insert("energy", frame=f)
-sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, .35
-sc.render.engine = "CYCLES"
-cy = sc.cycles
-cy.device, cy.samples, cy.use_denoising, cy.use_adaptive_sampling, cy.adaptive_threshold, cy.max_bounces = "CPU", SAMPLES, True, True, .03, 5
-cy.caustics_reflective = cy.caustics_refractive = False
-sc.render.use_persistent_data = True
-sc.render.fps = FPS
-sc.render.resolution_x, sc.render.resolution_y = WIDTH, WIDTH * 16 // 9
-sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "AgX", "AgX - Medium High Contrast", .6
-sc.render.image_settings.file_format, sc.render.image_settings.quality = "JPEG", 96
-if WHICH == "all":
-    todo = range(total)
-elif "/" in WHICH:
-    a, n = map(int, WHICH.split("/"))
-    todo = range(a, total, n)
-else:
-    todo = [int(q) for q in WHICH.split(",")]
-os.makedirs(OUT, exist_ok=True)
-for f in todo:
-    q = time.time()
-    sc.frame_set(f)
-    sc.render.filepath = os.path.join(OUT, f"{f:05d}.jpg")
-    bpy.ops.render.render(write_still=True)
-    print("FRAME", f, round(time.time() - q, 1), flush=True)
