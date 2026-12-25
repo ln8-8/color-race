@@ -16959,7 +16959,7 @@
    "CHINA"
   ],
   "stats": {
-   "views": 63,
+   "views": 66,
    "likes": 0,
    "comments": 0
   }
@@ -34365,7 +34365,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 110,
+   "views": 111,
    "likes": 0,
    "comments": 0
   }
@@ -35366,7 +35366,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 109,
+   "views": 110,
    "likes": 1,
    "comments": 0
   }
@@ -43010,7 +43010,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 142,
+   "views": 143,
    "likes": 0,
    "comments": 0
   }
@@ -44443,7 +44443,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 126,
+   "views": 127,
    "likes": 0,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 98,
+   "views": 99,
    "likes": 0,
    "comments": 0
   }
@@ -48327,7 +48327,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 136,
+   "views": 137,
    "likes": 0,
    "comments": 0
   }
@@ -54525,7 +54525,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1083,
+   "views": 1084,
    "likes": 4,
    "comments": 0
   }
@@ -54539,7 +54539,7 @@
   "published": "2026-12-21T16:00:32Z",
   "source_file": "films/country-cup",
   "stats": {
-   "views": 9,
+   "views": 10,
    "likes": 1,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 92,
+   "views": 105,
    "likes": 1,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 254,
+   "views": 266,
    "likes": 4,
    "comments": 0
   }
@@ -55775,7 +55775,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1056,
+   "views": 1064,
    "likes": 5,
    "comments": 0
   }
@@ -55959,7 +55959,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 624,
+   "views": 625,
    "likes": 1,
    "comments": 0
   }
@@ -56023,7 +56023,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 14,
+   "views": 15,
    "likes": 2,
    "comments": 0
   }
@@ -56037,7 +56037,7 @@
   "published": "2026-12-21T16:00:14Z",
   "source_file": "films/auto-2026-12-21-flow-field",
   "stats": {
-   "views": 258,
+   "views": 259,
    "likes": 4,
    "comments": 0
   }
@@ -56051,7 +56051,7 @@
   "published": "2026-12-22T16:00:03Z",
   "source_file": "films/auto-2026-12-22-teardown",
   "stats": {
-   "views": 506,
+   "views": 507,
    "likes": 4,
    "comments": 0
   }
@@ -56069,7 +56069,7 @@
   "runners": [],
   "playlist": true,
   "stats": {
-   "views": 44,
+   "views": 50,
    "likes": 1,
    "comments": 0
   }
@@ -56136,7 +56136,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 863,
+   "views": 864,
    "likes": 5,
    "comments": 0
   }
@@ -56321,7 +56321,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1014,
+   "views": 1021,
    "likes": 8,
    "comments": 0
   }
@@ -56520,7 +56520,7 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 173,
+   "views": 176,
    "likes": 9,
    "comments": 0
   }
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 5,
+   "views": 8,
    "likes": 1,
    "comments": 0
   }
@@ -56712,7 +56712,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 908,
+   "views": 913,
    "likes": 1,
    "comments": 0
   }
@@ -56890,8 +56890,8 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 876,
-   "likes": 5,
+   "views": 887,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -56904,8 +56904,8 @@
   "published": "2026-12-24T15:51:53Z",
   "source_file": "films/secret-santa",
   "stats": {
-   "views": 687,
-   "likes": 10,
+   "views": 912,
+   "likes": 8,
    "comments": 0
   }
  }

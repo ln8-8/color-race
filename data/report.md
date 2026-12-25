@@ -1,17 +1,17 @@
-# Channel report — 2026-12-24
+# Channel report — 2026-12-25
 
 ## Monetization progress
 
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 69 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 94,398 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 94,661 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
-Subscribers in the last 2 days: +2
+Subscribers in the last 3 days: +2
 
-**102 Shorts + 56 long videos tracked · 101,198 total views**
+**102 Shorts + 56 long videos tracked · 101,507 total views**
 
 ## Character
 
@@ -38,10 +38,10 @@ Subscribers in the last 2 days: +2
 | neon | 8 | 906 | 1,126 |
 | jungle | 7 | 897 | 1,190 |
 | desert | 2 | 869 | 1,059 |
-| data | 1 | 863 | 863 |
+| data | 1 | 864 | 864 |
 | space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
-| xmas | 7 | 644 | 1,056 |
+| xmas | 7 | 649 | 1,064 |
 | city | 2 | 618 | 1,212 |
 
 ## Style
@@ -49,10 +49,10 @@ Subscribers in the last 2 days: +2
 | option | videos | avg views | best |
 |---|---|---|---|
 | 2d | 77 | 994 | 2,588 |
-| data | 1 | 863 | 863 |
+| data | 1 | 864 | 864 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,096 |
-| film | 4 | 365 | 687 |
+| film | 4 | 422 | 912 |
 
 ## 3D camera
 
