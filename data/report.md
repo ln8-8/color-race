@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 69 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 94,792 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 95,181 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 3 days: +2
 
-**103 Shorts + 56 long videos tracked · 101,687 total views**
+**104 Shorts + 56 long videos tracked · 102,124 total views**
 
 ## Character
 
@@ -40,9 +40,9 @@ Subscribers in the last 3 days: +2
 | desert | 2 | 869 | 1,059 |
 | space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
-| xmas | 7 | 665 | 1,065 |
+| xmas | 7 | 668 | 1,064 |
 | city | 2 | 618 | 1,212 |
-| data | 2 | 434 | 869 |
+| data | 2 | 484 | 869 |
 
 ## Style
 
@@ -51,8 +51,8 @@ Subscribers in the last 3 days: +2
 | 2d | 77 | 996 | 2,588 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,096 |
-| data | 2 | 434 | 869 |
-| film | 4 | 424 | 922 |
+| data | 2 | 484 | 869 |
+| film | 5 | 393 | 912 |
 
 ## 3D camera
 

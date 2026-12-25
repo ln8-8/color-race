@@ -15431,7 +15431,7 @@
    "QATAR"
   ],
   "stats": {
-   "views": 88,
+   "views": 89,
    "likes": 0,
    "comments": 0
   }
@@ -35912,7 +35912,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1039,
+   "views": 1040,
    "likes": 5,
    "comments": 0
   }
@@ -36913,7 +36913,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 230,
+   "views": 231,
    "likes": 0,
    "comments": 0
   }
@@ -49995,7 +49995,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 768,
+   "views": 769,
    "likes": 5,
    "comments": 0
   }
@@ -51394,7 +51394,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 758,
+   "views": 759,
    "likes": 2,
    "comments": 0
   }
@@ -52814,7 +52814,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 140,
+   "views": 141,
    "likes": 1,
    "comments": 0
   }
@@ -54461,7 +54461,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1013,
+   "views": 1014,
    "likes": 8,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 107,
+   "views": 110,
    "likes": 1,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 277,
+   "views": 279,
    "likes": 4,
    "comments": 0
   }
@@ -55775,7 +55775,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1065,
+   "views": 1064,
    "likes": 5,
    "comments": 0
   }
@@ -56069,7 +56069,7 @@
   "runners": [],
   "playlist": true,
   "stats": {
-   "views": 51,
+   "views": 54,
    "likes": 1,
    "comments": 0
   }
@@ -56078,7 +56078,7 @@
   "video_id": "0l2imdPwavY",
   "kind": "long",
   "title": "Country Olympics: 7 Sports, 1 Champion",
-  "published": "2026-12-22T07:10:28Z",
+  "published": "2026-12-25T15:00:10Z",
   "format": "factory",
   "style": "games-long",
   "world": "olympics",
@@ -56120,7 +56120,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 3,
+   "views": 9,
    "likes": 0,
    "comments": 0
   }
@@ -56321,7 +56321,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1034,
+   "views": 1041,
    "likes": 8,
    "comments": 0
   }
@@ -56520,7 +56520,7 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 187,
+   "views": 208,
    "likes": 9,
    "comments": 0
   }
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 16,
+   "views": 26,
    "likes": 1,
    "comments": 0
   }
@@ -56712,7 +56712,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 996,
+   "views": 997,
    "likes": 1,
    "comments": 0
   }
@@ -56890,7 +56890,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 905,
+   "views": 915,
    "likes": 6,
    "comments": 0
   }
@@ -56904,7 +56904,7 @@
   "published": "2026-12-24T15:51:53Z",
   "source_file": "films/secret-santa",
   "stats": {
-   "views": 922,
+   "views": 912,
    "likes": 8,
    "comments": 0
   }
@@ -56920,7 +56920,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 0,
+   "views": 99,
    "likes": 0,
    "comments": 0
   }
@@ -56931,7 +56931,12 @@
   "title": "Can You Pause When the Light Is ON? 💡 Round 3 Is Impossible",
   "format": "film",
   "style": "film",
-  "published": "2026-12-25T18:21:09.442698+00:00",
-  "source_file": "films/pause-the-light"
+  "published": "2026-12-25T18:21:37Z",
+  "source_file": "films/pause-the-light",
+  "stats": {
+   "views": 279,
+   "likes": 9,
+   "comments": 2
+  }
  }
 ]
