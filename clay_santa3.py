@@ -402,7 +402,8 @@ def pose(f):
         for j, s in enumerate(drops):
             u = (w * 1.1 + j / 6) % 1
             s.location = 1.12 + (-1, 1)[j % 2] * (.62 + .28 * ((j * .37) % 1)), -1.25, 2.0 - 1.7 * u * u - .1 * (j % 3)
-            s.scale = (min(1, (1 - u) * 5) + .01,) * 3
+            q = 1.25 * min(1, (1 - u) * 5) + .01
+            s.scale = .07 * q, .06 * q, .12 * q                         # (a full-size drop hides the whole country)
 
 
 def cover():
