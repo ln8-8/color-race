@@ -31817,7 +31817,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 103,
+   "views": 105,
    "likes": 0,
    "comments": 0
   }
@@ -32818,7 +32818,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 254,
+   "views": 256,
    "likes": 1,
    "comments": 0
   }
@@ -42009,7 +42009,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 219,
+   "views": 221,
    "likes": 3,
    "comments": 0
   }
@@ -45444,7 +45444,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 49,
+   "views": 51,
    "likes": 1,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 99,
+   "views": 100,
    "likes": 0,
    "comments": 0
   }
@@ -48276,7 +48276,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 334,
+   "views": 337,
    "likes": 1,
    "comments": 0
   }
@@ -48930,7 +48930,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 114,
+   "views": 116,
    "likes": 0,
    "comments": 1
   }
@@ -51239,7 +51239,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 51,
+   "views": 53,
    "likes": 1,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 167,
+   "views": 170,
    "likes": 1,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 279,
+   "views": 281,
    "likes": 4,
    "comments": 0
   }
@@ -56069,7 +56069,7 @@
   "runners": [],
   "playlist": true,
   "stats": {
-   "views": 54,
+   "views": 56,
    "likes": 1,
    "comments": 0
   }
@@ -56321,7 +56321,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1041,
+   "views": 1042,
    "likes": 8,
    "comments": 0
   }
@@ -56506,7 +56506,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 16,
+   "views": 18,
    "likes": 2,
    "comments": 0
   }
@@ -56520,7 +56520,7 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 208,
+   "views": 218,
    "likes": 9,
    "comments": 0
   }
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 26,
+   "views": 32,
    "likes": 1,
    "comments": 0
   }
@@ -56712,7 +56712,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 997,
+   "views": 1000,
    "likes": 1,
    "comments": 0
   }
@@ -56890,7 +56890,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 915,
+   "views": 921,
    "likes": 6,
    "comments": 0
   }
@@ -56904,7 +56904,7 @@
   "published": "2026-12-24T15:51:53Z",
   "source_file": "films/secret-santa",
   "stats": {
-   "views": 912,
+   "views": 913,
    "likes": 8,
    "comments": 0
   }
@@ -56920,7 +56920,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 99,
+   "views": 112,
    "likes": 0,
    "comments": 0
   }
@@ -56934,9 +56934,9 @@
   "published": "2026-12-25T18:21:37Z",
   "source_file": "films/pause-the-light",
   "stats": {
-   "views": 279,
-   "likes": 9,
-   "comments": 2
+   "views": 1053,
+   "likes": 13,
+   "comments": 3
   }
  }
 ]
