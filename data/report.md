@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 70 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 95,981 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 96,285 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 4 days: +3
 
-**104 Shorts + 56 long videos tracked · 102,963 total views**
+**105 Shorts + 56 long videos tracked · 103,303 total views**
 
 ## Character
 
@@ -20,7 +20,7 @@ Subscribers in the last 4 days: +3
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 78 | 980 | 2,588 |
+| flags | 78 | 982 | 2,588 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -40,19 +40,21 @@ Subscribers in the last 4 days: +3
 | desert | 2 | 869 | 1,059 |
 | space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
-| xmas | 7 | 669 | 1,064 |
+| xmas | 7 | 691 | 1,064 |
 | city | 2 | 618 | 1,212 |
-| data | 2 | 490 | 869 |
+| data | 2 | 494 | 872 |
+| newyear | 1 | 1 | 1 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 77 | 996 | 2,588 |
+| 2d | 77 | 998 | 2,588 |
 | 3d | 7 | 858 | 1,244 |
-| film | 5 | 548 | 1,053 |
+| film | 5 | 577 | 1,095 |
 | factory | 4 | 538 | 1,096 |
-| data | 2 | 490 | 869 |
+| data | 2 | 494 | 872 |
+| newyear | 1 | 1 | 1 |
 
 ## 3D camera
 

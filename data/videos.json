@@ -39461,7 +39461,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 46,
+   "views": 47,
    "likes": 0,
    "comments": 0
   }
@@ -45927,7 +45927,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 104,
+   "views": 105,
    "likes": 1,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 100,
+   "views": 102,
    "likes": 0,
    "comments": 0
   }
@@ -48327,7 +48327,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 137,
+   "views": 138,
    "likes": 0,
    "comments": 0
   }
@@ -49931,7 +49931,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 81,
+   "views": 82,
    "likes": 0,
    "comments": 0
   }
@@ -51290,7 +51290,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 45,
+   "views": 46,
    "likes": 1,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 170,
+   "views": 174,
    "likes": 1,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 110,
+   "views": 113,
    "likes": 1,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 281,
+   "views": 286,
    "likes": 4,
    "comments": 0
   }
@@ -56069,7 +56069,7 @@
   "runners": [],
   "playlist": true,
   "stats": {
-   "views": 56,
+   "views": 57,
    "likes": 1,
    "comments": 0
   }
@@ -56120,7 +56120,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 9,
+   "views": 13,
    "likes": 0,
    "comments": 0
   }
@@ -56136,7 +56136,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 869,
+   "views": 872,
    "likes": 5,
    "comments": 0
   }
@@ -56321,7 +56321,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1042,
+   "views": 1049,
    "likes": 8,
    "comments": 0
   }
@@ -56520,7 +56520,7 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 218,
+   "views": 219,
    "likes": 9,
    "comments": 0
   }
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 32,
+   "views": 43,
    "likes": 1,
    "comments": 0
   }
@@ -56712,7 +56712,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 1000,
+   "views": 1004,
    "likes": 1,
    "comments": 0
   }
@@ -56890,7 +56890,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 921,
+   "views": 1063,
    "likes": 6,
    "comments": 0
   }
@@ -56904,9 +56904,9 @@
   "published": "2026-12-24T15:51:53Z",
   "source_file": "films/secret-santa",
   "stats": {
-   "views": 913,
-   "likes": 8,
-   "comments": 0
+   "views": 1014,
+   "likes": 10,
+   "comments": 1
   }
  },
  {
@@ -56920,7 +56920,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 112,
+   "views": 116,
    "likes": 0,
    "comments": 0
   }
@@ -56934,8 +56934,8 @@
   "published": "2026-12-25T18:21:37Z",
   "source_file": "films/pause-the-light",
   "stats": {
-   "views": 1053,
-   "likes": 13,
+   "views": 1095,
+   "likes": 15,
    "comments": 3
   }
  },
@@ -56943,11 +56943,16 @@
   "video_id": "HpuAV5ufrEE",
   "kind": "short",
   "title": "Which Country Hits 2027 First? 🎆",
-  "published": "2026-12-26T11:00:00Z",
+  "published": "2026-12-26T07:01:32Z",
   "style": "newyear",
   "world": "newyear",
   "winner": "New Zealand, Tonga, Samoa",
   "format": "factory",
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
