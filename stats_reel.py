@@ -347,6 +347,8 @@ def sound(s, voice, out):
                 fx.add(t + j * .07, M.bell(note(q), .5), .33)
         else:
             fx.add(max(0, t - .1), whoosh, .3)
+    if hasattr(s, "extra"):                                         # sounds of its own
+        s.extra(fx)
     vo = np.zeros(mu.n, np.float32)
     for t, name in s.say:
         a, i = wav(f"{voice}/{name}.wav"), int(t * M.SR)

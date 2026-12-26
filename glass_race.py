@@ -246,7 +246,7 @@ def key(f, at):
 
 
 K.render(OUT, WIDTH, SAMPLES, exposure=.2)
-sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, .45
+sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, .30
 for f in ([0] if WHICH == "cover" else K.frames(WHICH, TOTAL)):
     for k in (0, 1, 2):
         key(f - 1 + k, k + 1)
