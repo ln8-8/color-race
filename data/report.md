@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 70 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 96,285 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 97,325 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 4 days: +3
 
-**105 Shorts + 56 long videos tracked · 103,303 total views**
+**106 Shorts + 56 long videos tracked · 104,414 total views**
 
 ## Character
 
@@ -20,7 +20,7 @@ Subscribers in the last 4 days: +3
 | jelly | 1 | 1,244 | 1,244 |
 | person | 1 | 1,217 | 1,217 |
 | duck | 3 | 1,050 | 1,212 |
-| flags | 78 | 982 | 2,588 |
+| flags | 78 | 983 | 2,589 |
 | car | 2 | 596 | 1,166 |
 | marble | 3 | 536 | 908 |
 
@@ -30,31 +30,31 @@ Subscribers in the last 4 days: +3
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
 | ice | 8 | 1,137 | 1,596 |
-| sea | 15 | 1,116 | 2,588 |
+| sea | 15 | 1,116 | 2,589 |
 | stadium | 2 | 1,076 | 1,244 |
 | candy | 11 | 1,068 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
 | factory | 13 | 955 | 1,492 |
+| newyear | 1 | 929 | 929 |
 | neon | 8 | 906 | 1,126 |
 | jungle | 7 | 897 | 1,190 |
 | desert | 2 | 869 | 1,059 |
 | space | 7 | 844 | 1,174 |
 | volcano | 3 | 783 | 1,290 |
-| xmas | 7 | 691 | 1,064 |
+| xmas | 7 | 695 | 1,083 |
 | city | 2 | 618 | 1,212 |
-| data | 2 | 494 | 872 |
-| newyear | 1 | 1 | 1 |
+| data | 2 | 498 | 872 |
 
 ## Style
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| 2d | 77 | 998 | 2,588 |
+| 2d | 77 | 999 | 2,589 |
+| newyear | 1 | 929 | 929 |
 | 3d | 7 | 858 | 1,244 |
-| film | 5 | 577 | 1,095 |
 | factory | 4 | 538 | 1,096 |
-| data | 2 | 494 | 872 |
-| newyear | 1 | 1 | 1 |
+| data | 2 | 498 | 872 |
+| film | 6 | 493 | 1,166 |
 
 ## 3D camera
 
@@ -67,7 +67,7 @@ Subscribers in the last 4 days: +3
 
 | views | likes | avg % viewed | video |
 |---|---|---|---|
-| 2,588 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
+| 2,589 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
 | 1,596 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
 | 1,492 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,324 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
