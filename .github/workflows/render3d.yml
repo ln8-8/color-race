@@ -1,6 +1,6 @@
 name: render3d
 
-# Renders plush_<name>.py on free runners: push the code to a branch render/<name>, the picture comes back on branch rendered/<name>.
+# Renders <style>_<name>.py (plush_boxes.py, clay_santa3.py, glass_race.py ...) on free runners: push the code to a branch render/<name>, the picture comes back on branch rendered/<name>.
 # 18 at a time, so that the daily video still finds a free runner.
 on:
   push:
@@ -26,7 +26,8 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libegl1 libgl1
           pip install -q bpy==5.3.1
-          python "plush_${GITHUB_REF_NAME#render/}.py" frames 1080 40 ${{ matrix.shard }}/36
+          name="${GITHUB_REF_NAME#render/}"
+          python "$(ls *_"$name".py | head -1)" frames 1080 "$([ -f "plush_$name.py" ] && echo 40 || echo 32)" ${{ matrix.shard }}/36
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.shard }}
@@ -35,6 +36,7 @@ jobs:
   join:
     needs: frames
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
