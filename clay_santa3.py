@@ -134,7 +134,7 @@ class Ball:
         self.hat.rotation_euler = -.12, .08 + .10 * math.sin(step), 0
 
 
-ball = {cc: Ball(cc) for cc in ("us", "ph", "fi", "ma")}
+ball = {cc: Ball(cc) for cc in ("us", "ph", "fi", "ma", "cz")}
 
 
 # ---------------------------------------------------------------- the four places and the square with the tree
@@ -199,6 +199,17 @@ for x, y, w, h, c in ((-4.2, 8, 1.8, 5.2, "d86a4a"), (-2.4, 9, 1.7, 7.0, "4a7ad0
 road = cube((0, 4.6, .03), (60, 2.2, .06), clay("4a4d5a"), .02)
 cab = [cube((-3.0, 4.4, .55), (2.2, 1.0, .55), clay("ffc928"), .18), cube((-3.0, 4.4, 1.0), (1.2, .9, .5), clay("ffc928"), .16), *[cyl((-3.0 + a, 3.88, .3), .27, .18, dark, (PI / 2, 0, 0), .05) for a in (-.65, .65)], cube((-3.0, 3.97, 1.02), (.95, .06, .3), clay("bfe4ff"), .04)]
 place["us"] = group(ground("a9c98a"), sky("8fd4ff"), road, *cab, *city, *cloud(-2.6, 12.2, 9.6, .8), *cloud(3.2, 12.2, 9.9, .7))
+# Prague: red roofs, two dark towers with points, a stone bridge over the river
+roof, stone, slate = clay("d2553a"), clay("c9ad84"), clay("4a4658")
+prague = [cube((0, 5.4, .05), (60, 2.2, .12), clay("4aa6d8", scale=1.3, bump=.9, dist=.2), .03)]
+for x, y, w, h, c in ((-4.3, 8.2, 1.9, 2.6, "f2d48a"), (-2.5, 8.6, 1.7, 3.3, "f0b8a0"), (3.0, 8.4, 1.8, 2.9, "bfd8a8"), (4.7, 8.2, 1.8, 3.5, "f2d48a")):
+    prague += house(x, y, w, h, clay(c), roof) + [cube((x + a * w * .25, y - w / 2 - .01, z), (.3, .06, .45), clay("fff0a8", emit=.6), .03) for a in (-1, 1) for z in (h * .45, h * .78)]
+for x in (-.75, .95):
+    prague += [cube((x, 9.6, 3.0), (1.25, 1.25, 6.0), stone, .08), cone((x, 9.6, 7.1), .82, .04, 2.3, slate, 6), sphere((x, 9.6, 8.3), .12, clay("ffd23a", emit=.8), 16)]
+    prague += [cone((x + a, 9.1, 6.5), .2, .02, .95, slate, 6) for a in (-.52, .52)] + [cube((x, 8.96, z), (.36, .06, .75), clay("fff0a8", emit=.6), .06) for z in (3.6, 5.0)]
+prague += [cube((.1, 9.7, 1.9), (1.0, 1.0, 3.8), stone, .06), cube((0, 5.2, 1.28), (14, .9, .42), stone, .06), cube((0, 4.78, 1.55), (14, .14, .26), stone, .04)]
+prague += [cube((x, 5.2, .6), (.7, 1.0, 1.2), stone, .08) for x in (-5.1, -3.4, -1.7, 0, 1.7, 3.4, 5.1)]
+place["cz"] = group(ground("a8c98a"), sky("9ad0f2"), *prague, *cloud(-2.8, 12.2, 8.6, .9), *cloud(3.2, 12.2, 9.3, .8))
 tree = pine(0, 5.2, 7.2, False)
 cols = ["ff4040", "ffc83a", "4ab4ff", "ff7ad0", "ffffff"]
 for k in range(46):
@@ -273,7 +284,15 @@ def tea():
     return group(*p)
 
 
-gift = [burger(), karaoke(), sauna(), tea()]
+def tiny_car():
+    m, glass = clay("e8443a"), clay("bfe4ff", emit=.15)
+    p = [cube((0, 0, .36), (1.35, .72, .34), m, .14), cube((-.05, 0, .66), (.78, .64, .40), m, .16), cube((-.05, -.31, .68), (.60, .06, .24), glass, .05), cube((.33, 0, .68), (.06, .48, .24), glass, .04)]
+    for a in (-.42, .42):
+        p += [cyl((a, -.34, .20), .20, .14, dark, (PI / 2, 0, 0), .05), cyl((a, -.42, .20), .09, .06, cream, (PI / 2, 0, 0), .02), cyl((a, .34, .20), .20, .14, dark, (PI / 2, 0, 0), .05)]
+    return group(*p, sphere((.66, -.22, .40), .09, clay("fff0a8", emit=1.2), 16), sphere((.66, .22, .40), .09, clay("fff0a8", emit=1.2), 16), tube([(-.62, -.1, .3), (-.72, -.1, .3), (-.8, -.1, .3)], .05, clay("5a5a66")))
+
+
+gift = [burger(), karaoke(), sauna(), tea(), tiny_car()]
 steam = [sphere((0, 0, 0), .2, clay("ffffff", emit=.35), 20) for _ in range(7)]
 steamg = group(*steam)
 notes = [note(0, 0, 0, clay(c, emit=.5)) for c in ("ff4fa8", "ffd23a", "35c8ff", "7be08a")]
@@ -283,7 +302,7 @@ dropg = group(*drops)
 ICE = group(*[cube((0, 0, 0), (.3, .3, .3), clay("c8ecff", emit=.2, rough=.2), .05) for _ in range(1)])
 BW = 1.7
 boxes = []
-for c, c2 in (("ff4f5e", "fff7ea"), ("2f7bff", "ffd23a"), ("39b36a", "fff7ea"), ("ff9a2e", "d5232c")):
+for c, c2 in (("ff4f5e", "fff7ea"), ("2f7bff", "ffd23a"), ("39b36a", "fff7ea"), ("ff9a2e", "d5232c"), ("7a5ad8", "ffd23a")):
     b = [cube((0, 0, .55), (BW, BW * .8, 1.1), clay(c), .08), cube((0, 0, .55), (.3, BW * .8 + .06, 1.13), clay(c2), .03)]
     l = [cube((0, 0, .12), (BW + .16, BW * .8 + .16, .26), clay(c), .08), cube((0, 0, .12), (.3, BW * .8 + .22, .3), clay(c2), .03),
          *[tube([(0, 0, .26), (s * .15, 0, .42), (s * .5, 0, .66), (s * .62, 0, .4), (s * .3, 0, .27), (0, 0, .26)], .09, clay(c2)) for s in (-1, 1)]]
@@ -303,12 +322,12 @@ def quiet():
 
 
 def crowd(t, v, jump=.35):
-    for k, cc in enumerate(("us", "ph", "fi", "ma")):
+    for k, cc in enumerate(("us", "ph", "fi", "ma", "cz")):
         b = ball[cc]
         show(b.root, True)
-        a = v * 2 * PI + k * PI / 2
+        a = v * 2 * PI + k * PI * .4
         h = jump * abs(math.sin(a))
-        b.pose((-1.72, -.58, .58, 1.72)[k], (-.2, -.75, -.75, -.2)[k], h, .56, (.15, .05, -.05, -.15)[k], .16 * max(0, 1 - h * 9), (.5 * math.sin(a), .15), wide=.5, talk=abs(math.sin(a)), arms=.4 + .6 * abs(math.sin(a)), step=a)
+        b.pose((-1.8, -.95, 0, .95, 1.8)[k], (-.1, -.85, -.15, -.85, -.1)[k], h, .5, (.15, .08, 0, -.08, -.15)[k], .16 * max(0, 1 - h * 9), (.5 * math.sin(a), .15), wide=.5, talk=abs(math.sin(a)), arms=.4 + .6 * abs(math.sin(a)), step=a)
 
 
 def pose(f):
@@ -326,14 +345,14 @@ def pose(f):
             crowd(t, (f - STORY) / 12, .42)
         else:                                                       # they drop in one by one
             crowd(t, t * .9, .30)
-            for k, cc in enumerate(("us", "ph", "fi", "ma")):
-                u = (t + .12 - (0, .28, .56, .84)[k]) / .3
+            for k, cc in enumerate(("us", "ph", "fi", "ma", "cz")):
+                u = (t + .12 - (0, .28, .56, .84, 1.12)[k]) / .3
                 if u < 1:
                     ball[cc].root.location.z += 6.5 * (1 - max(0, u)) ** 2 if k or t > .01 else 0
         return
     k = max(j for j, q in enumerate(R) if q[0] <= t + 1e-6)
     a, opn, react, end = R[k]
-    g, r = (("us", "ph"), ("ph", "fi"), ("fi", "ma"), ("ma", "us"))[k]
+    g, r = (("us", "ph"), ("ph", "fi"), ("fi", "ma"), ("ma", "cz"), ("cz", "us"))[k]
     v, o, w = t - a, t - opn, t - react
     show(place[r], True)
     if r == "fi":
@@ -361,7 +380,7 @@ def pose(f):
     h = hop(t * 6, .16 if o < 0 else .3)
     G.pose(gx, -2.15, h, .46, .55, .1 * max(0, 1 - h * 9), (.8, .3 if o < 0 else .5), talk=.4 + .5 * abs(math.sin(t * 9)) if o > 0 else .3, wide=.4 if o > 0 else 0, arms=.9 if o > 0 else .1, step=t * 6)
     if o >= 0:
-        z = back(o / .33) * (1.0, .98, 1.02, 1.0)[k]
+        z = back(o / .33) * (1.0, .98, 1.02, 1.0, 1.0)[k]
         show(gift[k], True)
         gift[k].scale = (max(.01, z),) * 3
         gift[k].location = GX, GY, 1.1 + (0 if w < 0 else .04 * abs(math.sin(w * 7)))
@@ -374,14 +393,14 @@ def pose(f):
         W.pose(1.12, -.35, .3 * math.sin(PI * min(1, o / .4)), .98, -.28, 0, (-.9, .5), wide=1, talk=.9, arms=1, step=o * 3)
     else:
         q = ease(w / .2)
-        if k == 0:                                                  # looks everywhere for the rice
+        if k in (0, 4):                                             # looks everywhere for the rice / the rest of the car
             W.pose(1.12, -.35, 0, .98, -.28 + .35 * math.sin(w * 6), .05 * q, (math.sin(w * 6), -.5), sad=q, talk=abs(math.sin(w * 11)), arms=.2 + .4 * math.sin(w * 6), step=w * 6)
         elif k == 1:                                                # shy: gets smaller and smaller
             W.pose(1.12 + .25 * q, -.35, 0, .98 - .22 * ease(w / 1.2), -.28 + .5 * q, .10 * q + .02 * math.sin(w * 30), (.8 * q, -.6), sad=q, talk=.2, arms=.95 * q, step=0, blink=1 if .9 < w < 1.1 else 0)
         elif k == 2:                                                # melts
             m = ease(w / 1.5)
             W.pose(1.12, -.35, 0, .98 * (1 + .12 * m), -.28, .08 + .34 * m, (-.2, .3), sad=q, talk=abs(math.sin(w * 6)), arms=-.6 * m, step=0)
-        else:                                                       # wants ice
+        else:                                                       # wants something else
             h = hop(w * 8, .14)
             W.pose(1.12, -.35, h, .98, -.28, .08 * max(0, 1 - h * 9), (-.9, .2), sad=q * .95, talk=abs(math.sin(w * 11)), arms=.8 * abs(math.sin(w * 8)), step=w * 8)
     if k in (2, 3) and o > .3:
@@ -411,11 +430,26 @@ def cover():
     aim((0, -12.2, 3.6), (.05, .2, 3.4), 50, 1.6, (.6, -.6, 1.2))
 
 
+def solid():
+    """Curves become meshes: Blender sometimes drew an arm or a brow (a curve) as a giant ball in the first picture of a scene."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in [o for o in bpy.data.objects if o.type in ("CURVE", "FONT")]:
+        n = bpy.data.objects.new(o.name, bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg))
+        sc.collection.objects.link(n)
+        n.parent, n.location, n.scale = o.parent, o.location, o.scale
+        n.rotation_mode, n.rotation_euler = o.rotation_mode, o.rotation_euler
+        n.data.polygons.foreach_set("use_smooth", [o.type == "CURVE"] * len(n.data.polygons))
+        bpy.data.objects.remove(o)
+
+
+solid()
 K.render(OUT, WIDTH, SAMPLES, FPS, exposure=.22)
 if WHICH == "cover":
     cover()
     K.shoot(OUT, "cover.jpg")
 else:
-    for f in K.frames(WHICH, STORY + 12):
-        pose(f)
+    todo = T.get("todo")                                            # only these pictures (after a change), numbered from 0
+    for f in K.frames(WHICH, len(todo) if todo and "/" in WHICH else STORY + 12):
+        pose(todo[f] if todo and "/" in WHICH else f)
         K.shoot(OUT, f"{f:05d}.jpg")

@@ -17,10 +17,12 @@ from stats_reel import pop
 FPS, ANIM = 24, 12                                                   # clay moves 12 times a second, like real stop motion
 SAY = {"s3": "Secret Santa, part three! This time, you picked the countries!", "s30a": "America has a gift for the Philippines.", "s30b": "The biggest burger in the world!",
        "s31a": "The Philippines picks Finland.", "s31b": "A karaoke machine!", "s32a": "Now, Finland has to surprise Morocco.", "s32b": "A sauna, for the desert!",
-       "s33a": "And Morocco picks America.", "s33b": "A glass of hot mint tea!", "s39": "Who is next? Comment your country!"}
+       "s33a": "Morocco picks Czechia.", "s33b": "A glass of hot mint tea!",
+       "s34a": "And Czechia picks America.", "s34b": "A very, very small car!", "s39": "Who is next? Comment your country!"}
 ROUNDS = [("US", "PH", "GIANT BURGER", "WHERE IS THE RICE?!"), ("PH", "FI", "KARAOKE MACHINE", "PLEASE... NO!"),
-          ("FI", "MA", "A SAUNA", "IT'S ALREADY 45°!"), ("MA", "US", "HOT MINT TEA", "WHERE IS THE ICE?!")]
-HOLD = [1.9, 2.1, 1.9, 2.1]
+          ("FI", "MA", "A SAUNA", "IT'S ALREADY 45°!"), ("MA", "CZ", "HOT MINT TEA", "THIS IS NOT BEER!"),
+          ("CZ", "US", "A TINY CAR", "WHERE IS THE REST?!")]
+HOLD = [1.9, 2.1, 1.9, 1.9, 2.1]
 
 
 class Show:
@@ -31,9 +33,9 @@ class Show:
         self.youtube = youtube
         g = lambda t: math.ceil(t * ANIM) / ANIM                     # noqa: E731
         self.t0 = g(d["s3"] + .2)
-        self.say, self.r, self.ev = [(.05, "s3")], [], [(.15, "tick", 0), (.5, "tick", 2), (.9, "tick", 3), (1.4, "win", 0)]
+        self.say, self.r, self.ev = [(.05, "s3")], [], [(.15, "tick", 0), (.5, "tick", 2), (.9, "tick", 3), (1.15, "tick", 4), (1.4, "win", 0)]
         t = self.t0
-        for k in range(4):
+        for k in range(len(ROUNDS)):
             opn = g(t + d[f"s3{k}a"] + .2)
             react = g(opn + d[f"s3{k}b"] + .05)
             end = g(react + HOLD[k])
