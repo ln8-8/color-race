@@ -2306,7 +2306,7 @@
    "URUGUAY"
   ],
   "stats": {
-   "views": 367,
+   "views": 369,
    "likes": 4,
    "comments": 0
   }
@@ -3920,7 +3920,7 @@
    "RUSSIA"
   ],
   "stats": {
-   "views": 253,
+   "views": 254,
    "likes": 4,
    "comments": 0
   }
@@ -20354,7 +20354,7 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 158,
+   "views": 159,
    "likes": 2,
    "comments": 0
   }
@@ -21625,7 +21625,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 199,
+   "views": 203,
    "likes": 0,
    "comments": 0
   }
@@ -35366,7 +35366,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 116,
+   "views": 117,
    "likes": 1,
    "comments": 0
   }
@@ -36913,7 +36913,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 233,
+   "views": 234,
    "likes": 0,
    "comments": 0
   }
@@ -54122,7 +54122,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 96,
+   "views": 98,
    "likes": 0,
    "comments": 0
   }
@@ -55591,7 +55591,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 305,
+   "views": 309,
    "likes": 4,
    "comments": 0
   }
@@ -56051,7 +56051,7 @@
   "published": "2026-12-22T16:00:03Z",
   "source_file": "films/auto-2026-12-22-teardown",
   "stats": {
-   "views": 508,
+   "views": 509,
    "likes": 4,
    "comments": 0
   }
@@ -56069,7 +56069,7 @@
   "runners": [],
   "playlist": true,
   "stats": {
-   "views": 60,
+   "views": 62,
    "likes": 1,
    "comments": 0
   }
@@ -56120,8 +56120,8 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 33,
-   "likes": 0,
+   "views": 46,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 60,
+   "views": 69,
    "likes": 1,
    "comments": 0
   }
@@ -56712,7 +56712,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 1021,
+   "views": 1023,
    "likes": 1,
    "comments": 0
   }
@@ -56890,7 +56890,7 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 1096,
+   "views": 1098,
    "likes": 7,
    "comments": 0
   }
@@ -56904,7 +56904,7 @@
   "published": "2026-12-24T15:51:53Z",
   "source_file": "films/secret-santa",
   "stats": {
-   "views": 1014,
+   "views": 1012,
    "likes": 10,
    "comments": 1
   }
@@ -56920,7 +56920,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 135,
+   "views": 141,
    "likes": 0,
    "comments": 0
   }
@@ -56934,9 +56934,9 @@
   "published": "2026-12-25T18:21:37Z",
   "source_file": "films/pause-the-light",
   "stats": {
-   "views": 1196,
-   "likes": 20,
-   "comments": 4
+   "views": 1283,
+   "likes": 22,
+   "comments": 5
   }
  },
  {
@@ -56950,8 +56950,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1167,
-   "likes": 5,
+   "views": 1294,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -56964,8 +56964,8 @@
   "published": "2026-12-26T16:27:44Z",
   "source_file": "films/mystery-boxes",
   "stats": {
-   "views": 4,
-   "likes": 2,
+   "views": 8,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -56973,11 +56973,16 @@
   "video_id": "tRdX4OyNKQ4",
   "kind": "short",
   "title": "Europe's 50 Countries Enter 2027 🎆",
-  "published": "2026-12-27T11:00:00Z",
+  "published": "2026-12-27T11:00:35Z",
   "style": "newyear",
   "world": "newyear",
   "winner": "Armenia, Azerbaijan, Georgia",
   "format": "factory",
-  "playlist": true
+  "playlist": true,
+  "stats": {
+   "views": 272,
+   "likes": 2,
+   "comments": 0
+  }
  }
 ]
