@@ -63,7 +63,7 @@ def words(c, s, t):
     if t < on - 1e-6:
         title(c, HEAD[k], f"LIGHT: {LIGHT[k]:g} SECONDS" if k else "LIGHT: HALF A SECOND", sb=84)
         if on - t < 1.0:
-            X.text(c, 540, 800, "READY...", 104 * pop(t, on - 1.0, .2))
+            X.text(c, 540, 800 if on < 15 else 1130, "READY...", 104 * pop(t, on - 1.0, .2))
     elif t < off - 1e-6:
         shade(c, 480, .5)
         title(c, *FOUND[k], sa=112, sb=118)
