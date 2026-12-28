@@ -79,7 +79,7 @@ def words(c, s, t):
     else:
         X.text(c, 540, 355, what, 136 * pop(t, bang + .1, .22), 0xFF9CF7B0, max_w=980)
     if t > react:
-        bubble(c, 650, 640, says, pop(t, react, .22), (60, 130), 66)
+        bubble(c, 650, 640 if k < 3 else 965, says, pop(t, react, .22), (60, 130), 66)
 
 
 def frame(s, src, n):
