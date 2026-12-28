@@ -119,3 +119,16 @@ def shoot(out, name):
     sc.render.filepath = os.path.join(out, name)
     bpy.ops.render.render(write_still=True)
     print("FRAME", name, round(time.time() - q, 1), flush=True)
+
+
+def solid():
+    """Curves become meshes: Blender sometimes drew a curve (an arm, a brow) as a giant ball in the first picture of a scene."""
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in [o for o in bpy.data.objects if o.type in ("CURVE", "FONT")]:
+        n = bpy.data.objects.new(o.name, bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg))
+        sc.collection.objects.link(n)
+        n.parent, n.location, n.scale = o.parent, o.location, o.scale
+        n.rotation_mode, n.rotation_euler = o.rotation_mode, o.rotation_euler
+        n.data.polygons.foreach_set("use_smooth", [o.type == "CURVE"] * len(n.data.polygons))
+        bpy.data.objects.remove(o)
