@@ -23,7 +23,8 @@ HEAD = ["ROUND 1: EASY", "ROUND 2: FAST", "ROUND 3: IMPOSSIBLE"]
 FOUND = [("CAUGHT!", "JAPAN IS THE PRIZE!"), ("CAUGHT!", "FRANCE IS IN LOVE!"), ("VERY SERIOUS", "GERMANY!!!")]
 SAYS = ["I WANTED THE BEAR!", "WE ARE JUST FRIENDS!", "IT'S A FAST CAR!"]
 AFTER = ["HELP ME OUT!", "YOU SAW NOTHING!", "I WAS WORKING!"]
-BUBBLE = [(640, 640), (690, 730), (640, 560)]
+TITLE, FILE, READY = ("WHAT DO COUNTRIES DO", "AT THE ARCADE?"), "neon_dark2.json", [800, 800, 1130]
+BUBBLE, DROP = [(640, 640), (690, 730), (640, 560)], 60
 
 
 class Show:
@@ -53,7 +54,7 @@ def words(c, s, t):
     if t >= s.run:
         return ending(c, s, t - s.run)
     if k < 0:
-        title(c, "WHAT DO COUNTRIES DO", "AT THE ARCADE?", sa=92, sb=140 * (1 + .04 * math.sin(t * 6)))
+        title(c, *TITLE, sa=92, sb=140 * (1 + .04 * math.sin(t * 6)))
         if t >= s.off:
             q = pop(t, s.off + .15)
             X.text(c, 540, 860, "STOP THE VIDEO", 128 * q, max_w=980)
@@ -63,14 +64,14 @@ def words(c, s, t):
     if t < on - 1e-6:
         title(c, HEAD[k], f"LIGHT: {LIGHT[k]:g} SECONDS" if k else "LIGHT: HALF A SECOND", sb=84)
         if on - t < 1.0:
-            X.text(c, 540, 800 if on < 15 else 1130, "READY...", 104 * pop(t, on - 1.0, .2))
+            X.text(c, 540, READY[k], "READY...", 104 * pop(t, on - 1.0, .2))
     elif t < off - 1e-6:
         shade(c, 480, .5)
         title(c, *FOUND[k], sa=112, sb=118)
         bubble(c, *BUBBLE[k], SAYS[k], 1, (40, 118), 60)
     else:
         title(c, "DID YOU SEE IT?", "WATCH AGAIN" if k else "NEXT ONE IS FASTER", pop(t, off + .1, .25), pop(t, off + .3, .25), 124, 90)
-        bubble(c, BUBBLE[k][0] - 40, BUBBLE[k][1] + 60, AFTER[k], pop(t, off + .35, .25), (30, 130), 70)
+        bubble(c, BUBBLE[k][0] - 40, BUBBLE[k][1] + DROP, AFTER[k], pop(t, off + .35, .25), (30, 130), 70)
 
 
 def frame(s, src, n):
@@ -83,7 +84,7 @@ def frame(s, src, n):
 def main():
     if sys.argv[1] == "times":
         s = Show(sys.argv[2])
-        json.dump({"off": s.off, "rounds": s.r, "run": s.run}, open("neon_dark2.json", "w"))
+        json.dump({"off": s.off, "rounds": s.r, "run": s.run}, open(FILE, "w"))
         print(s.r, s.run, round(s.run * FPS) + LOOP, "pictures")
         return
     if sys.argv[1] == "--cover":
