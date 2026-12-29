@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 73 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 99,341 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 100,662 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 7 days: +6
 
-**112 Shorts + 56 long videos tracked · 106,724 total views**
+**112 Shorts + 56 long videos tracked · 108,069 total views**
 
 ## Character
 
@@ -34,11 +34,11 @@ Subscribers in the last 7 days: +6
 | stadium | 2 | 1,076 | 1,244 |
 | candy | 11 | 1,068 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
+| newyear | 3 | 987 | 1,548 |
 | factory | 13 | 956 | 1,492 |
 | neon | 8 | 907 | 1,126 |
-| jungle | 7 | 899 | 1,192 |
+| jungle | 7 | 899 | 1,193 |
 | desert | 2 | 869 | 1,059 |
-| newyear | 3 | 853 | 1,523 |
 | space | 7 | 845 | 1,175 |
 | volcano | 3 | 783 | 1,290 |
 | xmas | 7 | 705 | 1,118 |
@@ -50,11 +50,11 @@ Subscribers in the last 7 days: +6
 | option | videos | avg views | best |
 |---|---|---|---|
 | 2d | 77 | 1,000 | 2,589 |
+| newyear | 3 | 987 | 1,548 |
 | 3d | 7 | 858 | 1,244 |
-| newyear | 3 | 853 | 1,523 |
 | factory | 4 | 538 | 1,097 |
 | data | 2 | 509 | 876 |
-| film | 10 | 319 | 1,378 |
+| film | 10 | 410 | 1,378 |
 
 ## 3D camera
 
@@ -69,7 +69,7 @@ Subscribers in the last 7 days: +6
 |---|---|---|---|
 | 2,589 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
 | 1,597 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
-| 1,523 | 9 | - | [Which Country Hits 2027 First? 🎆](https://youtu.be/HpuAV5ufrEE) |
+| 1,548 | 8 | - | [Which Country Hits 2027 First? 🎆](https://youtu.be/HpuAV5ufrEE) |
 | 1,492 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,378 | 24 | - | [Can You Pause When the Light Is ON? 💡 Round 3 Is I](https://youtu.be/vtDmY4qr25A) |
 | 1,325 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |

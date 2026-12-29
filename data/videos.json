@@ -9508,7 +9508,7 @@
    "DJIBOUTI"
   ],
   "stats": {
-   "views": 66,
+   "views": 67,
    "likes": 0,
    "comments": 0
   }
@@ -19354,7 +19354,7 @@
    "SRI LANKA"
   ],
   "stats": {
-   "views": 62,
+   "views": 63,
    "likes": 0,
    "comments": 0
   }
@@ -20354,7 +20354,7 @@
    "GAMBIA"
   ],
   "stats": {
-   "views": 161,
+   "views": 162,
    "likes": 2,
    "comments": 0
   }
@@ -44443,7 +44443,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 130,
+   "views": 132,
    "likes": 0,
    "comments": 0
   }
@@ -45927,7 +45927,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 112,
+   "views": 113,
    "likes": 1,
    "comments": 0
   }
@@ -48276,7 +48276,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 347,
+   "views": 351,
    "likes": 1,
    "comments": 0
   }
@@ -50054,7 +50054,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1192,
+   "views": 1193,
    "likes": 8,
    "comments": 0
   }
@@ -51290,7 +51290,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 48,
+   "views": 49,
    "likes": 1,
    "comments": 0
   }
@@ -51813,7 +51813,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 108,
+   "views": 109,
    "likes": 1,
    "comments": 0
   }
@@ -54122,7 +54122,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 98,
+   "views": 99,
    "likes": 0,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 176,
+   "views": 179,
    "likes": 0,
    "comments": 0
   }
@@ -54357,7 +54357,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 1064,
+   "views": 1065,
    "likes": 6,
    "comments": 0
   }
@@ -54590,7 +54590,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 119,
+   "views": 120,
    "likes": 1,
    "comments": 0
   }
@@ -56120,7 +56120,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 84,
+   "views": 86,
    "likes": 1,
    "comments": 0
   }
@@ -56520,7 +56520,7 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 225,
+   "views": 226,
    "likes": 9,
    "comments": 0
   }
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 79,
+   "views": 83,
    "likes": 1,
    "comments": 0
   }
@@ -56712,8 +56712,8 @@
   "variant": "control",
   "playlist": true,
   "stats": {
-   "views": 1025,
-   "likes": 2,
+   "views": 1029,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -56950,8 +56950,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1523,
-   "likes": 9,
+   "views": 1548,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -56980,7 +56980,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 436,
+   "views": 438,
    "likes": 2,
    "comments": 0
   }
@@ -56996,8 +56996,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 599,
-   "likes": 3,
+   "views": 976,
+   "likes": 10,
    "comments": 1
   }
  },
@@ -57007,11 +57007,11 @@
   "title": "Pick a Country! 🔮 Glass Marble Race",
   "format": "film",
   "style": "film",
-  "published": "2026-12-28T13:56:07Z",
+  "published": "2026-12-29T11:00:07Z",
   "source_file": "films/glass-marble-race",
   "stats": {
-   "views": 2,
-   "likes": 0,
+   "views": 915,
+   "likes": 6,
    "comments": 0
   }
  },
@@ -57024,7 +57024,7 @@
   "published": "2026-12-28T14:09:57Z",
   "source_file": "films/secret-santa-3",
   "stats": {
-   "views": 1,
+   "views": 0,
    "likes": 0,
    "comments": 0
   }
@@ -57038,7 +57038,7 @@
   "published": "2026-12-28T16:11:21Z",
   "source_file": "films/pause-the-light-2",
   "stats": {
-   "views": 2,
+   "views": 1,
    "likes": 0,
    "comments": 0
   }
