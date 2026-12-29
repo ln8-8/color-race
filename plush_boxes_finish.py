@@ -17,13 +17,15 @@ from stats_reel import CARD, H, W, ease, pop
 
 FPS, LOOP = 24, 24
 LOSS = 0xFFE8303E
+HINT, TWIST, AGAIN = ("SO SMALL...", 330, 1010), None, "6 SECRET BOXES"     # the last box: a word beside it; (first words, seconds) if it looks empty first
+SHADE, BANNER = 0x06302E, 1530
 HEADS = {(cc, m): skia.Image.open(os.path.join(X.HERE, "assets", "plush", f"{cc.lower()}_{m}.png")) for cc, *_ in ROUNDS for m in ("happy", "sad")}
 SMOOTH = skia.SamplingOptions(skia.CubicResampler.Mitchell())
 
 
 def shade(c, h, a=.55):
     """The wall gets darker behind the words."""
-    c.drawRect(skia.Rect.MakeWH(W, h), X.P(0xFF06302E, shader=X.lin((0, 0), (0, h), [int(255 * a) << 24 | 0x06302E, int(200 * a) << 24 | 0x06302E, 0x0006302E], [0, .6, 1])))
+    c.drawRect(skia.Rect.MakeWH(W, h), X.P(0xFF000000 | SHADE, shader=X.lin((0, 0), (0, h), [int(255 * a) << 24 | SHADE, int(200 * a) << 24 | SHADE, SHADE], [0, .6, 1])))
 
 
 def board(c, s, t):
@@ -64,7 +66,7 @@ def ending(c, s, v):
 def words(c, s, t):
     if t < s.t0:
         shade(c, 640)
-        X.text(c, 540, 215, "6 SECRET BOXES", 138 * (1 + .12 * max(0, 1 - t / .2)), max_w=980)
+        X.text(c, 540, 215, AGAIN, 138 * (1 + .12 * max(0, 1 - t / .2)), max_w=980)
         X.text(c, 540, 360, "EVERYONE PAYS $100", 104 * pop(t, .35), YEL, max_w=980)
     elif t < s.run:
         k = max(j for j, q in enumerate(s.r) if q[0] <= t)
@@ -74,7 +76,11 @@ def words(c, s, t):
         shade(c, 820)
         X.text(c, 540, 195, "EVERYONE PAID $100", 92, max_w=980)
         board(c, s, t)
-        if op > 0:
+        if TWIST and k == 5 and 0 < op < TWIST[1]:
+            X.text(c, 540, 540, TWIST[0], 150 * pop(t, opn, .25), max_w=980)
+        elif op > 0:
+            opn += TWIST[1] if TWIST and k == 5 else 0
+            op = t - opn
             X.text(c, 540, 520, what, 116 * pop(t, opn, .25), max_w=980)
             if op > .2:
                 u = ease((op - .25) / .55)
@@ -82,14 +88,15 @@ def words(c, s, t):
         elif t - a > .25:
             X.text(c, 540, 540, X.NAME[cc].upper(), 130 * pop(t, a + .2), max_w=980)
             if k == 5:
-                X.text(c, 330, 1010, "SO SMALL...", 74 * pop(t, a + .9))
+                X.text(c, HINT[1], HINT[2], HINT[0], 74 * pop(t, a + .9))
         if re > 0:
             z = pop(t, cash, .3) * (1 + .03 * math.sin(re * 9))
             c.save()
-            c.translate(500, 1530)
+            wd = max(430, skia.Font(X.FONT, 160).measureText(result(k)) + 110)
+            z *= min(1, 960 / wd)
+            c.translate(500 if wd < 900 else 540, BANNER)
             c.rotate(-3)
             c.scale(z, z)
-            wd = max(430, skia.Font(X.FONT, 160).measureText(result(k)) + 110)
             rrect(c, -wd / 2, -98, wd, 196, 58, GREEN if up else LOSS, 14)
             X.text(c, 0, 0, result(k), 160)
             c.restore()
