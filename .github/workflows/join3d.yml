@@ -1,0 +1,35 @@
+name: join3d
+
+# Joins the pictures of a finished render3d run (RUN) again and brings them back in parts under GitHub's 100 MB limit, on branch rendered/<name>.
+on:
+  push:
+    branches: ["join/**"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+          run-id: 52597734843
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          ls frames | wc -l
+          ffmpeg -nostdin -v error -framerate 24 -i frames/%05d.jpg -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p picture.mp4
+          split -b 90M picture.mp4 picture.part.
+          name="${GITHUB_REF_NAME#join/}"
+          git config user.name "color-race-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git checkout -q --orphan "rendered-$name"
+          git rm -rfq --cached . && git add -f picture.part.* && git commit -qm "rendered $name"
+          git push -qf origin "HEAD:refs/heads/rendered/$name"
