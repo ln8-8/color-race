@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 73 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 101,212 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 101,277 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 7 days: +6
 
-**114 Shorts + 57 long videos tracked · 108,656 total views**
+**114 Shorts + 57 long videos tracked · 108,728 total views**
 
 ## Character
 
@@ -34,7 +34,7 @@ Subscribers in the last 7 days: +6
 | stadium | 2 | 1,076 | 1,244 |
 | candy | 11 | 1,068 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
-| newyear | 3 | 1,037 | 1,571 |
+| newyear | 3 | 1,039 | 1,571 |
 | factory | 13 | 956 | 1,492 |
 | neon | 8 | 907 | 1,126 |
 | jungle | 7 | 899 | 1,193 |
@@ -49,12 +49,12 @@ Subscribers in the last 7 days: +6
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| newyear | 3 | 1,037 | 1,571 |
+| newyear | 3 | 1,039 | 1,571 |
 | 2d | 77 | 1,000 | 2,589 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,097 |
 | data | 2 | 510 | 876 |
-| film | 12 | 375 | 1,379 |
+| film | 12 | 380 | 1,379 |
 
 ## 3D camera
 
