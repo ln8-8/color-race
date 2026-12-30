@@ -12036,7 +12036,7 @@
    "PALESTINE"
   ],
   "stats": {
-   "views": 69,
+   "views": 71,
    "likes": 1,
    "comments": 0
   }
@@ -24173,7 +24173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 134,
+   "views": 136,
    "likes": 2,
    "comments": 0
   }
@@ -26721,7 +26721,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 91,
+   "views": 93,
    "likes": 2,
    "comments": 0
   }
@@ -51290,7 +51290,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 49,
+   "views": 51,
    "likes": 1,
    "comments": 0
   }
@@ -54173,7 +54173,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 179,
+   "views": 180,
    "likes": 0,
    "comments": 0
   }
@@ -56023,7 +56023,7 @@
   },
   "playlist": true,
   "stats": {
-   "views": 19,
+   "views": 21,
    "likes": 2,
    "comments": 0
   }
@@ -56520,9 +56520,9 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 229,
+   "views": 230,
    "likes": 9,
-   "comments": 0
+   "comments": 1
   }
  },
  {
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 88,
+   "views": 94,
    "likes": 1,
    "comments": 0
   }
@@ -56950,7 +56950,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1563,
+   "views": 1571,
    "likes": 8,
    "comments": 0
   }
@@ -56980,7 +56980,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 438,
+   "views": 439,
    "likes": 2,
    "comments": 0
   }
@@ -56996,8 +56996,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1050,
-   "likes": 10,
+   "views": 1102,
+   "likes": 12,
    "comments": 1
   }
  },
@@ -57010,7 +57010,7 @@
   "published": "2026-12-29T11:00:07Z",
   "source_file": "films/glass-marble-race",
   "stats": {
-   "views": 1024,
+   "views": 1061,
    "likes": 8,
    "comments": 0
   }
@@ -57021,11 +57021,11 @@
   "title": "Secret Santa 3: Who Got the WORST Gift? 🎅 Clay Edition",
   "format": "film",
   "style": "film",
-  "published": "2026-12-28T14:09:57Z",
+  "published": "2026-12-30T11:00:17Z",
   "source_file": "films/secret-santa-3",
   "stats": {
-   "views": 1,
-   "likes": 0,
+   "views": 241,
+   "likes": 2,
    "comments": 0
   }
  },
