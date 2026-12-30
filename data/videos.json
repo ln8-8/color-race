@@ -10508,7 +10508,7 @@
    "CHAD"
   ],
   "stats": {
-   "views": 152,
+   "views": 154,
    "likes": 1,
    "comments": 0
   }
@@ -14431,7 +14431,7 @@
    "COSTA RICA"
   ],
   "stats": {
-   "views": 78,
+   "views": 80,
    "likes": 0,
    "comments": 0
   }
@@ -25174,7 +25174,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 108,
+   "views": 110,
    "likes": 1,
    "comments": 0
   }
@@ -42009,7 +42009,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 222,
+   "views": 224,
    "likes": 3,
    "comments": 0
   }
@@ -46928,7 +46928,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 105,
+   "views": 107,
    "likes": 0,
    "comments": 0
   }
@@ -48327,7 +48327,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 145,
+   "views": 146,
    "likes": 0,
    "comments": 0
   }
@@ -51813,7 +51813,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 109,
+   "views": 111,
    "likes": 1,
    "comments": 0
   }
@@ -56520,7 +56520,7 @@
   "published": "2026-12-22T14:00:34Z",
   "source_file": "films/mummy-king",
   "stats": {
-   "views": 226,
+   "views": 229,
    "likes": 9,
    "comments": 0
   }
@@ -56920,7 +56920,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 142,
+   "views": 144,
    "likes": 0,
    "comments": 0
   }
@@ -56950,7 +56950,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1555,
+   "views": 1563,
    "likes": 8,
    "comments": 0
   }
@@ -56964,7 +56964,7 @@
   "published": "2026-12-26T16:27:44Z",
   "source_file": "films/mystery-boxes",
   "stats": {
-   "views": 10,
+   "views": 14,
    "likes": 3,
    "comments": 0
   }
@@ -56996,7 +56996,7 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1016,
+   "views": 1050,
    "likes": 10,
    "comments": 1
   }
@@ -57010,8 +57010,8 @@
   "published": "2026-12-29T11:00:07Z",
   "source_file": "films/glass-marble-race",
   "stats": {
-   "views": 964,
-   "likes": 7,
+   "views": 1024,
+   "likes": 8,
    "comments": 0
   }
  },
@@ -57024,7 +57024,7 @@
   "published": "2026-12-28T14:09:57Z",
   "source_file": "films/secret-santa-3",
   "stats": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   }
@@ -57038,7 +57038,7 @@
   "published": "2026-12-28T16:11:21Z",
   "source_file": "films/pause-the-light-2",
   "stats": {
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   }
@@ -57052,7 +57052,7 @@
   "published": "2026-12-28T16:48:22Z",
   "source_file": "films/new-year-balloons",
   "stats": {
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0
   }
@@ -57063,8 +57063,13 @@
   "title": "What Do Countries Do in the Kitchen at 3 AM? 💡 Pause It!",
   "format": "film",
   "style": "film",
-  "published": "2027-01-04T11:00:00Z",
-  "source_file": "films/pause-the-light-3"
+  "published": "2026-12-30T02:09:47Z",
+  "source_file": "films/pause-the-light-3",
+  "stats": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "P8IexqS7u3g",
@@ -57072,8 +57077,13 @@
   "title": "The GIANT Mystery Box Is Empty?! 📦 6 Countries Pay $100",
   "format": "film",
   "style": "film",
-  "published": "2027-01-02T11:00:00Z",
-  "source_file": "films/mystery-boxes-2"
+  "published": "2026-12-30T02:25:47Z",
+  "source_file": "films/mystery-boxes-2",
+  "stats": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  }
  },
  {
   "video_id": "scpfimbIxrA",
@@ -57081,7 +57091,12 @@
   "title": "197 Countries, 4 Worlds: Glass Marble Race With a Photo Finish!",
   "format": "film",
   "style": "film",
-  "published": "2027-01-03T15:00:00Z",
-  "source_file": "films/glass-world-race"
+  "published": "2026-12-30T02:40:22Z",
+  "source_file": "films/glass-world-race",
+  "stats": {
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  }
  }
 ]
