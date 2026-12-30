@@ -1,6 +1,6 @@
 name: render3d
 
-# Renders <style>_<name>.py (plush_boxes.py, clay_santa3.py, glass_race.py ...) on free runners: push the code to a branch render/<name>, the picture comes back on branch rendered/<name>.
+# Renders <style>_<name>.py (plush_boxes.py, clay_santa3.py, glass_race.py ...) on free runners: push the code to a branch render/<name>, the picture comes back on branch rendered/<name>, in parts under GitHub's 100 MB limit (cat picture.part.* > picture.mp4).
 # 18 at a time, so that the daily video still finds a free runner.
 on:
   push:
@@ -53,5 +53,5 @@ jobs:
           git config user.name "color-race-agent"
           git config user.email "agent@users.noreply.github.com"
           git checkout -q --orphan "rendered-$name"
-          git rm -rfq --cached . && git add -f picture.mp4 && git commit -qm "rendered $name"
+          git rm -rfq --cached . && split -b 90M picture.mp4 picture.part. && git add -f picture.part.* && git commit -qm "rendered $name"
           git push -qf origin "HEAD:refs/heads/rendered/$name"
