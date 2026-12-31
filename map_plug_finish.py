@@ -1,4 +1,4 @@
-"""Adds the few words and the sound to the pictures of map_plug.py. No narrator: the countries say one or two words, in cartoon babble.
+"""Adds the few words and the sound to the pictures of map_plug.py. No narrator: the countries say one or two words, written only.
   python map_plug_finish.py FRAMES_DIR out.mp4 [--still SECONDS ...]"""
 import json
 import math
@@ -16,9 +16,9 @@ M, W, H, FPS, END = R.M, 1080, 1920, 24, 18.0
 WHITE, YEL, RED = 0xFFFFFFFF, 0xFFFFE14A, 0xFFFF5A4F
 HEAD = json.load(open(os.path.join(X.HERE, "map_plug.json")))
 NL, UK, FR = range(3)
-SAY = [(.10, 1.45, NL, "PULL!", 118, WHITE, "angry_a"), (2.75, 4.55, NL, "MORE LAND!", 112, YEL, "yay_a"), (4.7, 6.2, UK, "MY SEA!", 128, RED, "angry_c"), (6.3, 7.45, NL, "MY LAND!", 112, YEL, "laugh_a"),
-       (7.6, 9.3, FR, "BONJOUR!", 128, WHITE, "happy_b"), (9.45, 10.25, UK, "WAIT...", 118, WHITE, "wait_c"), (10.35, 11.25, FR, "NEIGHBOR!", 122, WHITE, "yay_b"), (11.35, 13.0, UK, "NOOOOO!", 170, RED, "no_c"),
-       (13.25, 15.0, UK, "PUT IT BACK!", 118, WHITE, "angry_c"), (15.2, 17.0, FR, "MMM... TEA!", 116, YEL, "hm_b")]
+SAY = [(.10, 1.45, NL, "PULL!", 118, WHITE), (2.75, 4.55, NL, "MORE LAND!", 112, YEL), (4.7, 6.2, UK, "MY SEA!", 128, RED), (6.3, 7.45, NL, "MY LAND!", 112, YEL),
+       (7.6, 9.3, FR, "BONJOUR!", 128, WHITE), (9.45, 10.25, UK, "WAIT...", 118, WHITE), (10.35, 11.25, FR, "NEIGHBOR!", 122, WHITE), (11.35, 13.0, UK, "NOOOOO!", 170, RED),
+       (13.25, 15.0, UK, "PUT IT BACK!", 118, WHITE), (15.2, 17.0, FR, "MMM... TEA!", 116, YEL)]
 
 
 def pop(t, a, d=.18):
@@ -37,7 +37,7 @@ def frame(src, n):
         X.text(c, 540, 380, "MORE LAND", 160 * k * (1 + .03 * math.sin(t * 8)), YEL, max_w=980)
     if 1.5 <= t < 2.5:
         X.text(c, 640, 640, "POP!", 210 * pop(t, 1.5, .14), RED)
-    for a, b, who, w, size, col, _v in SAY:
+    for a, b, who, w, size, col in SAY:
         if a <= t < b:
             x, y = HEAD[n][who]
             q = pop(t, a) * (1 + (.05 * math.sin(t * 40) if col == RED else 0))
@@ -49,7 +49,7 @@ def frame(src, n):
 
 
 def sound(out):
-    mu, fx, vo = M.Mix(END), M.Mix(END), M.Mix(END)
+    mu, fx = M.Mix(END), M.Mix(END)
     note = lambda n: 220 * 2 ** (n / 12)                             # noqa: E731
     pluck = lambda n, g=.3: M.bell(note(n), g) * np.exp(-M.T(g) * 9)  # noqa: E731
     st, n = 60 / 132 / 2, 0
@@ -108,14 +108,9 @@ def sound(out):
     fx.add(13.45, M.noise(e, 500, 4200) * np.minimum(1, ev * 5) * np.minimum(1, (e - ev) * 4) * (.8 + .2 * np.sin(ev * 60)), .16)
     fx.add(13.0, whoosh, .4)
     fx.add(17.05, whoosh, .35)
-    for a, _b, _w, _s, _z, _c, v in SAY:
-        w = R.wav(os.path.join(R.BABBLE, v + ".wav"))
-        if v == "no_c":                                              # a long nooooo
-            q = M.T(1.35)
-            w = np.interp(np.arange(len(q)) * len(w) / len(q), np.arange(len(w)), w) * 0 + sum(np.sin(2 * np.pi * np.cumsum(k * (430 - 150 * q / 1.35 + 9 * np.sin(q * 40))) / M.SR) * g for k, g in ((1, .7), (2, .5), (3, .16), (4, .05))) * np.minimum(1, q * 20) * np.minimum(1, (1.35 - q) * 6)
-        w = np.asarray(w, np.float32)
-        vo.add(a + .03, w / np.sqrt(np.mean(w ** 2)) * .15, 1)
-    x = np.tanh((mu.a[:mu.n] * .8 + fx.a[:mu.n] + vo.a[:mu.n]) * 1.05)
+    for a, _b, _w, _s, _z, col in SAY:                            # no voices: every word comes with a small pop
+        fx.add(a, slide(420, 900, .07) if col != RED else slide(260, 520, .10), .34)
+    x = np.tanh((mu.a[:mu.n] * .8 + fx.a[:mu.n]) * 1.05)
     x[-1200:] *= np.linspace(1, 0, 1200)[:, None]
     import wave
     f = wave.open(out, "wb")
