@@ -65,6 +65,16 @@ def move(video_id, publish_at):
     return st["publishAt"], r["status"].get("publishAt")
 
 
+def unschedule(video_id):
+    """Takes a scheduled (still private) video off the schedule; it stays private and is not deleted."""
+    st = youtube().videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+    if st["privacyStatus"] != "private" or not st.get("publishAt"):
+        raise RuntimeError(f"{video_id} is not waiting to be published ({st['privacyStatus']}) - left alone")
+    keep = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids") if k in st}
+    r = youtube().videos().update(part="status", body={"id": video_id, "status": {**keep, "privacyStatus": "private"}}).execute()
+    return st["publishAt"], r["status"]["privacyStatus"]
+
+
 def set_thumbnail(video_id, path):
     """Custom thumbnail (works once the channel is phone-verified)."""
     youtube().thumbnails().set(videoId=video_id, media_body=MediaFileUpload(path, mimetype="image/jpeg")).execute()
