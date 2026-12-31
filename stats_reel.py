@@ -266,6 +266,9 @@ class Quiz(Base):
         c.drawRect(skia.Rect.MakeXYWH(0, 1560, W * min(1, t / self.run), 12), X.P(0xFFFFE04A))
 
 
+BABBLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "babble")
+
+
 def wav(path):
     w = wave.open(path)
     a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
@@ -351,10 +354,11 @@ def sound(s, voice, out):
         s.extra(fx)
     vo = np.zeros(mu.n, np.float32)
     for t, name in s.say:
-        a, i = wav(f"{voice}/{name}.wav"), int(t * M.SR)
+        a, i = wav(os.path.join(BABBLE, name[1:] + ".wav") if name[0] == "~" else f"{voice}/{name}.wav"), int(t * M.SR)       # "~yay_a" = cartoon babble
         a = a[:mu.n - i]
         vo[i:i + len(a)] += a
-    vo *= .19 / np.sqrt(np.mean(vo[np.abs(vo) > .02] ** 2))
+    if s.say:
+        vo *= (.12 if all(n[0] == "~" for _, n in s.say) else .19) / np.sqrt(np.mean(vo[np.abs(vo) > .02] ** 2))
     env = np.convolve(np.abs(vo[::441]) > .01, np.ones(24) / 24, "same")
     duck = 1 - .55 * np.minimum(1, np.interp(np.arange(mu.n) / 441, np.arange(len(env)), env) * 2)[:, None]
     for a, b in getattr(s, "hush", []):                             # the music holds its breath before the light

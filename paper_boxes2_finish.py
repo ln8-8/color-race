@@ -30,6 +30,12 @@ def make(kind, voice):
     s.youtube, s.ask, s.sub = kind.endswith("-youtube"), "WHICH BOX DO YOU WANT?", "COMMENT BELOW"
     opn = s.r[5][1]
     s.say.append((opn + TWIST + .04, "box5c"))
+    if "--quiet" in sys.argv:                                       # no narrator: only the countries' own babble
+        s.say = []
+        for k, (t, o, cash, _end) in enumerate(s.r):
+            up, v = B.ROUNDS[k][2] > 100, "abcabc"[k]
+            s.say += [(t + .3, f"~{('ask', 'hey', 'hm')[k % 3]}_{v}"), (o + .08, f"~{'huh' if k == 5 or not up else 'ooh'}_{v}"), (cash + .15, f"~{'yay' if up else 'sad'}_{v}")]
+        s.say += [(o + TWIST + .1, "~wow_c"), (cash + 1.0, "~laugh_c"), (.4, "~happy_a"), (1.2, "~talk_b"), (s.run + .2, "~yay_a"), (s.run + .3, "~yay_b"), (s.run + 1.6, "~ask_c")]
     s.ev += [(opn + TWIST - .02, "whoosh", 0), (opn + TWIST + 1.1, "thud", 5)]
     return s
 

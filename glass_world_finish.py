@@ -344,12 +344,20 @@ def sound(s, out):
             fx.add(t + j * .07, M.bell(220 * 2 ** ((q + 2) / 12), .6), g)
     cheer = M.noise(4.0, 700, 3800) * np.minimum(1, M.T(4.0) * 3) * np.exp(-M.T(4.0) * .8)
     fx.add(b, cheer, .16)
+    if "--quiet" in sys.argv:                                       # no narrator: the crowd reacts instead
+        s.say = []
+        crowd = lambda d, up: M.noise(d, 500, 3200) * np.minimum(1, M.T(d) * up) * np.exp(-M.T(d) * 2.2 / d)      # noqa: E731
+        for k in range(4):
+            q, z = s.at["race", k][0], s.r[k]
+            for t, g in [(G.GATE, .13), (z["t"][0], .15)] + ([(z["shut"], .16)] if k < 3 else []) + [(t, .06) for t, _j in z["lead"] if 4 < t < z["t"][0] - 1.2]:
+                fx.add(q + t, crowd(2.2, 5), g)
     vo = np.zeros(mu.n, np.float32)
     for t, _e, path, _s in s.say:
         w, i = wav(path), int(t * M.SR)
         w = w[:mu.n - i]
         vo[i:i + len(w)] += w
-    vo *= .19 / np.sqrt(np.mean(vo[np.abs(vo) > .02] ** 2))
+    if s.say:
+        vo *= .19 / np.sqrt(np.mean(vo[np.abs(vo) > .02] ** 2))
     env = np.convolve(np.abs(vo[::441]) > .01, np.ones(24) / 24, "same")
     duck = 1 - .55 * np.minimum(1, np.interp(np.arange(mu.n) / 441, np.arange(len(env)), env) * 2)[:, None]
     x = np.tanh((mu.a[:mu.n] * duck * .75 + fx.a[:mu.n] * (1 - (1 - duck) * .5) + vo[:, None]) * 1.05)

@@ -47,6 +47,10 @@ class Show:
             t = end
         self.run = t
         self.say.append((t + .15, "n9"))
+        if "--quiet" in sys.argv:                                   # no narrator: only the countries' own babble
+            self.say = [(.2, "~happy_a"), (.75, "~laugh_b"), (1.2, "~talk_c"), (self.off + .15, "~huh_a"), (self.off + .7, "~ooh_b"), (t + .2, "~yay_a"), (t + .3, "~yay_c"), (t + 1.6, "~laugh_b")]
+            for k, (a, on, off, _e) in enumerate(self.r):
+                self.say += [(a + .5, f"~hm_{'abc'[k]}"), (on, f"~aah_{'abc'[k]}"), (off + .4, f"~{('talk', 'ask', 'angry')[k]}_{'abc'[k]}")]
 
 
 def words(c, s, t):
