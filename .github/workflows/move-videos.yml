@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       moves:
-        description: "VIDEO_ID=new time (UTC), separated by spaces"
+        description: "VIDEO_ID=new time (UTC) or VIDEO_ID=private, separated by spaces"
         required: true
 
 permissions:
