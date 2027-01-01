@@ -48276,7 +48276,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 353,
+   "views": 354,
    "likes": 1,
    "comments": 0
   }
@@ -51239,7 +51239,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 61,
+   "views": 62,
    "likes": 1,
    "comments": 0
   }
@@ -51813,7 +51813,7 @@
   ],
   "playlist": true,
   "stats": {
-   "views": 130,
+   "views": 131,
    "likes": 1,
    "comments": 0
   }
@@ -54174,7 +54174,7 @@
   "playlist": true,
   "stats": {
    "views": 183,
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   }
  },
@@ -56534,7 +56534,7 @@
   "published": "2026-12-24T15:00:19Z",
   "source_file": "films/haunted-ship",
   "stats": {
-   "views": 107,
+   "views": 111,
    "likes": 1,
    "comments": 0
   }
@@ -56934,7 +56934,7 @@
   "published": "2026-12-25T18:21:37Z",
   "source_file": "films/pause-the-light",
   "stats": {
-   "views": 1386,
+   "views": 1389,
    "likes": 24,
    "comments": 5
   }
@@ -56950,8 +56950,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1584,
-   "likes": 8,
+   "views": 1585,
+   "likes": 9,
    "comments": 0
   }
  },
@@ -56964,7 +56964,7 @@
   "published": "2026-12-26T16:27:44Z",
   "source_file": "films/mystery-boxes",
   "stats": {
-   "views": 17,
+   "views": 18,
    "likes": 3,
    "comments": 0
   }
@@ -56980,8 +56980,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 453,
-   "likes": 2,
+   "views": 454,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -56996,8 +56996,8 @@
   "format": "factory",
   "playlist": true,
   "stats": {
-   "views": 1338,
-   "likes": 18,
+   "views": 1352,
+   "likes": 19,
    "comments": 1
   }
  },
@@ -57010,8 +57010,8 @@
   "published": "2026-12-29T11:00:07Z",
   "source_file": "films/glass-marble-race",
   "stats": {
-   "views": 1118,
-   "likes": 8,
+   "views": 1120,
+   "likes": 9,
    "comments": 0
   }
  },
@@ -57024,7 +57024,7 @@
   "published": "2026-12-30T11:00:17Z",
   "source_file": "films/secret-santa-3",
   "stats": {
-   "views": 659,
+   "views": 717,
    "likes": 5,
    "comments": 1
   }
@@ -57038,8 +57038,8 @@
   "published": "2026-12-31T11:00:04Z",
   "source_file": "films/new-year-balloons",
   "stats": {
-   "views": 841,
-   "likes": 4,
+   "views": 835,
+   "likes": 5,
    "comments": 0
   }
  },
@@ -57052,7 +57052,7 @@
   "published": "2026-12-31T16:58:08Z",
   "source_file": "films/glass-world-race",
   "stats": {
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   }
@@ -57073,7 +57073,7 @@
   "kind": "long",
   "published": "2026-12-30T02:25:47Z",
   "stats": {
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0
   },
@@ -57084,7 +57084,7 @@
   "kind": "long",
   "published": "2026-12-30T02:09:47Z",
   "stats": {
-   "views": 2,
+   "views": 1,
    "likes": 0,
    "comments": 0
   },
@@ -57096,11 +57096,11 @@
   "title": "The Netherlands Pulled the Plug… Then France Said BONJOUR 🇳🇱🇬🇧🇫🇷💀",
   "format": "film",
   "style": "film",
-  "published": "2026-12-31T18:16:49Z",
+  "published": "2027-01-01T11:00:33Z",
   "source_file": "films/map-plug",
   "stats": {
-   "views": 0,
-   "likes": 0,
+   "views": 1147,
+   "likes": 7,
    "comments": 0
   }
  },
@@ -57113,7 +57113,7 @@
   "published": "2026-12-31T18:20:28Z",
   "source_file": "films/mystery-boxes-2",
   "stats": {
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "comments": 0
   }
