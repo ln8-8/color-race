@@ -1,17 +1,17 @@
-# Channel report — 2026-12-31
+# Channel report — 2027-01-01
 
 ## Monetization progress
 
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 76 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 102,764 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 102,872 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 7 days: +7
 
-**115 Shorts + 65 long videos tracked · 110,291 total views**
+**115 Shorts + 65 long videos tracked · 110,405 total views**
 
 ## Character
 
@@ -30,8 +30,8 @@ Subscribers in the last 7 days: +7
 |---|---|---|---|
 | forest | 1 | 1,166 | 1,166 |
 | ice | 8 | 1,140 | 1,598 |
+| newyear | 3 | 1,125 | 1,584 |
 | sea | 15 | 1,118 | 2,590 |
-| newyear | 3 | 1,110 | 1,580 |
 | stadium | 2 | 1,076 | 1,244 |
 | candy | 11 | 1,069 | 1,225 |
 | snow | 2 | 1,048 | 1,217 |
@@ -49,12 +49,12 @@ Subscribers in the last 7 days: +7
 
 | option | videos | avg views | best |
 |---|---|---|---|
-| newyear | 3 | 1,110 | 1,580 |
+| newyear | 3 | 1,125 | 1,584 |
 | 2d | 77 | 1,001 | 2,590 |
 | 3d | 7 | 858 | 1,244 |
 | factory | 4 | 538 | 1,097 |
 | data | 2 | 511 | 877 |
-| film | 13 | 444 | 1,382 |
+| film | 13 | 448 | 1,386 |
 
 ## 3D camera
 
@@ -69,11 +69,11 @@ Subscribers in the last 7 days: +7
 |---|---|---|---|
 | 2,590 | 14 | - | [Can Your Country Escape the Deep Sea? 🦈 #shorts](https://youtu.be/jLaAk7pf7p0) |
 | 1,598 | 10 | - | [5 Days Until the Final! 🏆 Country World Cup Round ](https://youtu.be/2Huj0Y0EnDU) |
-| 1,580 | 8 | - | [Which Country Hits 2027 First? 🎆](https://youtu.be/HpuAV5ufrEE) |
+| 1,584 | 8 | - | [Which Country Hits 2027 First? 🎆](https://youtu.be/HpuAV5ufrEE) |
 | 1,492 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
-| 1,382 | 24 | - | [Can You Pause When the Light Is ON? 💡 Round 3 Is I](https://youtu.be/vtDmY4qr25A) |
+| 1,386 | 24 | - | [Can You Pause When the Light Is ON? 💡 Round 3 Is I](https://youtu.be/vtDmY4qr25A) |
+| 1,338 | 18 | - | [58 Countries in Asia Enter 2027 🎆](https://youtu.be/C5ZD3bT5OrQ) |
 | 1,327 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
 | 1,321 | 4 | - | [32 Countries Penalty Shootout — Miss and You're OU](https://youtu.be/7oKnh_szx20) |
-| 1,304 | 17 | - | [58 Countries in Asia Enter 2027 🎆](https://youtu.be/C5ZD3bT5OrQ) |
 | 1,290 | 7 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
 | 1,272 | 4 | - | [Country Ball Elimination — Who Wins? 🏆 #shorts](https://youtu.be/ASwL97Bgx5Q) |
