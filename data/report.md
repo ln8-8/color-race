@@ -5,13 +5,13 @@
 | | now | fan funding | ad revenue |
 |---|---|---|---|
 | Subscribers | 76 | 500 | 1,000 |
-| Shorts views, 90 days (public count; YouTube counts fewer) | 104,134 | 3,000,000 | 10,000,000 |
+| Shorts views, 90 days (public count; YouTube counts fewer) | 104,186 | 3,000,000 | 10,000,000 |
 
 Needed: the subscribers AND one of the other two rows. Check the live targets in YouTube Studio > Earn.
 
 Subscribers in the last 7 days: +5
 
-**115 Shorts + 65 long videos tracked · 111,681 total views**
+**115 Shorts + 65 long videos tracked · 111,736 total views**
 
 ## Character
 
@@ -52,7 +52,7 @@ Subscribers in the last 7 days: +5
 | newyear | 3 | 1,134 | 1,589 |
 | 2d | 77 | 1,001 | 2,590 |
 | 3d | 7 | 858 | 1,244 |
-| film | 13 | 543 | 1,391 |
+| film | 13 | 547 | 1,391 |
 | factory | 4 | 538 | 1,097 |
 | data | 2 | 511 | 877 |
 
@@ -72,7 +72,7 @@ Subscribers in the last 7 days: +5
 | 1,589 | 9 | - | [Which Country Hits 2027 First? 🎆](https://youtu.be/HpuAV5ufrEE) |
 | 1,492 | 7 | - | [Can Poland Stay #1? 🏆 Country World Cup Round 3 #s](https://youtu.be/hHT6iz3VMkA) |
 | 1,391 | 24 | - | [Can You Pause When the Light Is ON? 💡 Round 3 Is I](https://youtu.be/vtDmY4qr25A) |
-| 1,356 | 19 | - | [58 Countries in Asia Enter 2027 🎆](https://youtu.be/C5ZD3bT5OrQ) |
+| 1,357 | 19 | - | [58 Countries in Asia Enter 2027 🎆](https://youtu.be/C5ZD3bT5OrQ) |
 | 1,327 | 6 | - | [WORLD CUP FINAL 🏆 Malaysia vs Thailand vs Burkina ](https://youtu.be/g9uYQ5lC9V8) |
 | 1,321 | 4 | - | [32 Countries Penalty Shootout — Miss and You're OU](https://youtu.be/7oKnh_szx20) |
 | 1,290 | 7 | - | [The Lava Decides the Champion! 🌋 #shorts](https://youtu.be/rcXlexabqQM) |
